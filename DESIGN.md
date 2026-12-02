@@ -1,95 +1,80 @@
-# Design: “The Desk, in Draft”
+# Design — “Draft 23”
 
 ## The idea
 
-The website is one real room: Rushabh’s desk, photographed at 17:47 on Diwali, 8 Nov 2026. Everything about him is somewhere in that room. Four objects lead to four **proof sheets**, paper laid on the desk, in the voice of a manuscript still being edited. The version number is his age: **Draft 23 · not final**.
+A person who is still developing, presented like a working draft: **Draft 23 — not final**. The draft number is his age, and it increments on his birthday. Over the draft runs one layer of **red-pencil annotation**, short handwritten notes, like a reviewer marking up a design or a pull request. That layer appears on the portrait, the product, the photographs and the desk, and it holds the whole site together.
 
-Two ideas, chosen from three directions (see `concepts/` for the storyboards):
+The desk is the **signature interaction**, not the interface. (The earlier “Desk, in Draft” prototype is tagged `prototype-bc` in git.)
 
-- **The Desk** (place): a real interface made of objects he owns. Nothing staged.
-- **Draft 23** (words): his bio treated as copy under revision, never as a claim of arrival.
+**The test:** swap in another founder’s name and photos and it stops making sense. They don’t have “the goal, roughly” pointing at real Himalayan peaks, a monitor reading 5:48 a minute after the wide shot, or “Crazy pump, bad story” annotated *my caption, sadly accurate*.
 
-The rejected direction was **One Long Day**: a single day built from photo timestamps. Its best idea survives: every caption shows the real capture time.
+## How it unfolds
 
-**The test:** swap in another founder’s name and photos and the site stops making sense. They don’t have a monitor reading 5:47 in a photo taken at 17:47, marigolds on the keyboard, a waveboard at 23:22, or “Crazy pump, bad story”.
+| # | Scene | Job | Notes |
+|---|---|---|---|
+| — | **Opening** | Establish the main character in five seconds | Huge name, his face (31.12.23, 09:37), one sentence: role, Ravix, engineer, where, still working on the rest. Pencil: circles *not final*; “me, last morning of 2023”; “the goal, roughly” → the peaks. |
+| 01 | **Currently building** | Ravix as an exciting product | The page’s one dark surface is a *screen*: the real public demo recorded playing (prompt → Claude Code builds → game running). The pencil crosses onto it: “one thread, the whole team”, “the app, running”, “a cloud machine, not a laptop”. |
+| 02 | **Changelog** | The professional story at a glance | Releases of a person: Draft 17 (RCOEM) → Draft 23 (Ravi). Student → Engineer → Founder. Pencil: “← you are here”. |
+| 03 | **The goal** | Personality, the emotional centre | Each of the four lines is its own chapter with its photos in plain view. Every chapter has its own composition: tall and staggered (athlete), quiet with air (stoic), the widest frame on the page (warrior), an ordinary sky made big (poet). Ends on **That’s the goal.** with *stet — let it stand*. |
+| 04 | **The desk** | Signature interaction | Wide and close-up photos, 10 numbered hotspots, the full inventory always visible. Pencil marks the clock, the stickers and the marigolds. |
+| 05 | **Say hello** | Contact, plainly | One big “Video call” button and five links. The author photo (00:53, still up). |
+| — | Credits / post-credits | Reward for reaching the end | Colophon, the uniquely_absurd mode button, then “· · ·” and the Ferrari: *Not mine.* |
 
-## The story, in scenes
+## Setups and payoffs
 
-| Scene | Object | What it does |
-|---|---|---|
-| Cover | the room | Name, Ravix and the premise in five seconds. The pegboard LED glows, and the photo fades up as if the lights came on. |
-| 01 | the laptop (stickers: Claude, South Park Commons) | Ravix in one sentence, with the real product as Plate 1. The journey sits in the margin as a **revision history**, details in footnotes: depth without clutter. |
-| 02 | the Mac mini | The desk itemised. Hotspots and the inventory are one control. |
-| 03 | the pegboard | The emotional centre: the four lines, set huge. Each word opens a contact sheet of evidence, one frame circled in red pencil. “That’s the goal.” gets the proofreader’s mark *stet*: let it stand. |
-| 04 | the locked screen | Contact, then a colophon with the author photo (00:53, still up) and the Ferrari (“not mine”). |
-| 404 | — | A struck proof, with the photo of him standing arms open at a blank wall. |
-
-## Callbacks (the connective tissue)
-
-- **5:47 / 17:47:** the cover caption reads 17:47 and the monitor in the photo reads 5:47. Nobody points it out.
-- **BenQ** (proof 02): “Locked. The password prompt is on page 04.” Page 04 has the lock screen, clock at 5:48 to match the close-up taken a minute later.
-- **MacBook** (02) → “See page 01”. **Pegboard** (02) → “What it holds up is on page 03.”
-- **Proof 01’s margin**, “where the four lines get tested daily”, foreshadows proof 03 before the lines are shown.
-- **The pencil circle** in the favicon is the same stroke that circles frames in proof 03.
-- **“Draft 23”** appears on the cover, on every sheet header and in the colophon (“next revision: next birthday”). It increments on 27 Oct, by itself.
+- **“the goal, roughly”** points at the peaks in the opening photo. Scene 03 ends on “That’s the goal.”
+- **Arms open:** the mountain (opening), Bangkok (“same pose as the mountain”), the blank wall (404: “a dead end. arms open anyway.”).
+- **Draft numbers:** the header, the opening, every changelog row (computed from age at each step) and the credits (“Next revision: next birthday.”).
+- **Time:** the desk caption says 17:47, the close-up’s note says the monitor shows “5:48 — a minute after the wide shot”, and both photos carry their real timestamps.
+- **The pencil circle** around *not final* is the same stroke as the favicon’s circle.
 
 ## Easter eggs
 
-- **The lock screen accepts any password** and offers a video call instead.
-- **A password containing `absurd`** (as in `uniquely_absurd`) unlocks the **Absurd Edition**: every heading goes soft and wonky (Fraunces’ SOFT/WONK axes) and the sheets tilt. It’s per tab; type it again to restore sanity.
-- “Exhibit: the Ferrari.”
+- **uniquely_absurd mode:** type `absurd` anywhere, or press the dashed button in the credits. Headings switch to the soft, wonky pencil face and photos tilt. It lasts for the tab.
+- The post-credits Ferrari.
 
-## Deliberately excluded
+## Removed on purpose
 
-Navigation menu, command palette, theme switcher, skills, logos, counters, a hobbies list, an /about, /work, /now or /notes page, the AI-generated portrait, and any photo without a story. One page and a 404.
+The fake password input (contact is now direct), proof-sheet overlays, the dark-room / cream-paper split, tabs hiding the four lines, footnote-only career details, the roman serif. One page and a 404.
 
-## Materials and colour
+## Visual system
+
+**One ground, one ink, one pencil.**
 
 | Token | Value | Use |
 |---|---|---|
-| `--night` | `#13100d` | the room (background) |
-| `--cream` / `--cream-soft` | `#efe5d3` / `#a89880` | text in the room |
-| `--lamp` | `#f2a23a` | the pegboard LED and the marigolds: hotspots, index numbers, focus rings in the room |
-| `--paper` | `#f4f0e8` | proof sheets |
-| `--ink` / `--graphite` | `#15130f` / `#655e54` | text on paper |
-| `--pencil` | `#c2371a` | the red pencil: edits, margin notes, selection, the circle (≈5:1 on paper) |
+| `--ground` | `#f1efea` | the page: a warm working-draft white |
+| `--ink` / `--ink-2` / `--muted` | `#121110` / `#3a3732` / `#6b665e` | text |
+| `--rule` | `#d8d3c9` | hairlines |
+| `--pencil` | `#c8361a` | annotations, emphasis, focus, the one accent (~5:1 on ground) |
+| `--stage` | `#141311` | the product screen only |
+| `--pencil-on-stage` | `#ff7a52` | annotations on the stage |
 
-Two accents, each tied to its material: the lamp belongs to the room, the pencil to the paper.
+**Type, by role:**
 
-## Type
+- **Instrument Sans** (variable wdth/wght, OFL): the person in the present tense. Name and headings at 600 weight, condensed to 80–84% width, tight tracking. Body text at 400.
+- **Fraunces Italic, instanced soft and wonky** (OFL): the pencil, used for notes and the last word of each line (“Body of an *athlete.*”). Nowhere else.
+- **IBM Plex Mono** (OFL): the record. Timestamps, draft numbers, scene markers, captions.
+- **Budget:** 102 kB total (54 + 36 + 12), all subset to Latin and preloaded.
 
-- **Fraunces** (variable, OFL): display and body. `opsz` 144 for display, auto for text. Roman is instanced with SOFT=0 and WONK=0, weights 300–460, Latin subset: 55 kB. **Italic** keeps SOFT and WONK, because it’s the pencil voice; it loads after the page loads.
-- **IBM Plex Mono** (OFL): timestamps, labels, captions; the machine voice. 400 and 500, 12 kB each.
-- Licences ship in `public/fonts/*-OFL.txt`.
+**Layout:**
 
-Scale: display `clamp(40px → 100px)`, h2 `clamp(32px → 60px)`, body ~17–19px, mono 12px.
+- 12-column grid; container `clamp(1360px, 80vw, 1600px)`.
+- Every scene opens with the same thin rule and mono marker (`01 — Currently building`).
+- Photos share one treatment: square corners, a mono timestamp caption, and no frames or shadows except the product screen.
 
-## Layout
+**Motion:** restrained and always skippable.
 
-- **Desktop:** the room is `position: sticky`, so the sheets slide over it like paper on a desk, and the room dims as you scroll (CSS scroll-driven animation, with a static fallback). Each sheet has three columns, like a manuscript proof: **margin** (pencil) · **main** · **notes** (mono).
-- **Phones:** the statement comes first, then the room, then the sheets as a straight scroll. The room isn’t sticky; margins become lines above the text. The Ravix plate crops to the thread and live preview. Contact sheets go to two columns with the circled frame full width.
-- **No horizontal scroll** at any tested width (390, 768, 1440, 1920).
+- Text and photos settle 18px into place once, as they enter.
+- Pencil arrows draw in, and their text follows.
+- The circle around *not final* draws once on load.
+- Loops play only while visible and have pause controls.
+- `prefers-reduced-motion` turns all of it off.
+- Without JS, everything is visible.
 
-## Motion
+## Accessibility and performance (measured 3 Dec 2026)
 
-Three moments, all disabled under `prefers-reduced-motion`:
-
-1. The room’s lights come on (1.6s brightness fade) and the LED glow rises.
-2. The red pencil draws its circle when a contact sheet appears.
-3. The lock screen shakes on a wrong password.
-
-Hover states are colour and short shifts only. The waveboard clip plays only while visible, never under reduced motion, and has a pause button.
-
-## Interaction and accessibility
-
-- The cover index is the keyboard path. The hotspots are pointer shortcuts to the same links, and hovering either lights the other (CSS `:has`, no JS).
-- **Setup:** hotspots and list rows are `aria-pressed` buttons; the readout is a polite live region.
-- **Goal:** words are an ARIA tablist (arrows, Home/End).
-- **Without JS:** every sheet and every detail is visible.
-- axe (WCAG 2.2 AA tags): 0 violations on desktop and mobile. Lighthouse Accessibility: 100.
-
-## References looked at
-
-Screenshots taken 2 Dec 2026: rauno.me, paco.me, emilkowal.ski, patrickcollison.com, bruno-simon.com, joshwcomeau.com, brittanychiang.com, leerob.com, robinsloan.com, maggieappleton.com, craigmod.com, frankchimero.com.
-
-The lesson taken: the memorable ones commit to **one** idea (Rauno’s disc, Bruno’s car, Craig Mod’s walks) and keep everything else quiet. Principles borrowed, not identities: Patrick Collison’s plainness, Robin Sloan’s voice, Craig Mod’s respect for paper.
+- **Lighthouse (local, simulated):** mobile Performance 98–99, Accessibility 100, Best Practices 100, SEO 100; desktop 100 across all four.
+- **Mobile load:** LCP 2.2s, CLS 0, page weight 208 kB.
+- **axe (WCAG 2.2 AA tags):** 0 violations on desktop and mobile.
+- **Playwright:** 32 tests, covering interactions, keyboard, reduced motion, no-JS, 404 and metadata.

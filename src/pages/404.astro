@@ -1,41 +1,36 @@
 ---
-/** 404 — a page struck from the draft. The wall photo: arms open at a dead end. */
+/** 404 — not in this draft. The wall photo: arms open at a dead end (the same pose as the hero and Bangkok). */
 import Base from '../layouts/Base.astro';
-import Sheet from '../components/Sheet.astro';
 import Photo from '../components/Photo.astro';
+import Note from '../components/Note.astro';
 import { photos } from '../content/photos';
 ---
 <Base title="Not in this draft" noindex>
-  <main id="main" class="lost">
-    <span id="top"></span>
-    <Sheet id="missing" n="404" label="struck" total="" headingId="lost-title">
-      <Fragment slot="margin">cut in an earlier revision. or never written.</Fragment>
-      <div class="grid">
-        <div>
-          <h1 id="lost-title"><del>This page</del></h1>
-          <p class="t">Not in this draft. The short links (<a href="https://rushabhsingwi.com/meets">/meets</a>, <a href="https://rushabhsingwi.com/li">/li</a>, <a href="https://rushabhsingwi.com/x">/x</a>…) still work.</p>
-          <p class="mono back"><a href="/">← back to the desk</a></p>
-        </div>
-        <figure>
-          <Photo photo={photos.wall} sizes="(min-width: 900px) 320px, 70vw" widths={[320, 480, 640, 900]} eager />
-          <figcaption class="mono">{photos.wall.taken} · a dead end. arms open anyway.</figcaption>
-        </figure>
-      </div>
-    </Sheet>
+  <main id="main" class="wrap lost">
+    <div class="text">
+      <p class="mono k">404</p>
+      <h1><del>This page</del><br />isn’t in this draft.</h1>
+      <p class="t">Cut in an earlier revision, or never written. The short links — <a href="https://rushabhsingwi.com/meets">/meets</a>, <a href="https://rushabhsingwi.com/li">/li</a>, <a href="https://rushabhsingwi.com/x">/x</a> — still work.</p>
+      <p class="back"><a href="/">Back to the start <span aria-hidden="true">→</span></a></p>
+    </div>
+    <figure class="shot">
+      <div class="media"><Photo photo={photos.wall} sizes="(min-width: 900px) 360px, 70vw" widths={[360, 540, 720]} eager /></div>
+      <figcaption class="mono">{photos.wall.taken}</figcaption>
+      <Note text="a dead end. arms open anyway." x={-6} y={18} to="right" align="end" maxw="11ch" keep />
+    </figure>
   </main>
 </Base>
 
 <style>
-  .lost { min-height: 100svh; display: grid; align-content: center; padding: 24px 0; }
-  .grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 320px); gap: 48px; align-items: end; }
-  h1 { font-size: var(--step-display); }
-  del { text-decoration-color: var(--pencil); text-decoration-thickness: .08em; }
-  .t { margin-top: 24px; max-width: 36ch; font-size: var(--step-1); line-height: 1.4; }
+  .lost { min-height: calc(100svh - 52px); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 360px); gap: clamp(32px, 6vw, 120px); align-items: center; padding-block: 48px; }
+  .k { color: var(--pencil); }
+  h1 { font-size: var(--t-1); margin-top: 14px; }
+  del { text-decoration-color: var(--pencil); text-decoration-thickness: .07em; color: var(--muted); }
+  .t { margin-top: 24px; max-width: 40ch; font-size: var(--t-lead); line-height: 1.4; color: var(--ink-2); }
   .t a { color: var(--pencil); }
-  .back { margin-top: 28px; }
-  .back a { color: var(--ink); }
-  figure { margin: 0; }
-  figure :global(img) { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; }
-  figcaption { margin-top: 8px; color: var(--graphite); }
-  @media (max-width: 899px) { .grid { grid-template-columns: 1fr; } figure { max-width: 300px; } }
+  .back a { display: inline-flex; gap: 8px; align-items: center; margin-top: 28px; min-height: 48px; padding: 0 22px; background: var(--ink); color: var(--ground); border-radius: 999px; text-decoration: none; font-weight: 600; }
+  .back a:hover { background: var(--pencil); }
+  .media { aspect-ratio: 3 / 4; overflow: hidden; }
+  .media :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  @media (max-width: 899px) { .lost { grid-template-columns: 1fr; } .shot { width: 70%; } }
 </style>

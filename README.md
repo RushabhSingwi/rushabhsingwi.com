@@ -1,6 +1,6 @@
 # rushabhsingwi.com
 
-Rushabh Singwi’s corner of the internet: one real room, four proof sheets. Static Astro site, no backend, no tracking. See `DESIGN.md` for the idea.
+Rushabh Singwi’s corner of the internet — *Draft 23, not final*. One page, six scenes, a red-pencil annotation layer. Static Astro site, no backend, no tracking. See `DESIGN.md` for the idea.
 
 ## Run it
 
@@ -18,12 +18,12 @@ Requires Node 22+. Media scripts also need macOS `sips` and `ffmpeg`.
 
 | To change… | Edit |
 |---|---|
-| Name, role, links, email | `src/content/profile.ts` |
-| Cover text, chapter list, contact & colophon copy | `src/content/room.ts` |
-| Ravix text, revision history, footnotes | `src/content/work.ts` |
-| Equipment and hotspot positions | `src/content/setup.ts` (`spot` = % of the close-up photo) |
-| The four lines, their photos and notes | `src/content/goal.ts` |
-| Photo alt text, capture times, crops | `src/content/photos.ts` |
+| Name, role, links, email, short links | `src/content/profile.ts` |
+| Opening sentence, scene names, contact & credits copy | `src/content/story.ts` |
+| Ravix text, demo annotations, changelog | `src/content/work.ts` |
+| The four lines, their photos, captions and pencil notes | `src/content/goal.ts` |
+| Desk equipment, hotspot positions, desk notes | `src/content/setup.ts` |
+| Photo alt text, capture times, crops; video files | `src/content/photos.ts` |
 
 You never need to touch a component to change a sentence or swap a photo.
 
@@ -37,7 +37,7 @@ Originals live in `raw-assets/`, which is git-ignored and never deployed.
 
 Other scripts:
 
-- `npm run capture:ravix` refreshes the Ravix product screenshot from the public demo on ravix.sh.
+- `npm run capture:ravix` re-records the Ravix demo video (and a still) from the public demo on ravix.sh.
 - `npm run icons` regenerates the favicon set and `og.jpg`. Run it after each birthday: the OG image shows the draft number.
 
 ## Deploy
@@ -56,3 +56,4 @@ npm run deploy   # build + wrangler deploy
 - `DEPLOYMENT.md`: hosting, redirects, go-live and rollback
 - `CLAUDE.md`: notes for AI-assisted editing
 - `concepts/` (local only, git-ignored): the three original creative directions and storyboards
+- git tag `prototype-bc`: the earlier “Desk, in Draft” version

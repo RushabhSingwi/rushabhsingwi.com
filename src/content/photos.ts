@@ -53,6 +53,12 @@ export const photos = {
 } satisfies Record<string, Photo>;
 
 export const video = {
+  ravix: {
+    mp4: '/media/ravix-demo.mp4',
+    webm: '/media/ravix-demo.webm',
+    poster: '/media/ravix-demo-poster.webp',
+    alt: 'Ravix: a prompt asks for a tic-tac-toe game; Claude Code reads the request, builds the board, starts the preview, and the game appears running on the right.',
+  },
   waveboard: {
     mp4: '/media/waveboard.mp4',
     webm: '/media/waveboard.webm',

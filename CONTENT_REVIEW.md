@@ -20,21 +20,31 @@ Already approved (3 Dec 2026): the sundae captioned *27.10.26 · birthday*, the 
 
 ## 2. Copy I wrote in your voice (please read and rewrite freely)
 
-Margin notes and captions are the site’s personality. They’re mine until you change them.
+The red-pencil notes are the site’s personality, and they’re mine until you change them. Every one should be something you’d actually scribble.
 
-- **Cover:** “This is where I build Ravix. Everything else is somewhere in this room.” / “I’m Rushabh — an engineer who became a co-founder, now President at Ravi… Still working out the rest.” (`room.ts`)
-- **Proof 01 margin:** “where the four lines get tested daily.” (`work.ts`)
-- **Footnote, RCOEM:** “Where the building started: an automatic timetable generator, a fitness tracker for myself, a Telegram bot that reminds me of things.” (`work.ts`)
-- **Footnote, Breath AI:** “…and automating the boring parts.”
-- **“On the side”** and **“Usually written in…”** lines (`work.ts`)
-- **Proof 02:** “Valorant lives here.”, “For when the trackpad isn’t enough.”, “Wired. They don’t need charging.” (`setup.ts`)
-- **Proof 03 margin:** “my Instagram bio, for years. / a direction, not a description.” (`goal.ts`)
-- **Notes under each word** (`goal.ts`), especially:
-  - stoic: “reading it is easier than practising it.”
-  - warrior: “Saying yes before thinking it through.”
-- **Captions:** “sitting still, for once”, “off a hill, on purpose”, “last morning of the year”, “nothing happened”, “one hand on the camera” (`goal.ts`)
-- **Proof 04:** “corrections welcome.”, the lock-screen replies, “Photographs mine. The Ferrari isn’t.”, “Made under the influence of iced coffee, Naruto, Jujutsu Kaisen, Demon Slayer, Solo Leveling, Marvel, and Valorant.” (`room.ts` → `colophon`)
-- **404:** “cut in an earlier revision. or never written.” / “a dead end. arms open anyway.” (`src/pages/404.astro`)
+- **Opening** (`story.ts`):
+  - “Co-founder & President at Ravi, building Ravix — coding agents, now multiplayer. An engineer before that. Based between Pune and Bangalore. Still working on the rest.”
+  - Pencil notes: “me, last morning of 2023”, “the goal, roughly” (pointing at the peaks).
+- **Ravix** (`work.ts`):
+  - The body paragraph, “Invite-only for now.”
+  - Demo notes: “one thread, the whole team”, “the app, running”, “a cloud machine, not a laptop”. These paraphrase ravix.sh. Correct anything you’d phrase differently about your own product.
+- **Changelog** (`work.ts`):
+  - Row descriptions, including “Built an automatic timetable generator, a fitness tracker for myself, and a Telegram bot that reminds me of things”, “and automating the boring parts”, “mostly moving proofs of concept into production”.
+  - “← you are here”.
+- **The four lines** (`goal.ts`):
+  - Notes under each line:
+    - stoic: “Reading it is easier than practising it.”
+    - warrior: “Saying yes before thinking it through.”
+    - athlete: “Waveboarding — at night, apparently.”
+  - Pencil notes: “my caption, sadly accurate” (gym story), “sitting still. rare.”, “front seat, feet up” (paragliding), “same pose as the mountain” (Bangkok).
+  - Captions: “one hand on the camera”, “off a hill, on purpose”, “nothing happened”, “fog, a rock”, “same rock, closer”.
+- **Desk** (`setup.ts`): “Where most of it happens.”, “Valorant lives here.”, “For when the trackpad isn’t enough.”, “Wired. They never need charging.”
+- **Hello & credits** (`story.ts`):
+  - “no forms, just links”
+  - “The author, 00:53. Still up.”
+  - The influences line (iced coffee, Naruto, JJK, Demon Slayer, Solo Leveling, Marvel, Valorant)
+  - Post-credits: “Not mine.” (the Ferrari)
+- **404:** “Cut in an earlier revision, or never written.” / “a dead end. arms open anyway.”
 
 ## 3. Photographs needing your approval
 
@@ -44,8 +54,10 @@ Margin notes and captions are the site’s personality. They’re mine until you
 | `mountain`, `hill`, `sea`, `misty-rock*`, `bangkok` | Locations are not named, except “Bangkok” (inferred from the Grand Palace). Confirm you’re happy naming it. |
 | `motorcycle` | Check the number plate isn’t legible at full size. It’s shown small (contact-sheet thumbnail). |
 | `gym-story` | Your own Instagram story, published with its caption “Crazy pump, bad story”. |
-| `desk-room` | The room shows a wallet on a shelf, an air purifier, a power strip. Nothing sensitive that I found; the lock screen shows only the name “Rushabh”. |
-| `mural` | Used as the author photo in the colophon. |
+| `desk-room` | Shown in the desk scene. The room shows a wallet on a shelf, an air purifier, a power strip. Nothing sensitive that I found; the lock screen shows only the name “Rushabh”. |
+| Ravix demo video | A recording of the public demo on ravix.sh (demo persona “Sergey”, demo workspace “Acme”). |
+| `mural` | Author photo in “Say hello”. |
+| `mountain` | Now the **main portrait** (opening scene and OG image). |
 
 **Deliberately not used:**
 
@@ -64,7 +76,7 @@ Margin notes and captions are the site’s personality. They’re mine until you
 
 ## 5. Optional, later
 
-- **Notes / writing:** add them as new proof sheets (a 05 on the desk: the notebook?), not a separate blog design.
+- **Notes / writing:** if they come, add them as a scene in the same system (marker, sans headings, pencil notes), not as a separate blog design.
 - **More timestamped photos.** Every caption shows real capture times, so new photos should come from the camera, not from WhatsApp, which strips times.
 - **A photo of the walking pad, or the iced coffee,** if you want them pointed at instead of listed.
-- **`/now`** was deliberately cut. If you want it back, it fits best as a single line on the cover (“This week: …”).
+- **`/now`** was deliberately cut. If you want it back, it fits best as one line in the opening (“This week: …”).

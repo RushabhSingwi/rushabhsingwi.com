@@ -1,164 +1,132 @@
 ---
 /**
- * Proof 03 — the pegboard: what I'm working towards.
- * The bio, set as a proof. Each word opens a contact sheet; the red pencil circles one frame.
- * Without JS every sheet is shown in order. With JS the words become tabs.
+ * Scene 03 — the goal. The four lines, each one a chapter with its photographs in plain view.
+ * Every chapter has its own composition (tall & energetic / quiet / wide / scattered).
+ * Ends on "That's the goal." with the proofreader's mark: stet — let it stand.
  */
-import Sheet from './Sheet.astro';
 import Photo from './Photo.astro';
-import Waveboard from './Waveboard.astro';
-import { lines, goalMargin, goalEnd } from '../content/goal';
+import Note from './Note.astro';
+import Loop from './Loop.astro';
+import { chapters, goalIntro, goalEnd } from '../content/goal';
+import { video } from '../content/photos';
+import { scenes } from '../content/story';
+
+const s = scenes.find((x) => x.id === 'life')!;
+const sizes: Record<string, string[]> = {
+  athlete: ['(min-width: 900px) 30vw, 92vw', '(min-width: 900px) 30vw, 46vw', '(min-width: 900px) 30vw, 46vw'],
+  stoic: ['(min-width: 900px) 30vw, 92vw', '(min-width: 900px) 22vw, 46vw'],
+  warrior: ['(min-width: 1360px) 1232px, 92vw', '(min-width: 900px) 46vw, 46vw', '(min-width: 900px) 22vw, 46vw'],
+  poet: ['(min-width: 900px) 62vw, 92vw', '(min-width: 900px) 30vw, 46vw', '(min-width: 900px) 22vw, 46vw'],
+};
+const wv = video.waveboard;
 ---
-<Sheet id="goal" n="03" label="the pegboard" headingId="goal-title">
-  <Fragment slot="margin">
-    {goalMargin.map((m) => <p class="gm">{m}</p>)}
-  </Fragment>
+<section class="scene" id="life" aria-labelledby="life-title">
+  <div class="wrap">
+    <p class="marker mono"><span><b>{s.n}</b> — {s.label}</span><span>in progress</span></p>
+    <h2 id="life-title" class="visually-hidden">The goal</h2>
+    <p class="intro pencil" data-reveal>{goalIntro}</p>
 
-  <div class="goal" data-goal>
-    <h2 id="goal-title" class="visually-hidden">The goal</h2>
-    <div class="goal-lines" role="tablist" aria-label="The four lines">
-      {lines.map((l, i) => (
-        <div class="line">
-          {l.lead}{' '}
-          <button type="button" role="tab" class="word" id={`tab-${l.id}`} aria-controls={`sheet-${l.id}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}>
-            {l.word}
-          </button>
-        </div>
-      ))}
-    </div>
-    <div class="end">
-      <p class="goal-end">{goalEnd}<span class="visually-hidden"> (Proofreader’s mark: stet — let it stand.)</span></p>
-      <span class="stet pencil" aria-hidden="true">stet<small>let it stand</small></span>
-    </div>
-
-    {lines.map((l, i) => (
-      <section class="contact" id={`sheet-${l.id}`} role="tabpanel" aria-labelledby={`tab-${l.id}`} data-active={i === 0 ? '' : undefined}>
-        <div class="contact-head mono"><span>Proof sheet — <i>{l.word.replace('.', '')}</i></span><span>{l.frames.length} frames</span></div>
-        <div class="frames">
-          {l.frames.map((f, j) => (
-            <figure class:list={['fr', { pick: j === l.pick }]}>
-              <div class="fr-img">
-                {f.video === 'waveboard' ? <Waveboard /> : f.photo && <Photo photo={f.photo} sizes="(min-width: 1024px) 220px, 44vw" widths={[240, 360, 480, 640]} />}
-                {j === l.pick && (
-                  <svg class="circle" viewBox="0 0 120 150" preserveAspectRatio="none" aria-hidden="true">
-                    <path d="M60 6 C 98 4, 116 40, 114 78 C 112 120, 86 146, 56 144 C 22 142, 4 112, 6 74 C 8 36, 30 10, 66 9" pathLength="1" />
-                  </svg>
-                )}
-              </div>
-              <figcaption class="mono"><span class="fn">{String(j + 1).padStart(2, '0')}</span> {f.caption}</figcaption>
-            </figure>
-          ))}
-        </div>
-        <p class="note">{l.note}</p>
-      </section>
+    {chapters.map((c) => (
+      <article class:list={['ch', `ch-${c.id}`]} aria-labelledby={`l-${c.id}`}>
+        <h3 class="line" id={`l-${c.id}`} data-reveal>
+          {c.lead} <em>{c.word}</em>
+        </h3>
+        <p class="say" data-reveal>{c.note}</p>
+        {c.shots.map((sh, i) => (
+          <figure class:list={['shot', `s${i}`]} data-reveal>
+            <div class="media">
+              {sh.video === 'waveboard'
+                ? <Loop mp4={wv.mp4} webm={wv.webm} poster={wv.poster} alt={wv.alt} width={540} height={960} />
+                : sh.photo && <Photo photo={sh.photo} sizes={sizes[c.id][i]} widths={[360, 540, 720, 960, 1280, 1600, 2000]} />}
+            </div>
+            <figcaption class="mono">{sh.caption}</figcaption>
+            {c.pencil.on === i && <Note text={c.pencil.text} x={c.pencil.x} y={c.pencil.y} to={c.pencil.to} maxw="14ch" />}
+          </figure>
+        ))}
+      </article>
     ))}
-  </div>
-</Sheet>
 
-<script>
-  document.querySelectorAll<HTMLElement>('[data-goal]').forEach((root) => {
-    root.classList.add('js');
-    const tabs = [...root.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
-    const show = (tab: HTMLButtonElement, focus = false) => {
-      tabs.forEach((t) => {
-        const on = t === tab;
-        t.setAttribute('aria-selected', String(on));
-        t.tabIndex = on ? 0 : -1;
-        const panel = root.querySelector<HTMLElement>('#' + t.getAttribute('aria-controls'));
-        if (!panel) return;
-        if (on) { panel.dataset.active = ''; panel.classList.remove('drawn'); void panel.offsetWidth; panel.classList.add('drawn'); }
-        else delete panel.dataset.active;
-      });
-      if (focus) tab.focus();
-    };
-    tabs.forEach((t, i) => {
-      t.addEventListener('click', () => show(t));
-      t.addEventListener('keydown', (e) => {
-        const k = e.key;
-        let j = -1;
-        if (k === 'ArrowRight' || k === 'ArrowDown') j = (i + 1) % tabs.length;
-        else if (k === 'ArrowLeft' || k === 'ArrowUp') j = (i - 1 + tabs.length) % tabs.length;
-        else if (k === 'Home') j = 0;
-        else if (k === 'End') j = tabs.length - 1;
-        if (j >= 0) { e.preventDefault(); show(tabs[j], true); }
-      });
-    });
-    // Draw the first circle when the sheet comes into view.
-    const first = root.querySelector<HTMLElement>('[data-active]');
-    if (first && 'IntersectionObserver' in window) {
-      const io = new IntersectionObserver((es) => {
-        if (es.some((e) => e.isIntersecting)) { root.querySelector('[data-active]')?.classList.add('drawn'); io.disconnect(); }
-      }, { threshold: 0.4 });
-      io.observe(first);
-    } else first?.classList.add('drawn');
-  });
-</script>
+    <div class="end" data-reveal>
+      <p class="goal-end">{goalEnd}<span class="visually-hidden"> (Proofreader’s mark: stet — let it stand.)</span></p>
+      <p class="stet pencil" aria-hidden="true">stet<small>let it stand</small></p>
+    </div>
+  </div>
+</section>
 
 <style>
-  .gm + .gm { margin-top: var(--s3); }
-  .goal-lines {
-    font-size: clamp(2.5rem, 1.2rem + 5.2vw, 6.25rem);
-    line-height: 1.04; letter-spacing: -0.03em; font-weight: 310;
-    font-variation-settings: 'opsz' 144;
-  }
-  .word {
-    font: inherit; font-variation-settings: inherit; letter-spacing: inherit;
-    font-style: italic; font-weight: 400;
-    background: none; border: 0; padding: 0; margin: 0; cursor: pointer; color: var(--ink);
-    position: relative;
-    text-decoration: none;
-  }
-  .word::after {
-    content: ''; position: absolute; left: 0; right: .2em; bottom: .04em; height: 3px; border-radius: 3px;
-    background: var(--pencil); transform: scaleX(0) rotate(-1deg); transform-origin: left; transition: transform .45s var(--ease);
-  }
-  .word:hover { color: var(--pencil); }
-  .word[aria-selected='true'] { color: var(--pencil); }
-  .js .word[aria-selected='true']::after { transform: scaleX(1) rotate(-1deg); }
+  .scene { padding-top: var(--scene); }
+  .intro { margin-top: clamp(28px, 4vw, 56px); font-size: clamp(1.35rem, 1rem + 1vw, 2rem); max-width: 22ch; }
 
-  .end { display: flex; align-items: flex-start; gap: .8em 1.2rem; flex-wrap: wrap; margin-top: var(--s6); }
+  .ch {
+    display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: clamp(12px, 2vw, 28px);
+    margin-top: clamp(80px, 11vw, 168px);
+    align-items: start;
+  }
+  .line { font-size: var(--t-1); line-height: .98; letter-spacing: -0.045em; font-stretch: 82%; }
+  .line em {
+    font-family: var(--pencil-font); font-style: normal; font-weight: 400; letter-spacing: -0.02em;
+    font-variation-settings: 'opsz' 144; color: var(--ink);
+    background: linear-gradient(var(--pencil), var(--pencil)) 0 92% / 100% 3px no-repeat;
+    padding-right: .05em;
+  }
+  .say { color: var(--ink-2); max-width: 32ch; }
+  .media { position: relative; overflow: hidden; border-radius: 2px; }
+  .media :global(picture), .media :global(img) { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+  /* athlete — tall frames, staggered: movement */
+  .ch-athlete .line { grid-column: 1 / 9; }
+  .ch-athlete .say { grid-column: 9 / 13; align-self: end; }
+  .ch-athlete .s0 { grid-column: 1 / 5; margin-top: 48px; }
+  .ch-athlete .s1 { grid-column: 5 / 9; margin-top: 112px; }
+  .ch-athlete .s2 { grid-column: 9 / 13; margin-top: 48px; }
+  .ch-athlete .s0 .media, .ch-athlete .s1 .media { aspect-ratio: 9 / 16; }
+  .ch-athlete .s2 .media { aspect-ratio: 3 / 4; }
+
+  /* stoic — one quiet frame, lots of air: stillness */
+  .ch-stoic .line { grid-column: 5 / 13; text-align: right; }
+  .ch-stoic .say { grid-column: 1 / 5; grid-row: 2; align-self: end; margin-bottom: 8px; }
+  .ch-stoic .s0 { grid-column: 5 / 9; grid-row: 2; margin-top: 48px; }
+  .ch-stoic .s1 { grid-column: 10 / 13; grid-row: 2; margin-top: 200px; }
+  .ch-stoic .s0 .media { aspect-ratio: 9 / 14; }
+  .ch-stoic .s1 .media { aspect-ratio: 4 / 5; }
+
+  /* warrior — the widest frame on the page: scale */
+  .ch-warrior .line { grid-column: 1 / 10; }
+  .ch-warrior .say { grid-column: 10 / 13; align-self: end; }
+  .ch-warrior .s0 { grid-column: 1 / 13; margin-top: 48px; }
+  .ch-warrior .s0 .media { aspect-ratio: 21 / 9; }
+  .ch-warrior .s1 { grid-column: 1 / 7; margin-top: 28px; }
+  .ch-warrior .s1 .media { aspect-ratio: 3 / 2; }
+  .ch-warrior .s2 { grid-column: 9 / 12; margin-top: 28px; }
+  .ch-warrior .s2 .media { aspect-ratio: 3 / 4; }
+
+  /* poet — an ordinary sky, big; the rest small and off-centre */
+  .ch-poet .line { grid-column: 1 / 9; }
+  .ch-poet .say { grid-column: 9 / 13; align-self: end; }
+  .ch-poet .s0 { grid-column: 1 / 9; margin-top: 48px; }
+  .ch-poet .s0 .media { aspect-ratio: 3 / 2; }
+  .ch-poet .s1 { grid-column: 9 / 13; margin-top: 48px; }
+  .ch-poet .s1 .media { aspect-ratio: 3 / 4; }
+  .ch-poet .s2 { grid-column: 6 / 9; margin-top: 28px; }
+  .ch-poet .s2 .media { aspect-ratio: 4 / 5; }
+
+  .end { display: flex; align-items: flex-start; flex-wrap: wrap; gap: 8px 28px; margin-top: clamp(96px, 13vw, 200px); }
   .goal-end {
-    position: relative; display: inline-block;
-    font-size: clamp(2.5rem, 1.2rem + 5.2vw, 6.25rem); line-height: 1; letter-spacing: -0.03em;
-    font-style: italic; font-weight: 310; font-variation-settings: 'opsz' 144;
+    font-size: var(--t-name); line-height: .9; font-weight: 600; letter-spacing: -0.05em; font-stretch: 80%;
+    background: radial-gradient(circle, var(--pencil) 1.6px, transparent 1.8px) 0 100% / 10px 6px repeat-x;
+    padding-bottom: 14px;
   }
-  .stet { font-size: 1.5rem; white-space: nowrap; letter-spacing: 0; padding-top: .3em; }
-  .stet small { display: block; font-size: .9rem; color: var(--graphite); font-style: italic; }
-  .goal-end::after { content: ''; position: absolute; left: 0; right: 0; bottom: -.12em; border-bottom: 3px dotted var(--pencil); }
-
-  .contact { margin-top: var(--s8); }
-  .contact + .contact { margin-top: var(--s7); }
-  .js .contact { display: none; margin-top: var(--s8); }
-  .js .contact[data-active] { display: block; }
-  .contact-head { display: flex; justify-content: space-between; color: var(--graphite); border-bottom: 1px solid var(--ink); padding-bottom: var(--s2); }
-  .contact-head i { font-family: var(--serif); font-size: 1rem; color: var(--ink); }
-  .frames {
-    margin-top: var(--s4);
-    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s4);
-    background: #1b1814; padding: var(--s4); color: #bdb2a3;
-  }
-  .fr { margin: 0; }
-  .fr-img { position: relative; aspect-ratio: 4 / 5; }
-  .fr-img :global(img), .fr-img :global(video) { width: 100%; height: 100%; object-fit: cover; }
-  .fr figcaption { margin-top: var(--s2); font-size: .6875rem; color: #bdb2a3; }
-  .fr .fn { color: #f2a23a; }
-  .circle { position: absolute; left: -8%; top: -4%; width: 116%; height: 107%; overflow: visible; pointer-events: none; }
-  /* No vector-effect here: non-scaling-stroke measures dashes in screen px and breaks pathLength. */
-  .circle path { fill: none; stroke: var(--pencil); stroke-width: 2.6; stroke-linecap: round; stroke-dasharray: 1 1; stroke-dashoffset: 0; }
-  @media (prefers-reduced-motion: no-preference) {
-    .js .circle path { stroke-dashoffset: 1; }
-    .js .drawn .circle path { transition: stroke-dashoffset 1.1s cubic-bezier(.6, .05, .3, 1) .15s; stroke-dashoffset: 0; }
-  }
-  .note { margin-top: var(--s4); max-width: 52ch; color: #3b3630; font-size: 1rem; }
+  .stet { font-size: clamp(1.5rem, 1rem + 1.4vw, 2.25rem); padding-top: .6em; }
+  .stet small { display: block; font-size: .55em; color: var(--muted); }
 
   @media (max-width: 899px) {
-    .end { flex-direction: column; gap: var(--s4); }
-    .stet { padding-top: 0; }
-    .frames { gap: var(--s3); padding: var(--s3); }
-  }
-  @media (max-width: 599px) {
-    .frames { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .frames .fr:first-child { grid-column: 1 / -1; }
-    .frames .fr:first-child .fr-img { aspect-ratio: 4 / 3.4; }
+    .ch { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 12px; row-gap: 14px; }
+    .ch > * { grid-column: 1 / -1 !important; grid-row: auto !important; margin-top: 0 !important; text-align: left !important; }
+    .ch .say { margin-bottom: 10px; }
+    .ch > .shot:not(.s0) { grid-column: auto !important; }
+    .ch-athlete .s0 .media, .ch-stoic .s0 .media { aspect-ratio: 4 / 5; }
+    .ch-warrior .s0 .media { aspect-ratio: 4 / 3; }
+    .ch .shot:not(.s0) .media { aspect-ratio: 3 / 4; }
+    .ch.ch-stoic > .s1 { grid-column: 1 / -1 !important; width: 62%; }
   }
 </style>

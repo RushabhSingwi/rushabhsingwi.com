@@ -1,0 +1,57 @@
+---
+/**
+ * A silent loop (product demo, waveboard). Nothing downloads until it's near the viewport:
+ * the poster is a lazy <img>, the video has preload="none". Plays only while visible,
+ * never autoplays under reduced motion, always has a pause/play control.
+ */
+interface Props {
+  mp4: string;
+  webm: string;
+  poster: string;
+  alt: string;
+  width: number;
+  height: number;
+  dark?: boolean;
+}
+const { mp4, webm, poster, alt, width, height, dark = false } = Astro.props;
+---
+<div class:list={['loop', { dark }]} data-loop>
+  <img class="poster" src={poster} alt="" loading="lazy" decoding="async" width={width} height={height} />
+  <video muted loop playsinline preload="none" aria-label={alt} width={width} height={height}>
+    <source src={webm} type="video/webm" />
+    <source src={mp4} type="video/mp4" />
+  </video>
+  <button type="button" class="ctl mono" hidden>play</button>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-loop]').forEach((root) => {
+    const vid = root.querySelector('video')!;
+    const btn = root.querySelector<HTMLButtonElement>('.ctl')!;
+    let userPaused = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let visible = false;
+    btn.hidden = false;
+    const sync = () => {
+      const play = visible && !userPaused;
+      if (play) vid.play().then(() => root.classList.add('playing')).catch(() => {});
+      else vid.pause();
+      btn.textContent = play ? 'pause' : 'play';
+      btn.setAttribute('aria-label', `${play ? 'Pause' : 'Play'} video: ${vid.getAttribute('aria-label')}`);
+    };
+    btn.addEventListener('click', () => { userPaused = !userPaused; sync(); });
+    new IntersectionObserver((es) => { visible = es[0].isIntersecting; sync(); }, { threshold: 0.35 }).observe(root);
+  });
+</script>
+
+<style>
+  .loop { position: relative; width: 100%; height: 100%; overflow: hidden; background: var(--ground-2); }
+  .loop.dark { background: #000; }
+  .poster, video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  video { background: transparent; }
+  .ctl {
+    position: absolute; right: 8px; bottom: 8px; z-index: 2; min-width: 52px; min-height: 30px; padding: 4px 10px;
+    background: rgba(18, 17, 16, .72); color: #f1efea; border: 1px solid rgba(241, 239, 234, .25); border-radius: 999px; cursor: pointer;
+    font-size: .6875rem; backdrop-filter: blur(6px);
+  }
+  .ctl:hover { background: var(--pencil); border-color: var(--pencil); }
+</style>

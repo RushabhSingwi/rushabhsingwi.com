@@ -8,18 +8,25 @@ test.describe('home', () => {
     await page.goto('/');
   });
 
-  test('loads cleanly: one h1, no console errors, no horizontal scroll', async ({ page }) => {
+  test('who he is, immediately: name, face and role above the fold', async ({ page }) => {
+    const h1 = page.locator('h1');
+    await expect(h1).toHaveCount(1);
+    await expect(h1).toHaveText(/Rushabh\s+Singwi/);
+    await expect(h1).toBeInViewport();
+    await expect(page.locator('#top .intro')).toContainText('Co-founder & President at Ravi');
+    await expect(page.locator('#top figure img')).toBeInViewport({ ratio: 0.3 });
+  });
+
+  test('loads cleanly: no console errors, no horizontal scroll', async ({ page }) => {
     const errors: string[] = [];
     page.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
     page.on('pageerror', (e) => errors.push(e.message));
     await page.reload({ waitUntil: 'networkidle' });
-    await expect(page.locator('h1')).toHaveCount(1);
-    await expect(page.locator('h1')).toContainText('This is where I build Ravix.');
     expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
     expect(errors).toEqual([]);
   });
 
-  test('every rendered image loads (hidden tabs load on demand)', async ({ page }) => {
+  test('every image loads', async ({ page }) => {
     const broken = await page.evaluate(async () => {
       const bad: string[] = [];
       for (const img of [...document.images].filter((i) => i.getClientRects().length > 0)) {
@@ -32,13 +39,26 @@ test.describe('home', () => {
     expect(broken).toEqual([]);
   });
 
-  test('every in-page link has a target', async ({ page }) => {
+  test('the main story needs no interaction: four lines and their photos are in the page', async ({ page }) => {
+    for (const id of ['athlete', 'stoic', 'warrior', 'poet']) {
+      const line = page.locator(`#l-${id}`);
+      await line.scrollIntoViewIfNeeded();
+      await expect(line).toBeVisible();
+    }
+    await expect(page.locator('#life figure')).toHaveCount(11);
+    await expect(page.locator('#changelog li')).toHaveCount(5);
+    await expect(page.locator('.goal-end')).toHaveText(/That’s the goal\./);
+  });
+
+  test('every in-page link has a target, nav jumps to scenes', async ({ page }) => {
     const missing = await page.evaluate(() =>
-      [...document.querySelectorAll<HTMLAnchorElement>('a[href^="#"]')]
-        .map((a) => a.getAttribute('href')!.slice(1))
-        .filter((id) => id && !document.getElementById(id)),
+      [...document.querySelectorAll<HTMLAnchorElement>('a[href^="#"]')].map((a) => a.getAttribute('href')!.slice(1)).filter((id) => id && !document.getElementById(id)),
     );
     expect(missing).toEqual([]);
+    for (const id of ['work', 'life', 'desk', 'hello']) {
+      await page.locator(`header nav a[href="#${id}"]`).click();
+      await expect(page.locator(`#${id} .marker`)).toBeInViewport();
+    }
   });
 
   test('outbound links are short links or ravix.sh, never shadowed locally', async ({ page, request }) => {
@@ -54,50 +74,33 @@ test.describe('home', () => {
     }
   });
 
-  test('index links jump to their proofs', async ({ page }) => {
-    for (const id of ['work', 'setup', 'goal', 'hello']) {
-      await page.evaluate(() => scrollTo({ top: 0, behavior: 'instant' }));
-      await page.locator(`.index a[href="#${id}"]`).click();
-      await expect(page.locator(`#${id}`)).toBeInViewport();
-    }
+  test('contact is direct: a call link, no password or form', async ({ page }) => {
+    await expect(page.locator('#hello a.call').first()).toHaveAttribute('href', 'https://rushabhsingwi.com/meets');
+    await expect(page.locator('input, textarea, form')).toHaveCount(0);
   });
 
-  test('setup: hotspots and list are one control', async ({ page }) => {
-    const row = page.locator('#setup .row[data-item="macmini"]');
+  test('desk: hotspots and inventory are one control', async ({ page }) => {
+    const row = page.locator('#desk .row[data-item="macmini"]');
+    await row.scrollIntoViewIfNeeded();
     await row.click();
     await expect(row).toHaveAttribute('aria-pressed', 'true');
-    await expect(page.locator('#setup .hs[data-item="macmini"]')).toHaveClass(/on/);
-    await expect(page.locator('#setup [data-readout]')).toContainText('Mac mini M4 Pro');
-    await page.locator('#setup .hs[data-item="benq"]').click();
-    await expect(page.locator('#setup [data-readout]')).toContainText('page 04');
+    await expect(page.locator('#desk .hs[data-item="macmini"]')).toHaveClass(/on/);
+    await expect(page.locator('#desk [data-readout]')).toContainText('Mac mini M4 Pro');
+    await page.locator('#desk .hs[data-item="pc"]').click();
+    await expect(page.locator('#desk [data-readout]')).toContainText('RTX 4060 Ti');
     await expect(row).toHaveAttribute('aria-pressed', 'false');
+    await expect(page.locator('#desk .dt').first()).toBeVisible();
   });
 
-  test('goal: words are tabs, mouse and keyboard', async ({ page }) => {
-    await expect(page.locator('#sheet-athlete')).toBeVisible();
-    await expect(page.locator('#sheet-stoic')).toBeHidden();
-    await page.locator('#tab-stoic').click();
-    await expect(page.locator('#sheet-stoic')).toBeVisible();
-    await expect(page.locator('#sheet-athlete')).toBeHidden();
-    await page.locator('#tab-stoic').press('ArrowRight');
-    await expect(page.locator('#tab-warrior')).toBeFocused();
-    await expect(page.locator('#sheet-warrior')).toBeVisible();
-    await page.keyboard.press('End');
-    await expect(page.locator('#sheet-poet')).toBeVisible();
-  });
-
-  test('lock screen: any password offers a call; "absurd" toggles the absurd edition', async ({ page }) => {
-    const input = page.locator('#lock-pw');
-    await input.fill('hunter2');
-    await input.press('Enter');
-    await expect(page.locator('[data-reply] a')).toHaveAttribute('href', 'https://rushabhsingwi.com/meets');
-    await input.fill('uniquely_absurd');
-    await input.press('Enter');
+  test('uniquely_absurd mode: footer button and typing “absurd”', async ({ page }) => {
+    const btn = page.locator('[data-absurd-toggle]');
+    await btn.scrollIntoViewIfNeeded();
+    await btn.click();
     await expect(page.locator('html')).toHaveAttribute('data-absurd', '');
+    await expect(btn).toHaveAttribute('aria-pressed', 'true');
     await page.reload();
-    await expect(page.locator('html')).toHaveAttribute('data-absurd', ''); // persists for the tab
-    await input.fill('absurd');
-    await input.press('Enter');
+    await expect(page.locator('html')).toHaveAttribute('data-absurd', '');
+    await page.keyboard.type('absurd');
     await expect(page.locator('html')).not.toHaveAttribute('data-absurd');
   });
 
@@ -109,13 +112,13 @@ test.describe('home', () => {
     expect(n).toBe(age);
   });
 
-  test('waveboard clip plays only in view, and can be paused', async ({ page }) => {
-    const video = page.locator('[data-wb] video');
-    expect(await video.evaluate((v: HTMLVideoElement) => v.paused)).toBe(true);
-    await video.scrollIntoViewIfNeeded();
-    await expect.poll(() => video.evaluate((v: HTMLVideoElement) => !v.paused)).toBe(true);
-    await page.locator('[data-wb] .wb-btn').click();
-    await expect.poll(() => video.evaluate((v: HTMLVideoElement) => v.paused)).toBe(true);
+  test('loops play only in view, and can be paused', async ({ page }) => {
+    const demo = page.locator('#work video');
+    expect(await demo.evaluate((v: HTMLVideoElement) => v.paused)).toBe(true);
+    await demo.scrollIntoViewIfNeeded();
+    await expect.poll(() => demo.evaluate((v: HTMLVideoElement) => !v.paused)).toBe(true);
+    await page.locator('#work .ctl').click();
+    await expect.poll(() => demo.evaluate((v: HTMLVideoElement) => v.paused)).toBe(true);
   });
 
   test('no automatically detectable accessibility violations', async ({ page }) => {
@@ -125,32 +128,34 @@ test.describe('home', () => {
   });
 });
 
-test('reduced motion: clip never autoplays', async ({ browser }) => {
+test('reduced motion: nothing autoplays, everything is visible', async ({ browser }) => {
   const ctx = await browser.newContext({ reducedMotion: 'reduce', baseURL: 'http://localhost:4321' });
   const page = await ctx.newPage();
   await page.goto('/');
-  const video = page.locator('[data-wb] video');
-  await video.scrollIntoViewIfNeeded();
+  const demo = page.locator('#work video');
+  await demo.scrollIntoViewIfNeeded();
   await page.waitForTimeout(600);
-  expect(await video.evaluate((v: HTMLVideoElement) => v.paused)).toBe(true);
-  await expect(page.locator('[data-wb] .wb-btn')).toHaveText('play');
+  expect(await demo.evaluate((v: HTMLVideoElement) => v.paused)).toBe(true);
+  await expect(page.locator('#work .ctl')).toHaveText('play');
+  await expect(page.locator('#l-poet')).toHaveCSS('opacity', '1');
   await ctx.close();
 });
 
-test('works without JavaScript: every proof sheet is readable', async ({ browser }) => {
+test('works without JavaScript: the whole story is readable', async ({ browser }) => {
   const ctx = await browser.newContext({ javaScriptEnabled: false, baseURL: 'http://localhost:4321' });
   const page = await ctx.newPage();
   await page.goto('/');
-  for (const id of ['athlete', 'stoic', 'warrior', 'poet']) await expect(page.locator(`#sheet-${id}`)).toBeVisible();
-  await expect(page.locator('#setup .dt').first()).toBeVisible();
+  for (const id of ['athlete', 'stoic', 'warrior', 'poet']) await expect(page.locator(`#l-${id}`)).toHaveCSS('opacity', '1');
+  await expect(page.locator('#desk .dt').first()).toBeVisible();
+  await expect(page.locator('#hello a.call')).toBeVisible();
   await ctx.close();
 });
 
-test('404 is a proof struck from the draft', async ({ page }) => {
+test('404 is not in this draft', async ({ page }) => {
   const res = await page.goto('/no-such-page');
   expect(res?.status()).toBe(404);
-  await expect(page.locator('h1')).toContainText('This page');
-  await expect(page.locator('a[href="/"]')).toBeVisible();
+  await expect(page.locator('h1')).toContainText('isn’t in this draft');
+  await expect(page.locator('main a[href="/"]')).toBeVisible();
   expect(await page.locator('meta[name="robots"]').getAttribute('content')).toBe('noindex');
 });
 
@@ -161,5 +166,5 @@ test('metadata: canonical, OG, structured data', async ({ page }) => {
   const ld = JSON.parse((await page.locator('script[type="application/ld+json"]').textContent())!);
   expect(ld['@type']).toBe('Person');
   expect(ld.name).toBe('Rushabh Singwi');
-  expect(JSON.stringify(ld)).not.toContain('2003'); // no birth date in structured data
+  expect(JSON.stringify(ld)).not.toContain('2003');
 });

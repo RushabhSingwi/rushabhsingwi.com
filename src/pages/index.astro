@@ -1,21 +1,19 @@
 ---
 import Base from '../layouts/Base.astro';
-import Room from '../components/Room.astro';
-import Work from '../components/Work.astro';
-import Setup from '../components/Setup.astro';
+import Hero from '../components/Hero.astro';
+import Ravix from '../components/Ravix.astro';
+import Changelog from '../components/Changelog.astro';
 import Goal from '../components/Goal.astro';
+import Setup from '../components/Setup.astro';
 import Hello from '../components/Hello.astro';
 ---
-<Base jsonLd>
-  <Room />
-  <main id="main" class="sheets">
-    <Work />
-    <Setup />
+<Base jsonLd home>
+  <main id="main">
+    <Hero />
+    <Ravix />
+    <Changelog />
     <Goal />
+    <Setup />
     <Hello />
   </main>
 </Base>
-
-<style>
-  .sheets { position: relative; z-index: 1; padding: clamp(8px, 4svh, 48px) 0 clamp(24px, 6svh, 72px); }
-</style>

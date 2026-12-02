@@ -1,0 +1,85 @@
+---
+/**
+ * Scene 01 — Currently building. Ravix shown as a product: the real public demo, running,
+ * on a dark stage. The pencil crosses onto the stage to annotate it — same hand as everywhere else.
+ */
+import Loop from './Loop.astro';
+import Note from './Note.astro';
+import { video } from '../content/photos';
+import { ravix } from '../content/work';
+import { scenes } from '../content/story';
+
+const s = scenes.find((x) => x.id === 'work')!;
+---
+<section class="scene" id="work" aria-labelledby="work-title">
+  <div class="wrap">
+    <p class="marker mono"><span><b>{s.n}</b> — {s.label}</span><span>Ravix</span></p>
+    <div class="head">
+      <h2 id="work-title" data-reveal>{ravix.title}</h2>
+      <div class="side" data-reveal>
+        <p>{ravix.body}</p>
+        <p class="meta mono">{ravix.backed} {ravix.invite}</p>
+        <a class="go" href={ravix.cta.href} rel="noopener">{ravix.cta.label} <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </div>
+
+  <div class="stage">
+    <div class="wrap">
+      <figure class="screen" data-reveal>
+        <div class="frame">
+          <Loop {...video.ravix} width={1136} height={710} dark />
+        </div>
+        <Note text={ravix.notes.thread} x={36} y={-7} to="down" onDark maxw="18ch" />
+        <Note text={ravix.notes.preview} x={101.5} y={30} to="left" onDark maxw="8ch" class="beside" />
+        <Note text={ravix.notes.env} x={101.5} y={74} to="left" onDark maxw="10ch" class="beside" />
+        <figcaption class="mono">{ravix.caption}</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<style>
+  .scene { padding-top: var(--scene); }
+  .head { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(28px, 5vw, 88px); align-items: end; margin-top: clamp(28px, 4vw, 56px); }
+  h2 { font-size: var(--t-1); max-width: 11ch; }
+  .side p { color: var(--ink-2); max-width: 44ch; }
+  .meta { margin-top: 14px; color: var(--muted); }
+  .go {
+    display: inline-flex; gap: 8px; align-items: center; margin-top: 20px; min-height: 44px; padding: 0 18px;
+    background: var(--ink); color: var(--ground); border-radius: 999px; text-decoration: none; font-weight: 500;
+    transition: background-color .2s;
+  }
+  .go:hover { background: var(--pencil); }
+
+  .stage {
+    margin-top: clamp(40px, 6vw, 80px);
+    background: var(--stage);
+    color: var(--stage-ink);
+    padding-block: clamp(56px, 8vw, 120px) clamp(40px, 6vw, 88px);
+    overflow: clip;
+    /* the stage bleeds to the edges: the one dark surface on the page is a screen */
+  }
+  .screen { position: relative; margin: 0 auto; max-width: 1000px; }
+  .frame {
+    aspect-ratio: 1136 / 710;
+    border-radius: 10px; overflow: hidden;
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, .08), 0 40px 120px -20px rgba(0, 0, 0, .9), 0 0 120px -30px rgba(200, 54, 26, .35);
+  }
+  .screen figcaption { margin-top: 18px; color: #8f897f; }
+
+  @media (max-width: 999px) {
+    .head { grid-template-columns: 1fr; align-items: start; }
+    .screen { max-width: none; }
+  }
+  @media (max-width: 1199px) {
+    /* Notes that live beside the screen move inside its top edge on narrower widths. */
+    .screen :global(.beside) { display: none; }
+  }
+  @media (max-width: 699px) {
+    .stage { padding-block: 40px 32px; }
+    /* The full window is unreadable at phone width: frame the thread and the live preview. */
+    .frame { border-radius: 6px; aspect-ratio: 1 / 1; }
+    .frame :global(video), .frame :global(.poster) { object-position: 76% 50%; }
+  }
+</style>

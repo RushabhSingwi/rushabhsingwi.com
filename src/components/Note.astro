@@ -1,0 +1,74 @@
+---
+/**
+ * A red-pencil note: handwritten text with a hand-drawn arrow, laid over a photo or the product.
+ * Positioned in % of the nearest positioned parent. `to` = where the arrow points from the text.
+ * On small screens notes either stay (if `keep`) or drop below the media as a caption-style note.
+ */
+interface Props {
+  text: string;
+  x: number;
+  y: number;
+  to?: 'left' | 'right' | 'up' | 'down' | 'none';
+  /** Text alignment / which side of the anchor the text sits. */
+  align?: 'start' | 'end';
+  onDark?: boolean;
+  keep?: boolean;
+  maxw?: string;
+  class?: string;
+}
+const { text, x, y, to = 'left', align = 'start', onDark = false, keep = false, maxw = '16ch', class: cls } = Astro.props;
+
+const arrows: Record<string, string> = {
+  left: 'M58 18 C 44 12, 26 13, 6 20 M6 20 L 15 12 M6 20 L 16 26',
+  right: 'M2 18 C 16 12, 34 13, 54 20 M54 20 L 45 12 M54 20 L 44 26',
+  up: 'M30 58 C 24 44, 25 26, 31 6 M31 6 L 23 14 M31 6 L 38 15',
+  down: 'M30 2 C 24 16, 25 34, 31 54 M31 54 L 23 46 M31 54 L 38 45',
+};
+---
+<span
+  class:list={['note', `to-${to}`, `al-${align}`, cls, { dark: onDark, keep }]}
+  style={`--x:${x}%;--y:${y}%;--maxw:${maxw}`}
+  data-note
+>
+  {to !== 'none' && (
+    <svg class="arrow" viewBox={to === 'up' || to === 'down' ? '0 0 60 60' : '0 0 60 32'} aria-hidden="true">
+      <path d={arrows[to]} pathLength="1" />
+    </svg>
+  )}
+  <span class="txt">{text}</span>
+</span>
+
+<style>
+  .note {
+    position: absolute; left: var(--x); top: var(--y); z-index: 3;
+    display: inline-flex; align-items: center; gap: 4px;
+    font-family: var(--pencil-font); font-variation-settings: 'opsz' 20;
+    color: var(--pencil); font-size: clamp(1rem, .85rem + .45vw, 1.3rem); line-height: 1.12;
+    pointer-events: none;
+  }
+  .note.dark { color: var(--pencil-on-stage); }
+  .txt { max-width: var(--maxw); text-shadow: 0 0 12px rgba(241, 239, 234, .7), 0 0 3px rgba(241, 239, 234, .75); }
+  .dark .txt { text-shadow: 0 0 10px rgba(20, 19, 17, .9); }
+  .al-end { translate: -100% 0; flex-direction: row-reverse; text-align: right; }
+  .to-up, .to-down { flex-direction: column; align-items: flex-start; }
+  .to-down { flex-direction: column-reverse; }
+  .arrow { flex: none; width: 46px; height: 26px; overflow: visible; }
+  .to-up .arrow, .to-down .arrow { width: 30px; height: 38px; }
+  .arrow path { fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; vector-effect: none; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    :global(.js) .arrow path { stroke-dasharray: 1 1; stroke-dashoffset: 1; transition: stroke-dashoffset .9s cubic-bezier(.6, .05, .3, 1) .25s; }
+    :global(.js) .txt { opacity: 0; transition: opacity .6s ease .7s; }
+    :global(.js) .note.drawn .arrow path { stroke-dashoffset: 0; }
+    :global(.js) .note.drawn .txt { opacity: 1; }
+  }
+
+  @media (max-width: 699px) {
+    .note:not(.keep) {
+      position: static; translate: none; flex-direction: row; display: flex; margin-top: 8px;
+      font-size: 1.05rem;
+    }
+    .note:not(.keep) .arrow { display: none; }
+    .note:not(.keep) .txt::before { content: '↑ '; font-family: var(--sans); }
+  }
+</style>

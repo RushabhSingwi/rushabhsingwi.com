@@ -4,23 +4,29 @@ Personal site for Rushabh Singwi (co-founder & President at Ravi, building Ravix
 
 ## The concept: don't break it
 
-“The Desk, in Draft” (full detail in `DESIGN.md`). One page: a cover photo of his real desk (the **room**, dark) and four **proof sheets** (paper) for 01 work, 02 setup, 03 goal, 04 hello. Plus a 404 in the same language.
+“Draft 23” (full detail in `DESIGN.md`). One page, six scenes: opening (name + face) → 01 Ravix (real demo on a dark "screen") → 02 changelog → 03 the goal (four lines, photos in view) → 04 the desk (signature interaction) → 05 say hello → credits + post-credits.
 
-- Two materials only: room (`--night`, `--lamp`) and paper (`--paper`, `--ink`, `--pencil`). Don’t add a third accent.
-- Margin notes are the red-pencil voice (`.pencil`: Fraunces italic, SOFT/WONK). Mono is for timestamps and labels.
-- Captions show **real capture times only**. Never invent a time or date; omit it if unknown.
-- New content becomes a new object and a new proof sheet, not a new page with a new design. Keep the callbacks (see DESIGN.md) consistent when renaming things.
-- Restraint is the point. Before adding a feature, cut something or don’t add it. Explicitly unwanted: navigation menus, command palettes, theme toggles, skill grids, logos, counters, typing effects, gradients and orbs, glassmorphism, stock or AI imagery.
+- **One ground, one ink, one pencil.** The red-pencil annotation layer (`Note.astro`) is what unifies the site. Keep notes short, observational and true. The dark `--stage` is only for the product screen.
+- **Type by role:**
+  - Instrument Sans: the person.
+  - Fraunces pencil italic (`--pencil-font`): annotations and the last word of each of the four lines, nothing else.
+  - Plex Mono: timestamps, draft numbers, labels.
+- **Captions show real capture times only.** Never invent a time or date.
+- **The main story is never behind an interaction.** Easter eggs reward curiosity; they don't hide content. No forms, no fake inputs.
+- **Restraint is the point.** Prefer improving composition over adding features. Explicitly unwanted: command palettes, theme toggles, skill grids, logos, counters, typing effects, gradients and orbs, glassmorphism, stock or AI imagery.
 
 ## Structure
 
 ```
 src/content/      ← ALL copy, links, photos, equipment (edit here first)
   profile.ts      name, links, PROTECTED_ROUTES, birthday (drives "Draft N")
-  room.ts         cover, chapters (+ hotspot %), colophon copy
-  work.ts / setup.ts / goal.ts / photos.ts
-src/components/   Room, Sheet (proof layout: margin|main|notes slots), Work, Setup, Goal, Hello, Photo, Waveboard, Draft
-src/layouts/Base.astro   head, SEO, JSON-LD Person, lazy italic font, absurd-mode restore
+  story.ts        opening, scene markers + nav, hello/credits copy
+  work.ts         Ravix copy + demo notes, changelog
+  goal.ts         the four chapters: shots, captions, pencil notes (x/y %)
+  setup.ts        desk inventory + hotspots (% of photo), desk notes
+  photos.ts       every photo + the two loops (alt, real `taken` time, crop focus)
+src/components/   Hero, Ravix, Changelog, Goal, Setup, Hello, Note (pencil), Loop (video), Photo, Draft
+src/layouts/Base.astro   head, SEO, JSON-LD Person, sticky header/nav, reveal + note drawing, absurd mode
 src/styles/global.css    tokens, fonts, absurd edition
 src/pages/index.astro, 404.astro
 scripts/          prepare-media (originals → masters), capture-ravix, make-icons, check-routes
@@ -46,6 +52,7 @@ Astro 7 allows a single preview server (port 4321): `npx astro preview stop` if 
   - `raw-assets/` is private and must never be committed or deployed. Only `npm run media` reads it, and only the files in its manifest.
   - Strip metadata from every published image.
   - No family photos, no identifiable third parties without approval, no screen contents, no exact birth date in visible copy or structured data.
+- **Prototype history:** the earlier B+C version is tagged `prototype-bc`.
 - **Accuracy:**
   - Don’t invent achievements, metrics, testimonials, projects, links, quotes, poetry or experiences.
   - New copy in his voice goes into `CONTENT_REVIEW.md` for him to confirm.
@@ -56,4 +63,9 @@ Astro 7 allows a single preview server (port 4321): `npx astro preview stop` if 
   - Plain TypeScript `<script>` with progressive enhancement: everything must work without JS.
   - Respect `prefers-reduced-motion`.
   - Images go through `Photo.astro` (WebP + JPEG fallback, explicit `sizes`).
-- **Performance budget:** cover LCP image ≤ ~60 kB on mobile. Fraunces roman is preloaded; the italic loads after `load`. Lighthouse (local, simulated): mobile Performance 95, desktop 100, all other categories 100. Don’t regress.
+- **Performance budget:**
+  - Fonts ≤ ~105 kB total.
+  - Page weight on mobile ~210 kB before scrolling.
+  - Loops: `preload="none"` plus a lazy poster.
+  - Lighthouse (local, simulated): mobile 98–99 / 100 / 100 / 100, desktop 100 across the board.
+  - Don’t regress.

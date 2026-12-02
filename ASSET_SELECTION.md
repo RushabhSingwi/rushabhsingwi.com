@@ -10,23 +10,23 @@ Times below are the real capture times from the originals; the site prints them 
 
 | Original | Optimised master | Taken | Placement | Crop / treatment | Why |
 |---|---|---|---|---|---|
-| `workspace/IMG_1296.HEIC` | `desk-room.jpg` (1800×2400) | 08.11.26 17:47 | **Cover**: the room, with 4 hotspots; OG image | 3:4, slightly darkened, LED glow overlay, “lights on” fade | The whole site happens in this room. Portrait orientation suits phones. The monitor reads 5:47 in a photo taken at 17:47. |
-| `workspace/IMG_1299.HEIC` | `desk-close.jpg` (2800×2100) | 08.11.26 17:48 | **Proof 02**: the desk, itemised, with 8 hotspots | Full frame | Every confirmed device is visible and sharp. Marigolds date it to Diwali. |
-| (screenshot of ravix.sh) | `src/assets/ravix/demo-running.png` | 2 Dec 2026 | **Proof 01**: Plate 1 | Full window on desktop; thread + preview crop on phones | Real product UI from the public demo, captured by `npm run capture:ravix`. No mock-ups. |
-| `1000182363.webp` | `gym-story.jpg` | — | **Proof 03**, *athlete*, circled | 4:5 | Your own joke, “Crazy pump, bad story”: effort without pretending. |
-| `20240328_232223.mp4` (s 11.2–15.8) | `public/media/waveboard.{mp4,webm}` + `-poster.webp` | 28.03.24 23:22 | **Proof 03**, *athlete* | 540×960, rotated upright, silent 4.6 s loop | Real, imperfect, at night: honest evidence of the athlete line. |
+| `workspace/IMG_1296.HEIC` | `desk-room.jpg` (1800×2400) | 08.11.26 17:47 | **04 Desk**: wide shot, 3 hotspots (PC, headphones, pegboard) | 3:4 | Shows what the close-up can’t: the PC under the desk, the headphones on the wall. |
+| `workspace/IMG_1299.HEIC` | `desk-close.jpg` (2800×2100) | 08.11.26 17:48 | **04 Desk**: close-up, 7 hotspots, pencil notes on clock, stickers, marigolds | Full frame | Every confirmed device visible and sharp. |
+| (recording of the ravix.sh public demo) | `public/media/ravix-demo.{mp4,webm}` (1136×710, 12.5 s, 86 kB) + poster | 3 Dec 2026 | **01 Ravix**: the product screen | Full window on desktop; square crop on thread + preview on phones | Real product, really running: prompt → Claude Code → live preview. Captured by `npm run capture:ravix`. No mock-ups. |
+| `1000182363.webp` | `gym-story.jpg` | — | **03**, *athlete*, pencil: “my caption, sadly accurate” | 9:16 | Your own joke, “Crazy pump, bad story”: effort without pretending. |
+| `20240328_232223.mp4` (s 11.2–15.8) | `public/media/waveboard.{mp4,webm}` + `-poster.webp` | 28.03.24 23:22 | **03**, *athlete*, first frame | 540×960, rotated upright, silent 4.6 s loop | Real, imperfect, at night: honest evidence of the athlete line. |
 | `20241217_082104.jpg` | `sea.jpg` | 17.12.24 08:21 | *athlete* | 4:5 | Water sports, tiny figure, big sea. |
-| `motion_photo_5585959403112102796.jpg` | `misty-rock.jpg` | — | *stoic*, circled | 4:5 | Stillness. Low-res (543×965), fine at thumbnail size. |
+| `motion_photo_5585959403112102796.jpg` | `misty-rock.jpg` | — | *stoic* | 4:5 | Stillness. Low-res (543×965), fine at thumbnail size. |
 | `IMG_6224.HEIC` | `hill.jpg` | 02.07.23 09:27 | *stoic* | 4:5 | Alone on a hillside under a grey sky. |
 | `motion_photo_2173165617765568261.jpg` | `misty-rock-wide.jpg` | — | *stoic* | 4:5 | Same rock, further back: the size of a person in the frame. |
-| `DSC_0063.JPG` | `paragliding.jpg` | 28.12.23 14:45 | *warrior*, circled | 4:5, focus 45/45 | Literally stepping off a hill. |
-| `20231231_093738.jpg` | `mountain.jpg` | 31.12.23 09:37 | *warrior* | 4:5, focus on you (64%) | The strongest photo of you: the last morning of 2023. |
+| `DSC_0063.JPG` | `paragliding.jpg` | 28.12.23 14:45 | *warrior*, widest frame on the page | 4:5, focus 45/45 | Literally stepping off a hill. |
+| `20231231_093738.jpg` | `mountain.jpg` | 31.12.23 09:37 | **Opening portrait** + OG image | 4:5, focus 64% (face centred, peaks behind) | The strongest photo of you: smiling, real, adventurous. The peaks become “the goal, roughly”. |
 | `20230501_052429.jpg` | `motorcycle.jpg` | 01.05.23 05:24 | *warrior* | 4:5 | Dawn ride. |
-| `IMG_0828.HEIC` | `sky.jpg` | 15.09.26 18:15 | *poet*, circled | 4:5 | An ordinary sky, looked at properly. |
+| `IMG_0828.HEIC` | `sky.jpg` | 15.09.26 18:15 | *poet*, largest frame in the chapter | 4:5 | An ordinary sky, looked at properly. |
 | `IMG_0860-1.jpg` | `bangkok.jpg` | 12.12.24 13:09 | *poet* | 4:5 | Arms open to a palace. Low-res, fine small. |
 | `IMG_1237.HEIC` | `sundae.jpg` | 27.10.26 21:33 | *poet* | 4:5 | A birthday sundae (approved). |
-| `IMG_20240812_005315_907.jpg` | `mural.jpg` | 12.08.24 00:53 | **Proof 04**: colophon, “The author” | 4:5 | Your warmest real portrait. Low-res (647×809), shown at 250 px. |
-| `20260325_233059.jpg` | `ferrari.jpg` | 25.03.26 23:31 | **Proof 04**: “Exhibit: the Ferrari” | 4:3 | “Photographs mine. The Ferrari isn’t.” |
+| `IMG_20240812_005315_907.jpg` | `mural.jpg` | 12.08.24 00:53 | **05 Say hello**: “The author, 00:53. Still up.” | 4:5 | Your warmest real portrait, as the closing face. Low-res (647×809), shown at ≤300 px. |
+| `20260325_233059.jpg` | `ferrari.jpg` | 25.03.26 23:31 | **Post-credits**: “Not mine.” | 4:3, tilted | A small reward for scrolling to the very end. |
 | `20260325_090850.jpg` | `wall.jpg` | 25.03.26 09:08 | **404** | 3:4 | Arms open at a blank wall: a dead end, cheerfully. |
 
 ## Not used, and why

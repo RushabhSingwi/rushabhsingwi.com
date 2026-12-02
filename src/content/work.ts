@@ -1,60 +1,79 @@
-/** Proof 01 — the work. Everything in CONTENT_REVIEW.md marked (copy) is draft wording. */
+/** Scene 01 (Ravix) and scene 02 (changelog). Ravix wording follows ravix.sh’s own public positioning. */
+import { profile } from './profile';
 
-export const work = {
-  margin: 'where the four lines get tested daily.',
-  title: 'Ravix: coding agents, now multiplayer.',
-  body: [
-    'I co-founded Ravi, where I’m President, and we’re building Ravix. A team joins the same Claude Code or Codex thread, steers the agent together, and tries the running app in one place — in the browser, on a cloud machine.',
-    'We’re backed by South Park Commons.',
-  ],
+export const ravix = {
+  title: 'Coding agents, now multiplayer.',
+  body:
+    'I co-founded Ravi, where I’m President, and we’re building Ravix. Share a Claude Code or Codex thread with your team: teammates join, guide the agent, and try the running app together — in the browser, on a cloud machine.',
+  backed: 'Backed by South Park Commons.',
+  invite: 'Invite-only for now.',
   cta: { label: 'ravix.sh', href: 'https://ravix.sh' },
-  plateCaption: 'Plate 1 — the public demo on ravix.sh, one prompt in.',
+  caption: 'The public demo on ravix.sh, recorded as-is: one prompt, one running app.',
+  /** Pencil notes on the product demo (positions are % of the video box). */
+  notes: {
+    thread: 'one thread, the whole team',
+    preview: 'the app, running',
+    env: 'a cloud machine, not a laptop',
+  },
 };
 
-/**
- * Revision history — the journey, as a draft's changelog.
- * `note` ids link to the footnotes below.
- */
-export const revisions = [
-  { when: '2021', as: 'student', where: 'RCOEM, Nagpur', note: 'rcoem' },
-  { when: '2024', as: 'intern', where: 'Cloaked', note: 'cloaked' },
-  { when: '2025', as: 'intern', where: 'Breath AI', note: 'breath' },
-  { when: '2026', as: 'engineer', where: 'Anaira AI', note: 'anaira' },
-  { when: 'now', as: 'founder', where: 'Ravi', note: 'ravi' },
-] as const;
+/** Draft number = age at the start of each chapter. */
+function draftAt(year: number, month: number) {
+  const b = profile.birthday;
+  return year - b.year - (month < b.month ? 1 : 0);
+}
 
-export const footnotes: { id: string; title: string; when: string; text: string }[] = [
+export type Change = {
+  draft: number | 'now';
+  when: string;
+  phase: 'Student' | 'Engineer' | 'Founder';
+  role: string;
+  where: string;
+  text: string;
+};
+
+export const changelog: Change[] = [
   {
-    id: 'rcoem',
-    title: 'B.Tech, Computer Science & Engineering — Shri Ramdeobaba College of Engineering and Management, Nagpur',
-    when: '2021–2025',
-    text: 'Where the building started: an automatic timetable generator, a fitness tracker for myself, a Telegram bot that reminds me of things.',
+    draft: draftAt(2021, 8),
+    when: '2021',
+    phase: 'Student',
+    role: 'B.Tech, Computer Science',
+    where: 'Shri Ramdeobaba College of Engineering and Management, Nagpur',
+    text: 'Built an automatic timetable generator, a fitness tracker for myself, and a Telegram bot that reminds me of things.',
   },
   {
-    id: 'cloaked',
-    title: 'Cloaked — backend engineering intern',
-    when: 'May–Jun 2024',
-    text: 'A New York privacy startup. I built their self-service account reset.',
+    draft: draftAt(2024, 5),
+    when: 'May 2024',
+    phase: 'Engineer',
+    role: 'Backend engineering intern',
+    where: 'Cloaked · New York',
+    text: 'A privacy startup. I built their self-service account reset.',
   },
   {
-    id: 'breath',
-    title: 'Breath AI — software development intern',
-    when: 'Jan–Jul 2025',
+    draft: draftAt(2025, 1),
+    when: 'Jan 2025',
+    phase: 'Engineer',
+    role: 'Software development intern',
+    where: 'Breath AI',
     text: 'Physiological signal processing, anomaly detection, visualisation, and automating the boring parts.',
   },
   {
-    id: 'anaira',
-    title: 'Anaira AI — software development engineer',
-    when: 'Jan–Jun 2026',
-    text: 'Backend and production AI infrastructure: RAG applications, async processing, distributed systems — mostly moving proofs of concept into production.',
+    draft: draftAt(2026, 1),
+    when: 'Jan 2026',
+    phase: 'Engineer',
+    role: 'Software development engineer',
+    where: 'Anaira AI',
+    text: 'Production AI infrastructure — RAG, async processing, distributed systems — mostly moving proofs of concept into production.',
   },
   {
-    id: 'ravi',
-    title: 'Ravi — co-founder & president',
-    when: 'now',
-    text: 'See above.',
+    draft: 'now',
+    when: 'Now',
+    phase: 'Founder',
+    role: 'Co-founder & President',
+    where: 'Ravi',
+    text: 'Building Ravix.',
   },
 ];
 
-export const alsoBuilt = 'On the side: local AI agents, time-series processing, and whatever experiment is open in the other tab.';
-export const tools = 'Usually written in Python (Django, DRF, FastAPI) and TypeScript (React), on Postgres, Redis and Docker.';
+export const toolbox =
+  'Usually in Python (Django, DRF, FastAPI) and TypeScript (React), on Postgres, Redis and Docker. On the side: local AI agents and time-series experiments.';
