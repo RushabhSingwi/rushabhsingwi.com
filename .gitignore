@@ -1,0 +1,19 @@
+# Private source media — never commit or deploy
+raw-assets/
+private/
+*.HEIC
+*.heic
+*.heif
+
+# build
+dist/
+.astro/
+node_modules/
+.wrangler/
+test-results/
+playwright-report/
+.lighthouse/
+.DS_Store
+.env
+.env.*
+concepts/

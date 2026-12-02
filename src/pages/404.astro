@@ -1,0 +1,41 @@
+---
+/** 404 — a page struck from the draft. The wall photo: arms open at a dead end. */
+import Base from '../layouts/Base.astro';
+import Sheet from '../components/Sheet.astro';
+import Photo from '../components/Photo.astro';
+import { photos } from '../content/photos';
+---
+<Base title="Not in this draft" noindex>
+  <main id="main" class="lost">
+    <span id="top"></span>
+    <Sheet id="missing" n="404" label="struck" total="" headingId="lost-title">
+      <Fragment slot="margin">cut in an earlier revision. or never written.</Fragment>
+      <div class="grid">
+        <div>
+          <h1 id="lost-title"><del>This page</del></h1>
+          <p class="t">Not in this draft. The short links (<a href="https://rushabhsingwi.com/meets">/meets</a>, <a href="https://rushabhsingwi.com/li">/li</a>, <a href="https://rushabhsingwi.com/x">/x</a>…) still work.</p>
+          <p class="mono back"><a href="/">← back to the desk</a></p>
+        </div>
+        <figure>
+          <Photo photo={photos.wall} sizes="(min-width: 900px) 320px, 70vw" widths={[320, 480, 640, 900]} eager />
+          <figcaption class="mono">{photos.wall.taken} · a dead end. arms open anyway.</figcaption>
+        </figure>
+      </div>
+    </Sheet>
+  </main>
+</Base>
+
+<style>
+  .lost { min-height: 100svh; display: grid; align-content: center; padding: 24px 0; }
+  .grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 320px); gap: 48px; align-items: end; }
+  h1 { font-size: var(--step-display); }
+  del { text-decoration-color: var(--pencil); text-decoration-thickness: .08em; }
+  .t { margin-top: 24px; max-width: 36ch; font-size: var(--step-1); line-height: 1.4; }
+  .t a { color: var(--pencil); }
+  .back { margin-top: 28px; }
+  .back a { color: var(--ink); }
+  figure { margin: 0; }
+  figure :global(img) { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; }
+  figcaption { margin-top: 8px; color: var(--graphite); }
+  @media (max-width: 899px) { .grid { grid-template-columns: 1fr; } figure { max-width: 300px; } }
+</style>

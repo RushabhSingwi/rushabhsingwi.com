@@ -1,0 +1,82 @@
+---
+import '../styles/global.css';
+import { profile, sameAs } from '../content/profile';
+
+interface Props {
+  title?: string;
+  description?: string;
+  /** Pages that shouldn't be indexed (e.g. 404). */
+  noindex?: boolean;
+  jsonLd?: boolean;
+}
+const { title, description = profile.description, noindex = false, jsonLd = false } = Astro.props;
+const fullTitle = title ? `${title} — ${profile.name}` : profile.name;
+// build.format 'file' makes pathname '/index.html' or '/foo.html'; canonical URLs have neither.
+const cleanPath = Astro.url.pathname.replace(/index\.html$/, '').replace(/\.html$/, '') || '/';
+const canonical = new URL(cleanPath, profile.site).href;
+const ogImage = new URL('/og.jpg', profile.site).href;
+
+const person = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: profile.name,
+  url: profile.site,
+  image: new URL('/og.jpg', profile.site).href,
+  jobTitle: profile.role,
+  worksFor: { '@type': 'Organization', name: profile.company, url: profile.product.url },
+  alumniOf: { '@type': 'CollegeOrUniversity', name: 'Shri Ramdeobaba College of Engineering and Management' },
+  address: { '@type': 'PostalAddress', addressCountry: 'IN' },
+  knowsAbout: ['Software engineering', 'Backend systems', 'AI engineering', 'Distributed systems'],
+  sameAs,
+};
+---
+<!doctype html>
+<html lang="en-IN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+    <meta name="theme-color" content="#13100d" />
+    <meta name="color-scheme" content="dark light" />
+
+    <link rel="preload" href="/fonts/fraunces-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/plex-mono-400.woff2" as="font" type="font/woff2" crossorigin />
+
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={profile.name} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Rushabh Singwi’s desk at dusk, with the title: This is where I build Ravix." />
+    <meta property="og:locale" content="en_IN" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:creator" content="@RushabhSingwi" />
+
+    {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(person)} />}
+    <script is:inline>
+      // The italic (red-pencil) face isn't needed above the fold: fetch it once the page has loaded.
+      addEventListener('load', function () {
+        if (!('FontFace' in window)) return;
+        new FontFace('Fraunces', 'url(/fonts/fraunces-italic.woff2) format("woff2")', { style: 'italic', weight: '300 460', display: 'swap' })
+          .load().then(function (f) { document.fonts.add(f); }).catch(function () {});
+      });
+      // Restore the absurd edition for this tab, if unlocked. Runs before paint.
+      try { if (sessionStorage.getItem('absurd') === '1') document.documentElement.dataset.absurd = ''; } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <slot />
+  </body>
+</html>

@@ -1,0 +1,134 @@
+---
+/**
+ * Proof 02 — the Mac mini: what it's built on.
+ * Numbered hotspots on the close-up and the inventory are one control: pick either.
+ * Works without JS (everything is listed); with JS, picking shows the item's line under the plate.
+ */
+import Sheet from './Sheet.astro';
+import Photo from './Photo.astro';
+import { photos } from '../content/photos';
+import { setup, setupMargin, setupTitle } from '../content/setup';
+
+const pictured = setup.filter((i) => i.spot);
+const elsewhere = setup.filter((i) => !i.spot);
+const num = (id: string) => String(pictured.findIndex((p) => p.id === id) + 1);
+---
+<Sheet id="setup" n="02" label="the Mac mini" headingId="setup-title">
+  <Fragment slot="margin">{setupMargin}</Fragment>
+
+  <h2 id="setup-title">{setupTitle}</h2>
+
+  <div class="desk" data-setup>
+    <figure class="plate">
+      <div class="frame">
+        <Photo photo={photos.deskClose} sizes="(min-width: 1240px) 700px, (min-width: 1024px) 56vw, 92vw" widths={[480, 720, 960, 1280, 1600, 2000]} class="plate-img" />
+        {pictured.map((i) => (
+          <button type="button" class="hs" data-item={i.id} style={`left:${i.spot!.x}%;top:${i.spot!.y}%`} aria-label={`${num(i.id)}. ${i.name}`} aria-pressed="false" tabindex="-1">
+            <span aria-hidden="true">{num(i.id)}</span>
+          </button>
+        ))}
+      </div>
+      <figcaption class="readout mono" aria-live="polite">
+        <span data-readout>Pick a number, or anything in the list.</span>
+      </figcaption>
+    </figure>
+
+    <ol class="inv" aria-label="On the desk">
+      {pictured.map((i) => (
+        <li>
+          <button type="button" class="row" data-item={i.id} aria-pressed="false" data-line={`${num(i.id)} · ${i.name} — ${i.detail}${i.note ? ' ' + i.note : ''}`}>
+            <span class="n mono">{num(i.id)}</span>
+            <span class="nm">{i.name}</span>
+            <span class="k mono">{i.kind}</span>
+          </button>
+          <p class="dt">{i.detail}{i.note && <span class="pn"> {i.note}</span>}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
+
+  <Fragment slot="notes">
+    <h3 class="nh">Not in this frame</h3>
+    <dl class="else">
+      {elsewhere.map((i) => (
+        <div>
+          <dt>{i.name}</dt>
+          <dd>{i.detail} <span class="w">— {i.elsewhere}</span></dd>
+        </div>
+      ))}
+    </dl>
+  </Fragment>
+</Sheet>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-setup]').forEach((root) => {
+    root.classList.add('js');
+    const readout = root.querySelector<HTMLElement>('[data-readout]')!;
+    const all = root.querySelectorAll<HTMLButtonElement>('[data-item]');
+    const lines = new Map<string, string>();
+    root.querySelectorAll<HTMLElement>('.row').forEach((r) => lines.set(r.dataset.item!, r.dataset.line!));
+    let current: string | null = null;
+
+    const select = (id: string | null) => {
+      current = id;
+      all.forEach((b) => {
+        const on = b.dataset.item === id;
+        b.setAttribute('aria-pressed', String(on));
+        b.classList.toggle('on', on);
+      });
+      readout.textContent = id ? lines.get(id)! : 'Pick a number, or anything in the list.';
+    };
+    all.forEach((b) => {
+      b.addEventListener('click', () => select(current === b.dataset.item ? null : b.dataset.item!));
+      // Hover previews on devices that actually hover.
+      b.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') all.forEach((x) => x.classList.toggle('peek', x.dataset.item === b.dataset.item)); });
+      b.addEventListener('pointerleave', () => all.forEach((x) => x.classList.remove('peek')));
+    });
+  });
+</script>
+
+<style>
+  h2 { font-size: var(--step-2); }
+  .desk { margin-top: var(--s6); display: grid; gap: var(--s6); }
+  .plate { margin: 0; }
+  .frame { position: relative; }
+  .frame :global(.plate-img) { width: 100%; border: 1px solid var(--ink); }
+  .readout { display: block; margin-top: var(--s3); min-height: 3.2em; color: var(--graphite); }
+  .js .readout { color: var(--ink); }
+
+  .hs {
+    position: absolute; width: 28px; height: 28px; margin: -14px 0 0 -14px; padding: 0;
+    border-radius: 50%; border: 1.5px solid var(--paper); background: rgba(21, 19, 15, .72); color: var(--paper);
+    font: 500 11px/1 var(--mono); cursor: pointer; display: grid; place-items: center;
+    transition: transform .2s var(--ease), background-color .2s, box-shadow .2s;
+  }
+  .hs::before { content: ''; position: absolute; inset: -10px; border-radius: 50%; }
+  .hs.peek, .hs.on { background: var(--pencil); border-color: var(--pencil); box-shadow: 0 0 0 6px rgba(194, 55, 26, .25); transform: scale(1.1); }
+
+  .inv { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--ink); }
+  .inv li { border-bottom: 1px solid var(--rule); }
+  .row {
+    width: 100%; display: grid; grid-template-columns: 1.75rem 1fr auto; gap: var(--s3); align-items: baseline;
+    background: none; border: 0; padding: 12px 0; text-align: left; cursor: pointer; color: var(--ink);
+  }
+  .row .nm { font-size: 1.0625rem; line-height: 1.3; }
+  .row .n { color: var(--pencil); }
+  .row .k { color: var(--graphite); }
+  .row.peek .nm, .row.on .nm { color: var(--pencil); }
+  .dt { font-size: .9375rem; color: #3b3630; padding: 0 0 12px calc(1.75rem + var(--s3)); margin-top: -4px; }
+  .dt .pn { font-style: italic; color: var(--pencil); font-variation-settings: 'SOFT' 100, 'WONK' 1; }
+  /* With JS, only the picked item's detail opens in the list; the readout carries it too. */
+  .js .dt { display: none; }
+  .js .row.on + .dt { display: block; }
+
+  .nh { font: 500 .6875rem var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink); margin-bottom: var(--s3); }
+  .else { margin: 0; display: grid; gap: var(--s4); }
+  .else dt { color: var(--ink); font-weight: 500; }
+  .else dd { margin: 2px 0 0; }
+  .else .w { color: var(--pencil); }
+
+  @media (min-width: 1240px) {
+    .desk { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (hover: none) { .hs { width: 32px; height: 32px; margin: -16px 0 0 -16px; } }
+</style>

@@ -1,0 +1,25 @@
+---
+/** "Draft 23" — the draft number is his age. Computed at build, corrected in the browser on/after each birthday. */
+import { profile } from '../content/profile';
+
+function ageOn(d: Date) {
+  const { year, month, day } = profile.birthday;
+  let age = d.getFullYear() - year;
+  if (d.getMonth() + 1 < month || (d.getMonth() + 1 === month && d.getDate() < day)) age--;
+  return age;
+}
+const n = ageOn(new Date());
+const b = profile.birthday;
+---
+<span class="draft">Draft <span data-draft data-born={`${b.year}-${b.month}-${b.day}`}>{n}</span></span>
+<script>
+  const els = document.querySelectorAll<HTMLElement>('[data-draft]');
+  els.forEach((el) => {
+    const [y, m, d] = (el.dataset.born ?? '').split('-').map(Number);
+    if (!y) return;
+    const now = new Date();
+    let age = now.getFullYear() - y;
+    if (now.getMonth() + 1 < m || (now.getMonth() + 1 === m && now.getDate() < d)) age--;
+    el.textContent = String(age);
+  });
+</script>

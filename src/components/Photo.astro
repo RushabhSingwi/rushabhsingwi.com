@@ -1,0 +1,31 @@
+---
+import { Picture } from 'astro:assets';
+import type { Photo as PhotoT } from '../content/photos';
+
+interface Props {
+  photo: PhotoT;
+  sizes: string;
+  widths?: number[];
+  class?: string;
+  eager?: boolean;
+  /** Decorative duplicates (e.g. the dimmed room behind the sheets) pass alt="" */
+  decorative?: boolean;
+}
+const { photo, sizes, widths, class: cls, eager = false, decorative = false } = Astro.props;
+const max = photo.src.width;
+const ws = (widths ?? [360, 540, 720, 960, 1280, 1600, 2000, 2400]).filter((w) => w <= max);
+if (!ws.includes(max) && max < 2400) ws.push(max);
+---
+<Picture
+  src={photo.src}
+  alt={decorative ? '' : photo.alt}
+  formats={['webp']}
+  widths={ws}
+  sizes={sizes}
+  quality={72}
+  class={cls}
+  loading={eager ? 'eager' : 'lazy'}
+  decoding={eager ? 'sync' : 'async'}
+  fetchpriority={eager ? 'high' : undefined}
+  style={photo.focus ? `object-position:${photo.focus}` : undefined}
+/>

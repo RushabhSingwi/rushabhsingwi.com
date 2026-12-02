@@ -1,0 +1,146 @@
+---
+/**
+ * Proof 04 — the locked screen: how to reach me. Ends in a colophon.
+ * The lock screen accepts any password and offers a call instead.
+ * A password containing "absurd" toggles the absurd edition (see global.css).
+ */
+import Sheet from './Sheet.astro';
+import Photo from './Photo.astro';
+import Draft from './Draft.astro';
+import { photos } from '../content/photos';
+import { links, email, profile } from '../content/profile';
+import { colophon } from '../content/room';
+
+const year = new Date().getFullYear();
+---
+<Sheet id="hello" n="04" label="the locked screen" headingId="hello-title">
+  <Fragment slot="margin">corrections welcome.</Fragment>
+
+  <h2 id="hello-title">{colophon.title}</h2>
+  <p class="lede">{colophon.body}</p>
+
+  <ul class="links">
+    {links.map((l) => (
+      <li>
+        <a href={l.href} rel="me noopener">
+          <span class="ll">{l.label}</span>
+          {l.note && <span class="ln mono">{l.note}</span>}
+          <span class="ls mono">rushabhsingwi.com{l.short}</span>
+        </a>
+      </li>
+    ))}
+    {email && (
+      <li><a href={`mailto:${email}`}><span class="ll">Email</span><span class="ls mono">{email}</span></a></li>
+    )}
+  </ul>
+
+  <form class="lock" data-lock autocomplete="off">
+    <div class="lock-screen" aria-hidden="true">
+      <span class="lock-time">5:48</span>
+      <span class="lock-date mono">Sun 8 Nov</span>
+    </div>
+    <label for="lock-pw" class="mono">{colophon.lockPrompt}</label>
+    <div class="lock-row">
+      <input id="lock-pw" name="pw" type="password" placeholder="Enter Password" autocomplete="off" spellcheck="false" />
+      <button type="submit" class="mono" aria-label="Unlock">→</button>
+    </div>
+    <p class="lock-reply mono" role="status" aria-live="polite" data-reply></p>
+  </form>
+
+  <Fragment slot="notes">
+    <div class="colophon">
+      <h3 class="nh">Colophon</h3>
+      <figure class="author">
+        <Photo photo={photos.mural} sizes="200px" widths={[200, 400]} />
+        <figcaption>The author{photos.mural.taken ? `, ${photos.mural.taken}` : ''}. Still up.</figcaption>
+      </figure>
+      <p>{colophon.set} {colophon.photos}</p>
+      <figure class="ferrari">
+        <Photo photo={photos.ferrari} sizes="200px" widths={[200, 400]} />
+        <figcaption>Exhibit: the Ferrari. {photos.ferrari.taken}</figcaption>
+      </figure>
+      <p>{colophon.influences}</p>
+      <p>{colophon.built}</p>
+      <p><Draft />. {colophon.revision}</p>
+      <p class="c">© {year} {profile.name}</p>
+    </div>
+  </Fragment>
+</Sheet>
+
+<script>
+  import { colophon } from '../content/room';
+  document.querySelectorAll<HTMLFormElement>('[data-lock]').forEach((form) => {
+    const input = form.querySelector('input')!;
+    const reply = form.querySelector<HTMLElement>('[data-reply]')!;
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const v = input.value.trim().toLowerCase();
+      input.value = '';
+      form.classList.remove('shake');
+      void form.offsetWidth;
+      form.classList.add('shake');
+      if (v.includes('absurd')) {
+        const root = document.documentElement;
+        const on = !('absurd' in root.dataset);
+        if (on) root.dataset.absurd = ''; else delete root.dataset.absurd;
+        try { sessionStorage.setItem('absurd', on ? '1' : '0'); } catch {}
+        reply.textContent = on ? colophon.lockAbsurd : colophon.lockSane;
+        return;
+      }
+      reply.innerHTML = '';
+      const a = document.createElement('a');
+      a.href = 'https://rushabhsingwi.com/meets';
+      a.textContent = colophon.lockReply;
+      reply.append(a);
+    });
+  });
+</script>
+
+<style>
+  h2 { font-size: var(--step-display); }
+  .lede { margin-top: var(--s5); font-size: var(--step-1); line-height: 1.4; max-width: 30ch; }
+  .links { list-style: none; margin: var(--s7) 0 0; padding: 0; border-top: 1px solid var(--ink); }
+  .links a {
+    display: grid; grid-template-columns: auto 1fr auto; align-items: baseline; gap: var(--s4);
+    padding: 14px 0; border-bottom: 1px solid var(--rule); text-decoration: none; color: var(--ink);
+  }
+  .ll { font-size: var(--step-1); transition: color .2s; }
+  .ln { color: var(--graphite); }
+  .ls { grid-column: 3; color: var(--graphite); text-align: right; transition: color .2s; }
+  .links a:hover .ll, .links a:hover .ls { color: var(--pencil); }
+
+  .lock { margin-top: var(--s7); background: #1b1814; color: #efe5d3; padding: var(--s5); max-width: 520px; }
+  .lock-screen { display: flex; flex-direction: column; align-items: center; padding: var(--s5) 0 var(--s4); background: linear-gradient(#cfcbd2, #8e8a93); color: #fff; margin-bottom: var(--s4); }
+  .lock-time { font: 300 3.25rem/1 var(--serif); font-variation-settings: 'opsz' 144; letter-spacing: -.02em; }
+  .lock-date { opacity: .9; margin-top: 4px; }
+  .lock label { display: block; color: #bdb2a3; margin-bottom: var(--s2); }
+  .lock-row { display: flex; gap: var(--s2); }
+  .lock input {
+    flex: 1; min-width: 0; font: 400 1rem var(--mono); background: #0f0c09; color: #efe5d3;
+    border: 1px solid #4a3c2e; border-radius: 999px; padding: 10px 16px;
+  }
+  .lock button { min-width: 44px; border-radius: 999px; border: 1px solid #4a3c2e; background: #2a241d; color: #efe5d3; cursor: pointer; }
+  .lock-reply { min-height: 1.6em; margin-top: var(--s3); color: var(--lamp); }
+  .lock-reply :global(a) { color: var(--lamp); }
+  @media (prefers-reduced-motion: no-preference) {
+    .lock.shake .lock-row { animation: shake .4s; }
+    @keyframes shake { 20%, 60% { translate: -6px 0; } 40%, 80% { translate: 6px 0; } }
+  }
+
+  .nh { font: 500 .6875rem var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink); margin-bottom: var(--s3); }
+  .colophon { display: grid; gap: var(--s3); }
+  .colophon figure { margin: 0; }
+  .colophon figure :global(img) { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; filter: grayscale(.15); }
+  .colophon .ferrari :global(img) { aspect-ratio: 4 / 3; }
+  .colophon figcaption { margin-top: 6px; color: var(--graphite); }
+  .colophon .c { color: var(--ink); }
+  @media (max-width: 1023px) {
+    .colophon { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+    .colophon > p, .colophon > .nh { grid-column: 1 / -1; }
+  }
+  @media (max-width: 899px) {
+    .links a { grid-template-columns: 1fr auto; }
+    .ln { display: none; }
+    .ls { grid-column: 2; }
+  }
+</style>

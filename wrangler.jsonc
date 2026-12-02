@@ -1,0 +1,13 @@
+// Cloudflare Workers — static assets only (no Worker script, no server code).
+// See DEPLOYMENT.md before attaching the custom domain: Cloudflare Redirect Rules
+// for the short links (/meets, /insta, /li, /x, /gh, /yt) run BEFORE this and must stay.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "rushabhsingwi",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page",
+    "html_handling": "drop-trailing-slash"
+  }
+}

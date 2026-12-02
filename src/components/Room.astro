@@ -1,0 +1,160 @@
+---
+/**
+ * The cover. The real desk at 17:47 on Diwali. Four objects lead to four proofs.
+ * Hotspots and the index are the same links; hovering one lights the other (CSS :has, no JS).
+ */
+import Photo from './Photo.astro';
+import Draft from './Draft.astro';
+import { photos } from '../content/photos';
+import { room, chapters } from '../content/room';
+import { profile } from '../content/profile';
+
+const pairRules = chapters
+  .map((c) => `.room:has([data-ch="${c.id}"]:is(:hover,:focus-visible)) [data-ch="${c.id}"]{--on:1}`)
+  .join('');
+---
+<header class="room" id="top">
+  <style set:html={pairRules}></style>
+  <div class="room-inner">
+    <figure class="room-photo">
+      <div class="room-frame">
+        <Photo photo={photos.deskRoom} eager sizes="(min-width: 900px) min(66svh, 46vw), min(calc(100vw - 32px), 51svh)" widths={[480, 640, 800, 1000, 1280, 1600, 1800]} class="room-img" />
+        <div class="room-glow" aria-hidden="true"></div>
+        {chapters.map((c) => (
+          <a class="spot" data-ch={c.id} href={`#${c.id}`} style={`left:${c.spot.x}%;top:${c.spot.y}%`} aria-label={`${c.n} ${c.object}: ${c.meaning}`} tabindex="-1">
+            <span aria-hidden="true">{c.n}</span>
+          </a>
+        ))}
+      </div>
+      <figcaption class="mono">{room.caption}</figcaption>
+    </figure>
+
+    <div class="room-text">
+      <div class="room-top mono">
+        <span>{profile.name}</span>
+        <span><Draft /> · <span class="nf">not final</span></span>
+      </div>
+      <h1>
+        {room.title}
+        <span class="soft">{room.titleSoft}</span>
+      </h1>
+      <p class="intro">{room.intro}</p>
+      <nav aria-label="On the desk">
+        <ol class="index">
+          {chapters.map((c) => (
+            <li>
+              <a href={`#${c.id}`} data-ch={c.id}>
+                <span class="n mono">{c.n}</span>
+                <span class="obj">{c.object}</span>
+                <span class="mean mono">{c.meaning}</span>
+              </a>
+            </li>
+          ))}
+        </ol>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<style>
+  .room {
+    position: relative;
+    z-index: 0;
+    background: var(--night);
+    color: var(--cream);
+  }
+  .room-inner {
+    max-width: 1480px;
+    margin: 0 auto;
+    padding: var(--s5) var(--gutter) var(--s7);
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--s6);
+  }
+  .room-photo { margin: 0; }
+  .room-frame { position: relative; aspect-ratio: 3 / 4; overflow: hidden; border-radius: 2px; background: var(--night-2); }
+  .room-frame :global(.room-img) { width: 100%; height: 100%; object-fit: cover; filter: brightness(.78) contrast(1.04) saturate(.92); }
+  .room-glow {
+    position: absolute; left: 17%; top: 28%; width: 32%; height: 30%;
+    background: radial-gradient(closest-side, rgba(242, 162, 58, .38), transparent 72%);
+    mix-blend-mode: screen; pointer-events: none;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .room-frame :global(.room-img) { animation: lights-on 1.6s var(--ease) both; }
+    .room-glow { animation: glow 2.4s var(--ease) .3s both; }
+    @keyframes lights-on { from { filter: brightness(.25) saturate(.6); } }
+    @keyframes glow { from { opacity: 0; } }
+  }
+  .room-photo figcaption { margin-top: var(--s3); color: var(--cream-soft); }
+
+  .spot {
+    --on: 0;
+    position: absolute; width: 30px; height: 30px; margin: -15px 0 0 -15px;
+    display: grid; place-items: center; border-radius: 50%;
+    border: 1.5px solid var(--lamp);
+    background: color-mix(in oklab, var(--night) calc(70% - var(--on) * 70%), var(--lamp));
+    color: color-mix(in oklab, var(--lamp) calc(100% - var(--on) * 100%), var(--night));
+    font: 500 11px/1 var(--mono); text-decoration: none;
+    box-shadow: 0 0 0 calc(var(--on) * 7px) rgba(242, 162, 58, .22);
+    transition: background-color .25s, color .25s, box-shadow .25s var(--ease);
+  }
+  .spot::before { content: ''; position: absolute; inset: -9px; border-radius: 50%; } /* 48px touch target */
+
+  .room-top { display: flex; justify-content: space-between; gap: var(--s4); color: var(--cream-soft); padding-bottom: var(--s3); border-bottom: 1px solid var(--night-line); }
+  .room-top .nf { color: var(--lamp); }
+  h1 { font-size: var(--step-display); margin-top: var(--s7); }
+  h1 .soft { display: block; color: var(--cream-soft); font-size: .62em; line-height: 1.08; margin-top: .25em; letter-spacing: -0.02em; }
+  .intro { margin-top: var(--s6); max-width: 38ch; color: var(--cream); font-size: var(--step-1); line-height: 1.45; font-variation-settings: 'opsz' 30; }
+
+  .index { list-style: none; margin: var(--s7) 0 0; padding: 0; border-top: 1px solid var(--night-line); }
+  .index a {
+    --on: 0;
+    display: grid; grid-template-columns: 2.5rem 1fr auto; align-items: baseline; gap: var(--s3);
+    padding: 14px 0; border-bottom: 1px solid var(--night-line); text-decoration: none;
+    transition: padding-left .3s var(--ease), color .2s;
+    color: color-mix(in oklab, var(--cream) calc(100% - var(--on) * 100%), var(--lamp));
+    padding-left: calc(var(--on) * 10px);
+  }
+  .index .n { color: var(--lamp); }
+  .index .obj { font-size: var(--step-1); line-height: 1.2; }
+  .index .mean { color: var(--cream-soft); text-align: right; }
+
+  @media (max-width: 899px) {
+    .room-inner { padding-top: var(--s4); }
+    .room-text { display: contents; }
+    .room-top { order: -3; }
+    h1 { order: -2; margin-top: var(--s2); }
+    .room-photo { order: -1; }
+    .room-frame { width: min(100%, 68svh * .75); margin-inline: auto; }
+    .room-photo figcaption { text-align: center; }
+    .intro { margin-top: 0; }
+    .index { margin-top: 0; }
+    .index .mean { display: none; }
+    .index a { grid-template-columns: 2.25rem 1fr; }
+  }
+
+  @media (min-width: 900px) {
+    .room-inner {
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: clamp(40px, 6vw, 112px);
+      align-items: center;
+      min-height: 100svh;
+      padding-block: var(--s6);
+    }
+    .room-frame { height: min(86svh, 1100px); width: auto; max-width: 48vw; }
+    .room-text { max-width: 640px; }
+    h1 { margin-top: clamp(32px, 6svh, 72px); }
+  }
+  /* Tall enough: the room stays behind the proofs, like paper laid on the desk. */
+  @media (min-width: 900px) and (min-height: 680px) {
+    .room { position: sticky; top: 0; height: 100svh; overflow: hidden; }
+    .room-inner { height: 100svh; }
+    .room::after {
+      content: ''; position: absolute; inset: 0; background: var(--night); opacity: 0; pointer-events: none;
+    }
+    @supports (animation-timeline: scroll()) {
+      .room::after { animation: dim linear both; animation-timeline: scroll(root); animation-range: 0 100svh; }
+      @keyframes dim { to { opacity: .55; } }
+    }
+  }
+</style>

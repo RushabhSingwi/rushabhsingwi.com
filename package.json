@@ -1,0 +1,33 @@
+{
+  "name": "rushabhsingwi.com",
+  "version": "1.0.0",
+  "description": "Personal website of Rushabh Singwi",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build && node scripts/check-routes.mjs",
+    "preview": "astro preview",
+    "check": "astro check",
+    "test:e2e": "playwright test",
+    "media": "node scripts/prepare-media.mjs",
+    "capture:ravix": "node scripts/capture-ravix.mjs",
+    "icons": "node scripts/make-icons.mjs",
+    "deploy": "npm run build && wrangler deploy",
+    "test": "npm run check && npm run build && playwright test"
+  },
+  "type": "module",
+  "dependencies": {
+    "astro": "^7.4.14",
+    "sharp": "^0.35.6"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@astrojs/sitemap": "^3.7.7",
+    "@axe-core/playwright": "^4.14.1",
+    "@fontsource-variable/fraunces": "^5.3.0",
+    "@fontsource/ibm-plex-mono": "^5.3.0",
+    "@playwright/test": "^1.65.2",
+    "typescript": "^6.0.3",
+    "wrangler": "^4.170.0"
+  },
+  "private": true
+}
