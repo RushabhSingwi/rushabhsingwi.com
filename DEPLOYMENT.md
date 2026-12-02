@@ -56,7 +56,7 @@ The site never creates pages at `/meets /insta /li /x /gh /yt /linkedin`. The li
    for p in / /meets /insta /li /x /gh /yt /nope; do printf "%-8s " $p; curl -s -o /dev/null -w "%{http_code} %{redirect_url}\n" https://rushabhsingwi.com$p; done
    curl -sI https://www.rushabhsingwi.com/ | grep -i location
    ```
-   Expected: `/` 200, the short links 302 to the same places as before, `/nope` 404 (the struck-proof page).
+   Expected: `/` 200, the short links 302 to the same places as before, `/nope` 404 (“This page isn’t in this draft”).
 
 ## Recommended (optional) redirect changes
 

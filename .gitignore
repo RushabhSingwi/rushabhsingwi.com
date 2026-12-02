@@ -17,3 +17,11 @@ playwright-report/
 .env
 .env.*
 concepts/
+
+# Third-party imagery that isn't cleared for publication (development placeholders only)
+dev-assets/
+
+# misc
+*.log
+.vscode/
+.idea/

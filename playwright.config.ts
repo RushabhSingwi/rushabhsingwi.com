@@ -7,7 +7,8 @@ export default defineConfig({
   reporter: 'list',
   use: { baseURL: 'http://localhost:4321' },
   webServer: {
-    command: 'npx astro preview --port 4321',
+    // --ignore-lock keeps Astro 7's preview in the foreground (without a TTY it otherwise backgrounds and exits).
+    command: 'npx astro preview --port 4321 --ignore-lock',
     url: 'http://localhost:4321',
     reuseExistingServer: true,
   },

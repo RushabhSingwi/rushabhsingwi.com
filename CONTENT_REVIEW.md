@@ -12,7 +12,7 @@ Already approved (3 Dec 2026): the sundae captioned *27.10.26 · birthday*, the 
 | **Cloaked**, “a New York privacy startup”, *May–Jun 2024* | `work.ts` | From your brief. Confirm you’re comfortable naming them. |
 | **Breath AI** *Jan–Jul 2025*, **Anaira AI** *Jan–Jun 2026* | `work.ts` | From your brief. |
 | Ravi: **co-founder & president**, shown as *now* (no start date) | `work.ts`, `profile.ts` | Add a start year if you want one. |
-| “Between Pune and Bangalore” | `src/content/room.ts` | From your brief. |
+| “Between Pune and Bangalore” | `src/content/story.ts` | From your brief. |
 | **CMF Headphone Pro** is the pair on the wall hooks | `src/content/setup.ts` | Two pairs hang on the wall in the room photo. I didn’t label which is which. |
 | Walking pad sits “under the standing desk, when it’s standing” | `setup.ts` | My wording. Confirm it’s used that way. |
 | Mac mini, “small enough to hide under the monitor riser” | `setup.ts` | Visible in the photo, but confirm. |
