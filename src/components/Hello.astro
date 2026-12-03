@@ -3,7 +3,6 @@
  * Scene 05 — Say hello. Straightforward links, then the credits, then a post-credits outtake.
  */
 import Photo from './Photo.astro';
-import Draft from './Draft.astro';
 import { photos } from '../content/photos';
 import { links, email, profile } from '../content/profile';
 import { hello, scenes } from '../content/story';
@@ -44,7 +43,6 @@ const rest = links.slice(1);
 
 <footer class="credits wrap mono">
   <div class="c-row">
-    <p><Draft /> · <span class="nf">not final</span>. {hello.revision}</p>
     <p>© {year} {profile.name}</p>
   </div>
   <div class="c-row small">

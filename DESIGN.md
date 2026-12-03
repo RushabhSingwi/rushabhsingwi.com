@@ -1,3 +1,5 @@
+> **4 Dec 2026, later:** the “Draft 23 / not final” framing is retired (no draft numbers, “not final”, revisions or *stet*). Opening = name + “Pune · Bangalore” + the four lines + the clip, no paragraph. Ravix is “02 For work”, after The goal. Header right: @uniquely_absurd. Read the rest of this file with that in mind.
+
 # Design — “Draft 23”
 
 ## The idea

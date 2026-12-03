@@ -13,9 +13,9 @@ test.describe('home', () => {
     await expect(h1).toHaveCount(1);
     await expect(h1).toHaveText(/Rushabh\s+Singwi/);
     await expect(h1).toBeInViewport();
-    await expect(page.locator('#top .intro')).toContainText('Ravix');
     await expect(page.locator('#top figure img')).toBeInViewport({ ratio: 0.3 });
-    // The four lines are stated up front and link to their chapters.
+    // The four lines are the introduction (no job title up front) and link to their chapters.
+    await expect(page.locator('#top')).not.toContainText('Co-founder');
     await expect(page.locator('#top .spec a')).toHaveCount(4);
   });
 
@@ -57,7 +57,7 @@ test.describe('home', () => {
       [...document.querySelectorAll<HTMLAnchorElement>('a[href^="#"]')].map((a) => a.getAttribute('href')!.slice(1)).filter((id) => id && !document.getElementById(id)),
     );
     expect(missing).toEqual([]);
-    for (const id of ['work', 'life', 'desk', 'hello']) {
+    for (const id of ['life', 'work', 'desk', 'hello']) {
       await page.locator(`header nav a[href="#${id}"]`).click();
       await expect(page.locator(`#${id} .marker`)).toBeInViewport();
     }
@@ -119,14 +119,6 @@ test.describe('home', () => {
     await expect(page.locator('html')).not.toHaveAttribute('data-absurd');
   });
 
-  test('draft number is the current age', async ({ page }) => {
-    const n = Number(await page.locator('[data-draft]').first().textContent());
-    const now = new Date();
-    let age = now.getFullYear() - 2003;
-    if (now.getMonth() + 1 < 10 || (now.getMonth() + 1 === 10 && now.getDate() < 27)) age--;
-    expect(n).toBe(age);
-  });
-
   test('loops play only in view, and can be paused', async ({ page }) => {
     const demo = page.locator('#work video');
     expect(await demo.evaluate((v: HTMLVideoElement) => v.paused)).toBe(true);
@@ -168,10 +160,10 @@ test('works without JavaScript: the whole story is readable', async ({ browser }
   await ctx.close();
 });
 
-test('404 is not in this draft', async ({ page }) => {
+test('404', async ({ page }) => {
   const res = await page.goto('/no-such-page');
   expect(res?.status()).toBe(404);
-  await expect(page.locator('h1')).toContainText('isn’t in this draft');
+  await expect(page.locator('h1')).toContainText('Nothing here');
   await expect(page.locator('main a[href="/"]')).toBeVisible();
   expect(await page.locator('meta[name="robots"]').getAttribute('content')).toBe('noindex');
 });

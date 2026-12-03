@@ -1,24 +1,19 @@
 ---
 /**
- * The cold open. Name, role, and the four lines stated up front as the spec: the thing still in development.
- * Beside it, the character beat: waveboard, basketball, phone, all at once, indoors.
- * The four lines are set small here (a table of contents for scene 02); “That’s the goal.” is saved for the end of that scene.
+ * The cold open. His name, the four lines as the introduction, and the character beat beside them:
+ * waveboard, basketball, phone, all at once, indoors. No paragraph, no job title: work has its own scene.
+ * “That’s the goal.” is saved for the end of scene 01.
  */
 import Loop from './Loop.astro';
 import Note from './Note.astro';
-import Draft from './Draft.astro';
 import { video } from '../content/photos';
 import { hero } from '../content/story';
 import { chapters } from '../content/goal';
 ---
 <section class="hero wrap" id="top" aria-labelledby="name">
   <div class="text">
-    <p class="kicker mono">
-      <Draft /> ·
-      <span class="nf">{hero.notFinal}<svg viewBox="0 0 120 40" aria-hidden="true" preserveAspectRatio="none"><path d="M64 4 C 100 2, 117 12, 114 22 C 110 34, 70 38, 40 36 C 12 34, 3 26, 6 17 C 9 8, 34 3, 72 5" pathLength="1" /></svg></span>
-    </p>
+    <p class="kicker mono">{hero.place}</p>
     <h1 id="name"><span>{hero.first}</span> <span>{hero.last}</span></h1>
-    <p class="intro">{hero.intro}</p>
     <nav class="spec" aria-label="The goal, in four lines">
       <p class="mono lbl">{hero.specLabel}</p>
       <ol>
@@ -49,23 +44,15 @@ import { chapters } from '../content/goal';
     min-height: calc(100svh - 52px);
   }
   .kicker { color: var(--muted); font-size: .8125rem; }
-  .nf { position: relative; color: var(--pencil); padding: 0 .2em; white-space: nowrap; }
-  .nf svg { position: absolute; left: -3%; top: -50%; width: 110%; height: 200%; overflow: visible; }
-  .nf path { fill: none; stroke: var(--pencil); stroke-width: 1.6; stroke-linecap: round; }
-  @media (prefers-reduced-motion: no-preference) {
-    .nf path { stroke-dasharray: 1 1; stroke-dashoffset: 1; animation: draw 1.1s cubic-bezier(.6, .05, .3, 1) .5s forwards; }
-    @keyframes draw { to { stroke-dashoffset: 0; } }
-  }
   h1 { font-size: clamp(4rem, 1rem + 9.6vw, 10rem); line-height: .84; letter-spacing: -0.05em; margin-top: 18px; font-stretch: 80%; }
   h1 span { display: block; }
-  .intro { margin-top: clamp(20px, 2.4vw, 32px); font-size: var(--t-lead); line-height: 1.4; max-width: 34ch; color: var(--ink-2); }
 
-  .spec { margin-top: clamp(28px, 3.4vw, 48px); border-top: 1px solid var(--ink); padding-top: 12px; display: grid; grid-template-columns: 5.5rem 1fr; max-width: 34rem; }
+  .spec { margin-top: clamp(32px, 4vw, 56px); border-top: 1px solid var(--ink); padding-top: 14px; display: grid; grid-template-columns: 5.5rem 1fr; max-width: 40rem; }
   .lbl { color: var(--muted); padding-top: .35em; }
   .spec ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
   .spec a {
-    text-decoration: none; font-size: clamp(1.125rem, .95rem + .55vw, 1.45rem); font-weight: 600; font-stretch: 86%;
-    letter-spacing: -0.02em; line-height: 1.35; display: inline-block;
+    text-decoration: none; font-size: clamp(1.6rem, 1.1rem + 1.5vw, 2.6rem); font-weight: 600; font-stretch: 84%;
+    letter-spacing: -0.03em; line-height: 1.12; display: inline-block;
   }
   .spec em { font-family: var(--pencil-font); font-style: normal; font-weight: 400; color: var(--pencil); font-variation-settings: 'opsz' 40; letter-spacing: -0.01em; }
   .spec a:hover { color: var(--pencil); }
@@ -80,8 +67,8 @@ import { chapters } from '../content/goal';
     .kicker { order: 1; }
     h1 { order: 2; }
     .clip { order: 3; margin-top: 24px; width: min(100%, 480px); }
-    .intro { order: 4; margin-top: 44px; }
-    .spec { order: 5; }
+    .spec { order: 4; margin-top: 44px; grid-template-columns: 1fr; }
+    .lbl { margin-bottom: 6px; }
     .n-clip { display: none; }
   }
   @media (max-width: 899px) and (min-width: 600px) { h1 span { display: inline; } }

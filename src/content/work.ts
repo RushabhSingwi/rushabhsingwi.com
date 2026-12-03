@@ -1,5 +1,4 @@
 /** Scene 01 (Ravix) and scene 02 (changelog). Ravix wording follows ravix.sh’s own public positioning. */
-import { profile } from './profile';
 
 export const ravix = {
   title: 'Coding agents, now multiplayer.',
@@ -14,17 +13,11 @@ export const ravix = {
     thread: 'one thread, the whole team',
     preview: 'the app, running',
   },
-  historyLabel: 'Revision history',
+  historyLabel: 'So far',
 };
 
-/** Draft number = age at the start of each chapter. */
-function draftAt(year: number, month: number) {
-  const b = profile.birthday;
-  return year - b.year - (month < b.month ? 1 : 0);
-}
-
 export type Change = {
-  draft: number | 'now';
+  now?: boolean;
   when: string;
   phase: 'Student' | 'Engineer' | 'Founder';
   role: string;
@@ -34,7 +27,6 @@ export type Change = {
 
 export const changelog: Change[] = [
   {
-    draft: draftAt(2021, 8),
     when: '2021',
     phase: 'Student',
     role: 'B.Tech, Computer Science',
@@ -42,7 +34,6 @@ export const changelog: Change[] = [
     text: 'Built an automatic timetable generator, a fitness tracker for myself, and a Telegram bot that reminds me of things.',
   },
   {
-    draft: draftAt(2024, 5),
     when: 'May 2024',
     phase: 'Engineer',
     role: 'Backend engineering intern',
@@ -50,7 +41,6 @@ export const changelog: Change[] = [
     text: 'A privacy startup. I built their self-service account reset.',
   },
   {
-    draft: draftAt(2025, 1),
     when: 'Jan 2025',
     phase: 'Engineer',
     role: 'Software development intern',
@@ -58,7 +48,6 @@ export const changelog: Change[] = [
     text: 'Physiological signal processing, anomaly detection, visualisation, and automating the boring parts.',
   },
   {
-    draft: draftAt(2026, 1),
     when: 'Jan 2026',
     phase: 'Engineer',
     role: 'Software development engineer',
@@ -66,7 +55,7 @@ export const changelog: Change[] = [
     text: 'Production AI infrastructure (RAG, async processing, distributed systems), mostly moving proofs of concept into production.',
   },
   {
-    draft: 'now',
+    now: true,
     when: 'Now',
     phase: 'Founder',
     role: 'Co-founder & President',

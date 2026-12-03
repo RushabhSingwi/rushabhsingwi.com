@@ -4,14 +4,14 @@ Personal site for **Rushabh Singwi**: co-founder & President at Ravi, building R
 
 **Start every session by reading `HANDOFF.md`.** It has the current state, open questions and the next-session plan. Design rationale is in `DESIGN.md`.
 
-## The concept: “Draft 23”
+## The concept
 
-A person still developing, presented as a working draft: **Draft 23 — not final** (the draft number is his age, computed from `profile.birthday`). One page, scenes in order:
+A person, not a job title. The “Draft 23 / not final” framing was **retired on 4 Dec 2026** (“gonna make it official now”): no draft numbers, “not final”, revisions or *stet* anywhere. The red pencil annotations stay. One page, scenes in order:
 
-1. **Cold open:** name, a sentence about the person (Ravix is one item in it, not the headline), the four lines stated up front as the spec, and the character beat: the waveboard + basketball + phone clip.
-2. **01 The goal:** opens on the mountain (“the goal, roughly”), four chapters with evidence in view (pull-ups, beach push-ups…), ends “That’s the goal. *stet*”.
-3. **02 Ravix:** the real public demo (trimmed) on a dark “screen”, then Ravix on his laptop in a café and the revision history (Draft 17 → 23).
-4. **03 The desk:** him at the desk + the Diwali close-up, hotspots open his own close-ups (stickers, Mac mini, PC + Valorant MVP, pegboard); one is shown from the start.
+1. **Opening:** his name, “Pune · Bangalore”, the four lines as the introduction (each links to its chapter), and the character beat: the waveboard + basketball + phone clip. **No paragraph and no job title.**
+2. **01 The goal:** opens on the mountain (“the goal, roughly”), four chapters with evidence in view (pull-ups, beach push-ups…), ends “That’s the goal.”
+3. **02 For work:** Ravix kept separate from who he is. The real public demo (trimmed) on a dark “screen”, then Ravix on his laptop in a café and “So far” (career, by year).
+4. **03 The desk:** him at the desk + the Diwali close-up; hotspots open his own close-ups (stickers, Mac mini, PC + Valorant MVP, pegboard); one is shown from the start.
 5. **04 Say hello:** then credits, then a post-credits outtake.
 
 Plus a 404.
@@ -22,7 +22,7 @@ Plus a 404.
   - Fraunces pencil italic: notes plus the last word of each of the four lines, nothing else.
   - Plex Mono: timestamps, drafts, labels.
 - **The main story is never behind an interaction.** Easter eggs (uniquely_absurd mode, the post-credits Ferrari) reward curiosity and hide nothing. No forms, no fake inputs.
-- **The person, not the title.** Co-founder & President is part of his life, not the whole of him: never lead with it (opening, OG image, meta description). It belongs in the Ravix scene.
+- **The person, not the title.** Co-founder & President is part of his life, not the whole of him: never lead with it (opening, OG image, meta description). Work is its own scene (“For work”). No long paragraphs in the opening.
 - **No em dashes** in anything published (copy, alt text, titles, OG image). Use commas, colons, full stops, parentheses or “·”. Check `dist/*.html` for “—” after a build.
 - **Restraint.** Improve composition before adding features.
   - Rejected by Rushabh: museum- or manuscript-like presentation, a desk-as-the-whole-interface, document overlays, too much serif, a fake password input.
@@ -32,13 +32,13 @@ Plus a 404.
 
 ```
 src/content/        ← ALL copy, links, photos, equipment: edit here, not in components
-  profile.ts        name, links, PROTECTED_ROUTES, birthday
+  profile.ts        name, links, PROTECTED_ROUTES
   story.ts          opening text, scene markers/nav, hello + credits copy
-  work.ts           Ravix copy + demo notes, revision history (draft numbers computed)
+  work.ts           Ravix copy + demo notes, career history
   goal.ts           four chapters: shots, captions, pencil notes (x/y in % of the shot)
   setup.ts          desk inventory, hotspots, close-up shots per item, desk notes
   photos.ts         every photo + every video loop: alt text, REAL `taken` time, crop focus
-src/components/     Hero, Ravix, Goal, Setup, Hello, Note, Loop, Photo, Draft
+src/components/     Hero, Ravix, Goal, Setup, Hello, Note, Loop, Photo
 src/layouts/Base.astro   head/SEO/JSON-LD, sticky header, reveal + note drawing, absurd mode
 src/styles/global.css    tokens, @font-face, shared photo treatment, absurd mode
 src/assets/photos/  metadata-free masters (from `npm run media`), committed
@@ -56,7 +56,7 @@ npm run build && npx astro preview --background   # serve dist/ (Astro 7 allows 
 node tests/shots.mjs <dir> http://localhost:4321 [390,768,1440,1920]   # review screenshots
 npm run media                       # raw pics/ → src/assets/photos + public/media (macOS sips + ffmpeg)
 npm run capture:ravix               # re-record the Ravix demo from ravix.sh
-npm run icons                       # favicons + og.jpg (re-run after each birthday)
+npm run icons                       # favicons + og.jpg
 ```
 
 After any visual change, **look at real screenshots at 390 and 1440 at minimum**. Compiling is not the same as looking right.

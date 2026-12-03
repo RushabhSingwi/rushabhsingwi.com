@@ -13,11 +13,11 @@ export const profile = {
   company: 'Ravi',
   product: { name: 'Ravix', url: 'https://ravix.sh' },
   based: 'Pune ⇄ Bangalore, India',
-  /** Used only to compute the draft number (= age) on the page. Approved for publication. */
+  /** Not shown on the page. Approved for publication; kept for reference. */
   birthday: { year: 2003, month: 10, day: 27 },
   site: 'https://rushabhsingwi.com',
   description:
-    'Rushabh Singwi. Draft 23, not final: builds things (Ravix, lately), lifts, rides, plays Valorant, reads the stoics. Still working on all of it.',
+    'Rushabh Singwi. Body of an athlete, mind of a stoic, spirit of a warrior, heart of a poet. That’s the goal.',
 } as const;
 
 /** Short links already live on Cloudflare (verified 2 Dec 2026). */

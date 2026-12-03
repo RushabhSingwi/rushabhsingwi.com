@@ -24,10 +24,6 @@ const mono = (size) => `<html><head><style>${font}
   b { font: 400 ${size * 0.5}px/1 P; font-variation-settings: 'opsz' 144; letter-spacing: -0.05em; color: #121110; margin-top: -${size * 0.06}px; margin-left: -${size * 0.03}px; }
 </style></head><body>${circle}<b>rs</b></body></html>`;
 
-// Draft number = age today (same rule as the page). Re-run `npm run icons` after each birthday.
-const born = { y: 2003, m: 10, d: 27 };
-const now = new Date();
-const draft = now.getFullYear() - born.y - (now.getMonth() + 1 < born.m || (now.getMonth() + 1 === born.m && now.getDate() < born.d) ? 1 : 0);
 const portrait = root + 'src/assets/photos/mountain.jpg';
 const pm = await sharp(portrait).metadata();
 const cw = Math.round(pm.height * 0.8);
@@ -44,7 +40,7 @@ const og = `<html><head><style>${font}
   .u { font: 400 18px M; color: #6b665e; }
   img { width: 440px; height: 518px; object-fit: cover; border-radius: 2px; }
 </style></head><body><div class="t">
-  <div class="k">Draft ${draft} · <b>not final<svg viewBox="0 0 120 40" preserveAspectRatio="none"><path d="M64 4 C 100 2, 117 12, 114 22 C 110 34, 70 38, 40 36 C 12 34, 3 26, 6 17 C 9 8, 34 3, 72 5" fill="none" stroke="#c8361a" stroke-width="2" stroke-linecap="round"/></svg></b></div>
+  <div class="k">Pune · Bangalore</div>
   <h1>Rushabh<br>Singwi</h1>
   <p>Body of an athlete.<br>Mind of a stoic.<br>Spirit of a warrior.<br>Heart of a poet.</p>
   <div class="u">rushabhsingwi.com</div></div>

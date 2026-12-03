@@ -4,13 +4,10 @@
  */
 
 export const hero = {
-  kicker: 'Draft 23',
-  notFinal: 'not final',
   first: 'Rushabh',
   last: 'Singwi',
-  intro:
-    'I like building things and finding out how they work. Lately that’s Ravix. Also: lifting, football, basketball, padel, waveboards, motorcycles, Valorant, anime, stoicism and poetry. Based between Pune and Bangalore. Still working on all of it.',
-  /** The four lines, stated up front as the spec. Each links to its chapter in scene 02. */
+  place: 'Pune · Bangalore',
+  /** The four lines are the introduction. Each links to its chapter in scene 01. */
   specLabel: 'the goal',
   /** Pencil note on the opening clip (observational, true). */
   note: 'ball, phone, board. all at once.',
@@ -20,7 +17,7 @@ export const hero = {
 /** Scene markers. `id` doubles as the anchor and the nav entry. */
 export const scenes = [
   { id: 'life', n: '01', label: 'The goal', nav: 'The goal' },
-  { id: 'work', n: '02', label: 'Currently building', nav: 'Ravix' },
+  { id: 'work', n: '02', label: 'For work', nav: 'Work' },
   { id: 'desk', n: '03', label: 'The desk', nav: 'Desk' },
   { id: 'hello', n: '04', label: 'Say hello', nav: 'Say hello' },
 ] as const;
@@ -34,7 +31,6 @@ export const hello = {
     'Photographs mine. Built with Astro. No tracking.',
     'Made under the influence of iced coffee, Naruto, Jujutsu Kaisen, Demon Slayer, Solo Leveling, Marvel, and Valorant.',
   ],
-  revision: 'Next revision: next birthday.',
   absurdHint: 'uniquely_absurd mode',
   postCredits: 'Not mine.',
 };

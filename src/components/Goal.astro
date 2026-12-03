@@ -3,7 +3,7 @@
  * Scene 02 — the goal. Opens on the mountain (“the goal, roughly”, pointing at the peaks) and pays it off
  * at the end. The four lines, each one a chapter with its photographs in plain view.
  * Every chapter has its own composition (tall & energetic / quiet / wide / scattered).
- * Ends on "That's the goal." with the proofreader's mark: stet — let it stand.
+ * Ends on "That's the goal."
  */
 import Photo from './Photo.astro';
 import Note from './Note.astro';
@@ -55,8 +55,7 @@ const sizes: Record<string, string[]> = {
     ))}
 
     <div class="end" data-reveal>
-      <p class="goal-end">{goalEnd}<span class="visually-hidden"> (Proofreader’s mark: stet, let it stand.)</span></p>
-      <p class="stet pencil" aria-hidden="true">stet<small>let it stand</small></p>
+      <p class="goal-end">{goalEnd}</p>
     </div>
   </div>
 </section>
@@ -128,8 +127,6 @@ const sizes: Record<string, string[]> = {
     background: radial-gradient(circle, var(--pencil) 1.6px, transparent 1.8px) 0 100% / 10px 6px repeat-x;
     padding-bottom: 14px;
   }
-  .stet { font-size: clamp(1.5rem, 1rem + 1.4vw, 2.25rem); padding-top: .6em; }
-  .stet small { display: block; font-size: .55em; color: var(--muted); }
 
   @media (max-width: 899px) {
     .ch { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 12px; row-gap: 14px; }

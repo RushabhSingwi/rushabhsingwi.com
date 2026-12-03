@@ -2,7 +2,6 @@
 import '../styles/global.css';
 import { profile, sameAs } from '../content/profile';
 import { scenes } from '../content/story';
-import Draft from '../components/Draft.astro';
 
 interface Props {
   title?: string;
@@ -63,7 +62,7 @@ const nav = scenes.filter((s) => s.nav);
     <meta property="og:image" content={ogImage} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Rushabh Singwi. Draft 23, not final." />
+    <meta property="og:image:alt" content="Rushabh Singwi." />
     <meta property="og:locale" content="en_IN" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:creator" content="@RushabhSingwi" />
@@ -84,7 +83,7 @@ const nav = scenes.filter((s) => s.nav);
             <ul>{nav.map((s) => <li><a href={`#${s.id}`} class:list={{ hi: s.id === 'hello' }}>{s.nav}</a></li>)}</ul>
           </nav>
         ) : <span />}
-        <span class="ver"><Draft /> · <span class="nf">not final</span></span>
+        <a class="ver" href="https://rushabhsingwi.com/insta" rel="me noopener">@uniquely_absurd</a>
       </div>
     </header>
     <slot />
@@ -129,8 +128,8 @@ const nav = scenes.filter((s) => s.nav);
       nav a { text-decoration: none; color: var(--muted); padding: 14px 0; }
       nav a:hover { color: var(--ink); }
       nav a.hi { color: var(--pencil); }
-      .ver { justify-self: end; color: var(--muted); white-space: nowrap; }
-      .ver .nf { color: var(--pencil); }
+      .ver { justify-self: end; color: var(--muted); white-space: nowrap; text-decoration: none; }
+      .ver:hover { color: var(--pencil); }
       @media (max-width: 699px) {
         .bar-in { grid-template-columns: auto 1fr; height: auto; padding-block: 10px; row-gap: 4px; }
         nav { grid-column: 1 / -1; grid-row: 2; }
