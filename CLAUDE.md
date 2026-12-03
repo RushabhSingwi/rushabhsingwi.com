@@ -26,6 +26,7 @@ Plus a 404.
 - **No em dashes** in anything published (copy, alt text, titles, OG image). Use commas, colons, full stops, parentheses or “·”. Check `dist/*.html` for “—” after a build.
 - **Restraint.** Improve composition before adding features.
   - Rejected by Rushabh: museum- or manuscript-like presentation, a desk-as-the-whole-interface, document overlays, too much serif, a fake password input.
+  - Contact links carry small single-colour brand icons (his request, 4 Dec 2026): `Icon.astro`, Simple Icons (CC0) inlined, LinkedIn's “in” drawn by hand. No other logos.
   - Generally unwanted: command palettes, theme toggles, skill grids, logos, counters, typing effects, AI gradients/orbs, glassmorphism, stock or AI imagery.
 
 ## Where things live

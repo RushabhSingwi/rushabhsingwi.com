@@ -54,6 +54,8 @@ test.describe('home', () => {
 
   test('contact is direct: a call link, no password or form', async ({ page }) => {
     await expect(page.locator('#hello a.call').first()).toHaveAttribute('href', 'https://rushabhsingwi.com/meets');
+    await expect(page.locator('#hello a[href="mailto:rushabh@ravi.id"]')).toBeVisible();
+    await expect(page.locator('#hello .links svg')).toHaveCount(5);
     await expect(page.locator('input, textarea, form')).toHaveCount(0);
   });
 
@@ -196,7 +198,7 @@ test('works without JavaScript: everything is readable', async ({ browser }) => 
   const ctx = await browser.newContext({ javaScriptEnabled: false, baseURL: 'http://localhost:4321' });
   const page = await ctx.newPage();
   await page.goto('/');
-  await expect(page.locator('#hello a.call')).toBeVisible();
+  for (const a of await page.locator('#hello a.call').all()) await expect(a).toBeVisible();
   await expect(page.locator('#explore a').first()).toBeVisible();
   await page.goto('/about');
   for (const id of ['athlete', 'stoic', 'warrior', 'poet']) await expect(page.locator(`#l-${id}`)).toHaveCSS('opacity', '1');

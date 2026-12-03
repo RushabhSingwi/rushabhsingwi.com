@@ -3,6 +3,7 @@
  * Scene 05 — Say hello. Straightforward links, then the credits, then a post-credits outtake.
  */
 import Photo from './Photo.astro';
+import Icon from './Icon.astro';
 import { photos } from '../content/photos';
 import { links, email, profile } from '../content/profile';
 import { hello, markers } from '../content/story';
@@ -19,14 +20,14 @@ const rest = links.slice(1);
       <h2 id="hello-title" data-reveal>{hello.title}</h2>
       <p class="lede" data-reveal>{hello.body}</p>
       <div class="actions" data-reveal>
-        <a class="call" href={primary.href} rel="noopener">{primary.label} <span aria-hidden="true">→</span></a>
-        {email && <a class="call ghost" href={`mailto:${email}`}>{email}</a>}
+        <a class="call" href={primary.href} rel="noopener"><Icon name={primary.icon} />{primary.label} <span aria-hidden="true">→</span></a>
+        {email && <a class="call ghost" href={`mailto:${email}`}><Icon name="mail" />{email}</a>}
       </div>
       <ul class="links" data-reveal>
         {rest.map((l) => (
           <li>
             <a href={l.href} rel="me noopener">
-              <span class="ll">{l.label}</span>
+              <span class="ll"><Icon name={l.icon} />{l.label}</span>
               <span class="ls mono">{l.note ?? `rushabhsingwi.com${l.short}`}</span>
               <span class="ar" aria-hidden="true">↗</span>
             </a>
@@ -72,7 +73,7 @@ const rest = links.slice(1);
   .call.ghost { background: transparent; color: var(--ink); border: 1px solid var(--ink); }
   .links { list-style: none; margin: 36px 0 0; padding: 0; border-top: 1px solid var(--rule); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 32px; }
   .links a { display: grid; grid-template-columns: 1fr auto auto; gap: 12px; align-items: baseline; padding: 14px 0; border-bottom: 1px solid var(--rule); text-decoration: none; }
-  .ll { font-size: 1.25rem; font-weight: 600; letter-spacing: -0.01em; }
+  .ll { font-size: 1.25rem; font-weight: 600; letter-spacing: -0.01em; display: inline-flex; align-items: center; gap: 10px; }
   .ls { color: var(--muted); }
   .ar { color: var(--muted); transition: color .2s, translate .2s; }
   .links a:hover .ll, .links a:hover .ar { color: var(--pencil); }

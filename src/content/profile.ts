@@ -23,20 +23,20 @@ export const profile = {
 /** Short links already live on Cloudflare (verified 2 Dec 2026). */
 export const PROTECTED_ROUTES = ['/meets', '/insta', '/li', '/x', '/gh', '/yt', '/linkedin'] as const;
 
-export type Link = { label: string; href: string; short?: string; note?: string };
+export type Link = { label: string; href: string; short?: string; note?: string; icon: 'video' | 'linkedin' | 'x' | 'instagram' | 'github' | 'youtube' };
 
 /** Order matters: this is the order on the "Say hello" page. */
 export const links: Link[] = [
-  { label: 'Video call', href: 'https://rushabhsingwi.com/meets', short: '/meets', note: 'my Meet room' },
-  { label: 'LinkedIn', href: 'https://rushabhsingwi.com/li', short: '/li' },
-  { label: 'X', href: 'https://rushabhsingwi.com/x', short: '/x' },
-  { label: 'Instagram', href: 'https://rushabhsingwi.com/insta', short: '/insta', note: '@uniquely_absurd' },
-  { label: 'GitHub', href: 'https://rushabhsingwi.com/gh', short: '/gh' },
-  { label: 'YouTube', href: 'https://rushabhsingwi.com/yt', short: '/yt', note: 'old experiments' },
+  { label: 'Video call', href: 'https://rushabhsingwi.com/meets', short: '/meets', note: 'my Meet room', icon: 'video' },
+  { label: 'LinkedIn', href: 'https://rushabhsingwi.com/li', short: '/li', icon: 'linkedin' },
+  { label: 'X', href: 'https://rushabhsingwi.com/x', short: '/x', icon: 'x' },
+  { label: 'Instagram', href: 'https://rushabhsingwi.com/insta', short: '/insta', note: '@uniquely_absurd', icon: 'instagram' },
+  { label: 'GitHub', href: 'https://rushabhsingwi.com/gh', short: '/gh', icon: 'github' },
+  { label: 'YouTube', href: 'https://rushabhsingwi.com/yt', short: '/yt', note: 'old experiments', icon: 'youtube' },
 ];
 
-/** Public email — not provided yet. Set a string to show a copy-email button. */
-export const email: string | null = null;
+/** Public email, shown as a button next to the video call (approved by him, 4 Dec 2026). */
+export const email: string | null = 'rushabh@ravi.id';
 
 /** Profiles for structured data (canonical destinations, not short links). */
 export const sameAs = [
