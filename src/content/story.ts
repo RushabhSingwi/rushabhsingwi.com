@@ -36,11 +36,5 @@ export const hello = {
   title: 'Say hello.',
   body: 'Building something interesting? Have something to share? Let’s talk.',
   author: 'The author, 00:53. Still up.',
-  colophon: [
-    'Set in Instrument Sans, Fraunces and IBM Plex Mono.',
-    'Photographs mine. Built with Astro. No tracking.',
-    'Made under the influence of iced coffee, Naruto, Jujutsu Kaisen, Demon Slayer, Solo Leveling, Marvel, and Valorant.',
-  ],
-  absurdHint: 'uniquely_absurd mode',
   postCredits: 'Not mine.',
 };

@@ -1,15 +1,14 @@
 ---
 /**
- * Scene 05 — Say hello. Straightforward links, then the credits, then a post-credits outtake.
+ * Scene 05 — Say hello. Straightforward links, then a post-credits outtake.
  */
 import Photo from './Photo.astro';
 import Icon from './Icon.astro';
 import { photos } from '../content/photos';
-import { links, email, profile } from '../content/profile';
+import { links, email } from '../content/profile';
 import { hello, markers } from '../content/story';
 
 const s = markers.hello;
-const year = new Date().getFullYear();
 const primary = links[0];
 const rest = links.slice(1);
 ---
@@ -42,18 +41,6 @@ const rest = links.slice(1);
   </div>
 </section>
 
-<footer class="credits wrap mono">
-  <div class="c-row">
-    <p>© {year} {profile.name}</p>
-  </div>
-  <div class="c-row small">
-    {hello.colophon.map((c) => <p>{c}</p>)}
-  </div>
-  <div class="c-row">
-    <button type="button" class="absurd" data-absurd-toggle aria-pressed="false">{hello.absurdHint}</button>
-  </div>
-</footer>
-
 <aside class="post wrap" aria-label="Post-credits">
   <p class="mono dots" aria-hidden="true">· · ·</p>
   <figure class="shot outtake">
@@ -81,14 +68,7 @@ const rest = links.slice(1);
   .author .media { aspect-ratio: 4 / 5; overflow: hidden; }
   .author .media :global(img) { width: 100%; height: 100%; object-fit: cover; }
 
-  .credits { margin-top: var(--scene); padding-top: 18px; padding-bottom: 24px; border-top: 1px solid var(--ink); color: var(--muted); display: grid; gap: 14px; }
-  .c-row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 24px; }
-  .c-row.small { justify-content: flex-start; flex-direction: column; }
-  .nf { color: var(--pencil); }
-  .absurd { background: none; border: 1px dashed var(--rule); border-radius: 999px; padding: 6px 12px; min-height: 32px; color: var(--muted); cursor: pointer; font: inherit; }
-  .absurd:hover, .absurd[aria-pressed='true'] { color: var(--pencil); border-color: var(--pencil); }
-
-  .post { padding-top: 120px; padding-bottom: 80px; display: grid; justify-items: center; gap: 24px; }
+  .post { padding-top: var(--scene); padding-bottom: 80px; display: grid; justify-items: center; gap: 24px; }
   .dots { color: var(--muted); letter-spacing: .4em; }
   .outtake { width: 240px; }
   .outtake .media { aspect-ratio: 4 / 3; overflow: hidden; rotate: -2deg; }

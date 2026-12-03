@@ -59,12 +59,10 @@ test.describe('home', () => {
     await expect(page.locator('input, textarea, form')).toHaveCount(0);
   });
 
-  test('uniquely_absurd mode: footer button and typing “absurd”', async ({ page }) => {
-    const btn = page.locator('[data-absurd-toggle]');
-    await btn.scrollIntoViewIfNeeded();
-    await btn.click();
+  test('no footer credits; uniquely_absurd mode still answers to typing “absurd”', async ({ page }) => {
+    await expect(page.locator('footer.credits, [data-absurd-toggle]')).toHaveCount(0);
+    await page.keyboard.type('absurd');
     await expect(page.locator('html')).toHaveAttribute('data-absurd', '');
-    await expect(btn).toHaveAttribute('aria-pressed', 'true');
     await page.reload();
     await expect(page.locator('html')).toHaveAttribute('data-absurd', '');
     await page.keyboard.type('absurd');
