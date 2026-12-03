@@ -1,17 +1,15 @@
 ---
 import '../styles/global.css';
 import { profile, sameAs } from '../content/profile';
-import { scenes } from '../content/story';
+import { nav } from '../content/story';
 
 interface Props {
   title?: string;
   description?: string;
   noindex?: boolean;
   jsonLd?: boolean;
-  /** Home shows section links; other pages link home. */
-  home?: boolean;
 }
-const { title, description = profile.description, noindex = false, jsonLd = false, home = false } = Astro.props;
+const { title, description = profile.description, noindex = false, jsonLd = false } = Astro.props;
 const fullTitle = title ? `${title} · ${profile.name}` : profile.name;
 // build.format 'file' makes pathname '/index.html' or '/foo.html'; canonical URLs have neither.
 const cleanPath = Astro.url.pathname.replace(/index\.html$/, '').replace(/\.html$/, '') || '/';
@@ -31,7 +29,6 @@ const person = {
   knowsAbout: ['Software engineering', 'Backend systems', 'AI engineering', 'Distributed systems'],
   sameAs,
 };
-const nav = scenes.filter((s) => s.nav);
 ---
 <!doctype html>
 <html lang="en-IN">
@@ -77,12 +74,10 @@ const nav = scenes.filter((s) => s.nav);
     <a class="skip" href="#main">Skip to content</a>
     <header class="bar">
       <div class="wrap bar-in mono">
-        <a class="who" href={home ? '#top' : '/'}>Rushabh Singwi</a>
-        {home ? (
-          <nav aria-label="Sections">
-            <ul>{nav.map((s) => <li><a href={`#${s.id}`} class:list={{ hi: s.id === 'hello' }}>{s.nav}</a></li>)}</ul>
-          </nav>
-        ) : <span />}
+        <a class="who" href="/">Rushabh Singwi</a>
+        <nav aria-label="Site">
+          <ul>{nav.map((n) => <li><a href={n.href} class:list={{ hi: 'hi' in n }} aria-current={cleanPath === n.href ? 'page' : undefined}>{n.label}</a></li>)}</ul>
+        </nav>
         <a class="ver" href="https://rushabhsingwi.com/insta" rel="me noopener">@uniquely_absurd</a>
       </div>
     </header>
@@ -128,6 +123,7 @@ const nav = scenes.filter((s) => s.nav);
       nav a { text-decoration: none; color: var(--muted); padding: 14px 0; }
       nav a:hover { color: var(--ink); }
       nav a.hi { color: var(--pencil); }
+      nav a[aria-current='page'] { color: var(--ink); text-decoration: underline; text-decoration-color: var(--pencil); text-underline-offset: .45em; }
       .ver { justify-self: end; color: var(--muted); white-space: nowrap; text-decoration: none; }
       .ver:hover { color: var(--pencil); }
       @media (max-width: 699px) {

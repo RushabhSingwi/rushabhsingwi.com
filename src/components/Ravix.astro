@@ -1,20 +1,20 @@
 ---
 /**
- * Scene 02, for work. Kept separate from who he is: Ravix shown as a product (the real public demo, running,
- * on a dark screen), then the same product on his own laptop in a café, and how he got here.
+ * /work. Kept separate from who he is: Ravix shown as a product (the real public demo, running,
+ * on a dark screen), then the same product on his own laptop in a café.
  */
 import Loop from './Loop.astro';
 import Note from './Note.astro';
 import Photo from './Photo.astro';
 import { video, photos } from '../content/photos';
-import { ravix, changelog, toolbox } from '../content/work';
-import { scenes } from '../content/story';
+import { ravix } from '../content/work';
+import { markers } from '../content/story';
 
-const s = scenes.find((x) => x.id === 'work')!;
+const s = markers.work;
 ---
 <section class="scene" id="work" aria-labelledby="work-title">
   <div class="wrap">
-    <p class="marker mono"><span><b>{s.n}</b>&ensp;{s.label}</span><span>Ravix</span></p>
+    <p class="marker mono"><span><b>{s.n}</b>&ensp;{s.label}</span><span>{s.aside}</span></p>
     <div class="head">
       <h2 id="work-title" data-reveal>{ravix.title}</h2>
       <div class="side" data-reveal>
@@ -40,26 +40,10 @@ const s = scenes.find((x) => x.id === 'work')!;
 
   <div class="wrap after">
     <figure class="shot cafe" data-reveal>
-      <div class="media"><Photo photo={photos.ravixCafe} sizes="(min-width: 900px) 40vw, 92vw" widths={[480, 720, 960, 1280]} /></div>
-      <figcaption class="mono">{photos.ravixCafe.taken}</figcaption>
+      <div class="media"><Photo photo={photos.ravixCafe} sizes="(min-width: 900px) 56vw, 92vw" widths={[480, 720, 960, 1280, 1600]} /></div>
+      <figcaption class="mono">{photos.ravixCafe.taken} · the same page, on my laptop</figcaption>
     </figure>
 
-    <div class="history" id="changelog" data-reveal>
-      <h3 class="mono">{ravix.historyLabel}</h3>
-      <ol class="log">
-        {changelog.map((c) => (
-          <li class:list={{ now: c.now }}>
-            <span class="d mono">{c.when}</span>
-            <div class="r">
-              <p class="role"><b>{c.role}</b> <span class="at">at {c.where}</span></p>
-              <p class="t">{c.text}</p>
-            </div>
-            {c.now && <span class="here pencil" aria-hidden="true">you are here</span>}
-          </li>
-        ))}
-      </ol>
-      <p class="tools">{toolbox}</p>
-    </div>
   </div>
 </section>
 
@@ -91,26 +75,14 @@ const s = scenes.find((x) => x.id === 'work')!;
   }
   .screen figcaption { margin-top: 18px; color: #8f897f; }
 
-  /* Back on paper: the product in the wild, and how he got here. */
-  .after { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(28px, 5vw, 88px); margin-top: clamp(48px, 6vw, 88px); align-items: start; }
+  /* Back on paper: the product in the wild. */
+  .after { margin-top: clamp(48px, 6vw, 88px); }
+  .cafe { width: min(100%, 860px); margin-left: auto; }
   .cafe .media { aspect-ratio: 4 / 3; overflow: hidden; }
-  .history h3 { font-weight: 400; color: var(--muted); font-stretch: 100%; letter-spacing: .01em; }
-  .log { list-style: none; margin: 12px 0 0; padding: 0; border-top: 1px solid var(--rule); }
-  .log li { position: relative; display: grid; grid-template-columns: 5.5rem minmax(0, 1fr); gap: 16px; align-items: baseline; padding: 12px 0; border-bottom: 1px solid var(--rule); }
-  .d { color: var(--muted); }
-  .role { font-size: 1.0625rem; line-height: 1.3; }
-  .role b { font-weight: 600; }
-  .at { color: var(--muted); }
-  .t { margin-top: 2px; color: var(--ink-2); font-size: var(--t-small); max-width: 58ch; }
-  .now .d { color: var(--pencil); }
-  .here { position: absolute; right: 0; top: 12px; font-size: 1.2rem; white-space: nowrap; }
-  .here::before { content: '← '; font-family: var(--sans); }
-  .tools { margin-top: 16px; color: var(--muted); font-size: var(--t-small); max-width: 62ch; }
 
   @media (max-width: 999px) {
     .head { grid-template-columns: 1fr; align-items: start; }
     .screen { max-width: none; }
-    .after { grid-template-columns: 1fr; }
   }
   @media (max-width: 1199px) {
     .screen :global(.beside) { display: none; }
@@ -120,7 +92,5 @@ const s = scenes.find((x) => x.id === 'work')!;
     /* The full window is unreadable at phone width: frame the thread and the live preview. */
     .frame { border-radius: 6px; aspect-ratio: 1 / 1; }
     .frame :global(video), .frame :global(.poster) { object-position: 76% 50%; }
-    .here { position: static; display: block; margin-top: 4px; font-size: 1.1rem; }
-    .here::before { content: '↑ '; }
   }
 </style>

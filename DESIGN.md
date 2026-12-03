@@ -1,4 +1,6 @@
 > **4 Dec 2026, later:** the “Draft 23 / not final” framing is retired (no draft numbers, “not final”, revisions or *stet*). Opening = name + “Pune · Bangalore” + the four lines + the clip, no paragraph. Ravix is “02 For work”, after The goal. Header right: @uniquely_absurd. Read the rest of this file with that in mind.
+>
+> **4 Dec 2026, latest:** the one-page story is split into three pages. `/` = name, four lines, clip, then glimpses of his life that each link onward, then Say hello. `/about` = The goal, The desk (no gear list), So far. `/work` = Ravix. Scene numbering restarts per page.
 
 # Design — “Draft 23”
 

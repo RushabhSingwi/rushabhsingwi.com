@@ -10,9 +10,9 @@ import Note from './Note.astro';
 import Loop from './Loop.astro';
 import { chapters, goalIntro, goalEnd, goalOpening } from '../content/goal';
 import { video } from '../content/photos';
-import { scenes } from '../content/story';
+import { markers } from '../content/story';
 
-const s = scenes.find((x) => x.id === 'life')!;
+const s = markers.life;
 const sizes: Record<string, string[]> = {
   athlete: ['', '', '(min-width: 900px) 22vw, 46vw'],
   stoic: ['(min-width: 900px) 30vw, 92vw', '(min-width: 900px) 22vw, 46vw'],
@@ -22,7 +22,7 @@ const sizes: Record<string, string[]> = {
 ---
 <section class="scene" id="life" aria-labelledby="life-title">
   <div class="wrap">
-    <p class="marker mono"><span><b>{s.n}</b>&ensp;{s.label}</span><span>in progress</span></p>
+    <p class="marker mono"><span><b>{s.n}</b>&ensp;{s.label}</span><span>{s.aside}</span></p>
     <h2 id="life-title" class="visually-hidden">The goal</h2>
     <figure class="shot opening" data-reveal>
       <div class="media">

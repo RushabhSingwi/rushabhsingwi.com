@@ -1,17 +1,14 @@
 ---
+/** Home: who he is in one look (name, the four lines, the clip), then glimpses that lead to About me, the desk and Work. */
 import Base from '../layouts/Base.astro';
 import Hero from '../components/Hero.astro';
-import Ravix from '../components/Ravix.astro';
-import Goal from '../components/Goal.astro';
-import Setup from '../components/Setup.astro';
+import Glimpses from '../components/Glimpses.astro';
 import Hello from '../components/Hello.astro';
 ---
-<Base jsonLd home>
+<Base jsonLd>
   <main id="main">
     <Hero />
-    <Goal />
-    <Ravix />
-    <Setup />
+    <Glimpses />
     <Hello />
   </main>
 </Base>

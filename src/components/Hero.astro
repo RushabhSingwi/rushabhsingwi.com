@@ -2,7 +2,7 @@
 /**
  * The cold open. His name, the four lines as the introduction, and the character beat beside them:
  * waveboard, basketball, phone, all at once, indoors. No paragraph, no job title: work has its own scene.
- * “That’s the goal.” is saved for the end of scene 01.
+ * Each line leads to its chapter on /about.
  */
 import Loop from './Loop.astro';
 import Note from './Note.astro';
@@ -18,7 +18,7 @@ import { chapters } from '../content/goal';
       <p class="mono lbl">{hero.specLabel}</p>
       <ol>
         {chapters.map((c) => (
-          <li><a href={`#l-${c.id}`}>{c.lead} <em>{c.word}</em></a></li>
+          <li><a href={`/about#l-${c.id}`}>{c.lead} <em>{c.word}</em></a></li>
         ))}
       </ol>
     </nav>

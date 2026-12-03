@@ -1,0 +1,88 @@
+---
+/**
+ * Home: glimpses of his life. Real photos and clips at different sizes, each a single link with one short line
+ * and where it leads (About me, The desk, Work). Composed like a contact sheet that was laid out by hand,
+ * not a grid of cards.
+ */
+import Photo from './Photo.astro';
+import Loop from './Loop.astro';
+import { glimpses, glimpsesLabel } from '../content/glimpses';
+import { video } from '../content/photos';
+
+const sizes = [
+  '(min-width: 900px) 56vw, 92vw',
+  '(min-width: 900px) 22vw, 46vw',
+  '(min-width: 900px) 22vw, 46vw',
+  '(min-width: 900px) 46vw, 92vw',
+  '(min-width: 900px) 22vw, 46vw',
+  '(min-width: 900px) 34vw, 46vw',
+  '(min-width: 900px) 46vw, 92vw',
+];
+---
+<section class="glimpses wrap" id="glimpses" aria-labelledby="glimpses-title">
+  <h2 id="glimpses-title" class="lbl mono">{glimpsesLabel}</h2>
+  <ul class="sheet">
+    {glimpses.map((g, i) => (
+      <li class:list={['g', `g${i}`]} data-reveal>
+        <a href={g.href}>
+          <span class="media">
+            {g.video
+              ? <Loop {...video[g.video]} />
+              : g.photo && <Photo photo={g.photo} sizes={sizes[i]} widths={[360, 540, 720, 960, 1280, 1600]} />}
+          </span>
+          <span class="cap">
+            <span class="line">{g.line}</span>
+            {g.taken && <span class="when mono">{g.taken}</span>}
+            <span class="to mono">{g.to} <span aria-hidden="true">→</span></span>
+          </span>
+        </a>
+      </li>
+    ))}
+  </ul>
+</section>
+
+<style>
+  .glimpses { padding-bottom: var(--scene); }
+  .lbl { font-weight: 400; color: var(--muted); letter-spacing: .01em; font-stretch: 100%; border-top: 1px solid var(--ink); padding-top: 12px; }
+  .sheet { list-style: none; margin: clamp(28px, 4vw, 56px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: clamp(12px, 2vw, 28px); row-gap: clamp(40px, 5vw, 72px); align-items: start; }
+  .g a { display: block; text-decoration: none; color: var(--ink); }
+  .media { display: block; position: relative; overflow: hidden; border-radius: 2px; background: var(--ground-2); }
+  .media :global(picture), .media :global(img) { display: block; width: 100%; height: 100%; object-fit: cover; transition: scale .8s var(--ease); }
+  .cap { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin-top: 10px; }
+  .line { font-weight: 600; font-stretch: 86%; letter-spacing: -0.02em; font-size: clamp(1.125rem, 1rem + .5vw, 1.5rem); line-height: 1.15; }
+  .when { color: var(--muted); }
+  .to { color: var(--pencil); margin-left: auto; }
+  .g a:hover .line { color: var(--pencil); }
+  @media (prefers-reduced-motion: no-preference) {
+    .g a:hover .media :global(img) { scale: 1.025; }
+  }
+
+  /* Laid out by hand: sizes and offsets vary on purpose. */
+  .g0 { grid-column: 1 / 8; }
+  .g0 .media { aspect-ratio: 3 / 2; }
+  .g1 { grid-column: 9 / 12; margin-top: 64px; }
+  .g1 .media { aspect-ratio: 9 / 16; }
+  .g1 .media :global(video), .g1 .media :global(.poster) { object-position: 50% 20%; }
+  .g2 { grid-column: 2 / 5; }
+  .g2 .media { aspect-ratio: 1 / 2; }
+  .g3 { grid-column: 6 / 13; margin-top: 120px; }
+  .g3 .media { aspect-ratio: 4 / 3; }
+  .g4 { grid-column: 1 / 4; margin-top: 24px; }
+  .g4 .media { aspect-ratio: 4 / 5; }
+  .g5 { grid-column: 5 / 9; margin-top: 96px; }
+  .g5 .media { aspect-ratio: 3 / 4; }
+  .g6 { grid-column: 9 / 13; margin-top: 200px; }
+  .g6 .media { aspect-ratio: 4 / 5; }
+  .g6 .media :global(img) { object-position: 64% 50%; }
+
+  @media (max-width: 899px) {
+    .sheet { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 36px; }
+    .g { grid-column: auto !important; margin-top: 0 !important; }
+    .g0, .g3, .g6 { grid-column: 1 / -1 !important; }
+    .g2 .media { aspect-ratio: 9 / 16; }
+    .g6 .media { aspect-ratio: 4 / 3; }
+    .g1 { margin-top: 0 !important; }
+    .g4 { margin-top: 40px !important; }
+    .to { margin-left: 0; width: 100%; }
+  }
+</style>

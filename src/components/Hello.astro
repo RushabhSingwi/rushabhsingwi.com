@@ -5,15 +5,15 @@
 import Photo from './Photo.astro';
 import { photos } from '../content/photos';
 import { links, email, profile } from '../content/profile';
-import { hello, scenes } from '../content/story';
+import { hello, markers } from '../content/story';
 
-const s = scenes.find((x) => x.id === 'hello')!;
+const s = markers.hello;
 const year = new Date().getFullYear();
 const primary = links[0];
 const rest = links.slice(1);
 ---
 <section class="scene wrap" id="hello" aria-labelledby="hello-title">
-  <p class="marker mono"><span><b>{s.n}</b>&ensp;{s.label}</span><span>no forms, just links</span></p>
+  <p class="marker mono"><span>{s.label}</span><span>{s.aside}</span></p>
   <div class="grid">
     <div class="main">
       <h2 id="hello-title" data-reveal>{hello.title}</h2>

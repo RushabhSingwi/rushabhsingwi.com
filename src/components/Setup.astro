@@ -1,23 +1,20 @@
 ---
 /**
- * Scene 03 — the desk. The signature interaction, not the interface — and he is in it.
- * Two real photos (him at the desk, and the desk alone on Diwali) with numbered hotspots.
- * Picking a number opens his own close-up of that thing (stickers, Mac mini, PC + a Valorant MVP, pegboard).
- * One close-up is shown from the start, so nothing is hidden behind a click; without JS every close-up is listed.
+ * /about, the desk. He is in it. Two real photos (him at the desk, the desk alone on Diwali) with four
+ * numbered hotspots, each opening his own close-up (PC + Valorant MVP, pegboard, Mac mini, sticker lid).
+ * No gear list, no specs. One close-up is shown from the start; without JS every close-up is listed.
  */
 import Photo from './Photo.astro';
 import Note from './Note.astro';
 import { photos } from '../content/photos';
 import { setup, desk } from '../content/setup';
-import { scenes } from '../content/story';
+import { markers } from '../content/story';
 
-const s = scenes.find((x) => x.id === 'desk')!;
+const s = markers.desk;
 // Numbers read left to right: the wide shot first, then the close-up.
 const numbered = setup.filter((i) => i.spot).sort((a, b) => (a.spot!.on === b.spot!.on ? a.spot!.x - b.spot!.x : a.spot!.on === 'room' ? -1 : 1));
 const num = (id: string) => numbered.findIndex((p) => p.id === id) + 1;
 const withShots = setup.filter((i) => i.shots?.length);
-const groups = ['Computer', 'Display', 'Input', 'Audio', 'Desk'] as const;
-const plural: Record<string, string> = { Computer: 'Computers', Display: 'Displays', Input: 'Input', Audio: 'Audio', Desk: 'Around it' };
 ---
 <section class="scene wrap" id="desk" aria-labelledby="desk-title" data-desk data-default={desk.defaultItem}>
   <p class="marker mono"><span><b>{s.n}</b>&ensp;{s.label}</span><span>30.09.26 → 08.11.26</span></p>
@@ -31,7 +28,7 @@ const plural: Record<string, string> = { Computer: 'Computers', Display: 'Displa
       <div class="media">
         <Photo photo={photos.deskMe} sizes="(min-width: 900px) 30vw, 92vw" widths={[480, 720, 960, 1280]} />
         {numbered.filter((i) => i.spot!.on === 'room').map((i) => (
-          <button type="button" class="hs" data-item={i.id} style={`left:${i.spot!.x}%;top:${i.spot!.y}%`} aria-label={`${num(i.id)}: ${i.name}`} aria-pressed="false" tabindex="-1"><span aria-hidden="true">{num(i.id)}</span></button>
+          <button type="button" class="hs" data-item={i.id} style={`left:${i.spot!.x}%;top:${i.spot!.y}%`} aria-label={`${num(i.id)}: ${i.name}`} aria-pressed="false" data-line={`${i.name}: ${i.detail}`}><span aria-hidden="true">{num(i.id)}</span></button>
         ))}
       </div>
       <figcaption class="mono">{photos.deskMe.taken}</figcaption>
@@ -40,7 +37,7 @@ const plural: Record<string, string> = { Computer: 'Computers', Display: 'Displa
       <div class="media">
         <Photo photo={photos.deskClose} sizes="(min-width: 900px) 62vw, 92vw" widths={[640, 960, 1280, 1600, 2000]} />
         {numbered.filter((i) => i.spot!.on === 'close').map((i) => (
-          <button type="button" class="hs" data-item={i.id} style={`left:${i.spot!.x}%;top:${i.spot!.y}%`} aria-label={`${num(i.id)}: ${i.name}`} aria-pressed="false" tabindex="-1"><span aria-hidden="true">{num(i.id)}</span></button>
+          <button type="button" class="hs" data-item={i.id} style={`left:${i.spot!.x}%;top:${i.spot!.y}%`} aria-label={`${num(i.id)}: ${i.name}`} aria-pressed="false" data-line={`${i.name}: ${i.detail}`}><span aria-hidden="true">{num(i.id)}</span></button>
         ))}
         <Note text={desk.notes.clock} x={62} y={27} to="left" maxw="13ch" class="n-clock" />
       </div>
@@ -53,7 +50,7 @@ const plural: Record<string, string> = { Computer: 'Computers', Display: 'Displa
     <div class="closeups">
       {withShots.map((i) => (
         <div class="cu" data-cu={i.id}>
-          <p class="cu-name mono"><span class="n">{num(i.id)}</span> {i.name}</p>
+          <p class="cu-name mono"><span class="n">{num(i.id)}</span> {i.name}: {i.detail}</p>
           <div class="cu-shots">
             {i.shots!.map((sh) => (
               <figure class="shot">
@@ -67,24 +64,6 @@ const plural: Record<string, string> = { Computer: 'Computers', Display: 'Displa
     </div>
   </div>
 
-  <div class="inv">
-    {groups.map((g) => (
-      <div class="grp">
-        <h3 class="mono">{plural[g]}</h3>
-        <ul>
-          {setup.filter((i) => i.kind === g).map((i) => (
-            <li>
-              <button type="button" class="row" data-item={i.id} aria-pressed="false" disabled={!i.spot} data-line={`${i.name}: ${i.detail}`}>
-                <span class="n mono">{i.spot ? num(i.id) : '·'}</span>
-                <span class="nm">{i.name}</span>
-              </button>
-              <p class="dt">{i.detail}</p>
-            </li>
-          ))}
-        </ul>
-      </div>
-    ))}
-  </div>
 </section>
 
 <script>
@@ -93,7 +72,7 @@ const plural: Record<string, string> = { Computer: 'Computers', Display: 'Displa
     const readout = root.querySelector<HTMLElement>('[data-readout]')!;
     const cus = [...root.querySelectorAll<HTMLElement>('[data-cu]')];
     const lines = new Map<string, string>();
-    root.querySelectorAll<HTMLElement>('.row').forEach((r) => lines.set(r.dataset.item!, r.dataset.line!));
+    all.forEach((b) => lines.set(b.dataset.item!, b.dataset.line!));
     root.classList.add('one-up');
     let current: string | null = null;
     const select = (id: string | null, announce = true) => {
@@ -157,23 +136,10 @@ const plural: Record<string, string> = { Computer: 'Computers', Display: 'Displa
     @keyframes settle { from { opacity: 0; translate: 0 10px; } }
   }
 
-  .inv { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 24px; margin-top: clamp(36px, 5vw, 56px); border-top: 1px solid var(--rule); padding-top: 18px; }
-  .grp h3 { font-weight: 400; letter-spacing: .02em; color: var(--muted); font-stretch: 100%; line-height: 1.6; }
-  .grp ul { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 10px; }
-  .row { display: grid; grid-template-columns: 1.6rem 1fr; gap: 6px; align-items: baseline; width: 100%; background: none; border: 0; padding: 2px 0; text-align: left; cursor: pointer; color: var(--ink); }
-  .row:disabled { cursor: default; color: var(--ink); }
-  .row .n { color: var(--pencil); }
-  .row:disabled .n { color: var(--muted); }
-  .row .nm { font-weight: 500; font-size: .9375rem; line-height: 1.25; }
-  .row.peek .nm, .row.on .nm { color: var(--pencil); }
-  .dt { padding-left: calc(1.6rem + 6px); font-size: .8125rem; color: var(--muted); margin-top: 2px; }
-
-  @media (max-width: 1099px) { .inv { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
   @media (max-width: 899px) {
     .head { grid-template-columns: 1fr; align-items: start; }
     .plates { grid-template-columns: 1fr; }
     .room { width: 72%; }
-    .inv { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 16px; }
     .media :global(.n-clock) { display: none; }
     .cu-shots .media { height: auto; }
     .cu-shots .media :global(img) { width: 100%; height: auto; }

@@ -14,17 +14,16 @@ Approved 4 Dec 2026: the revised direction (cold open on the waveboard clip, sce
 | **Breath AI** *Jan–Jul 2025*, **Anaira AI** *Jan–Jun 2026* | `work.ts` | From your brief. |
 | Ravi: **co-founder & president**, shown as *now* (no start date) | `work.ts`, `profile.ts` | Add a start year if you want one. |
 | “Between Pune and Bangalore” | `src/content/story.ts` | From your brief. |
-| Walking pad sits “under the standing desk, when it’s standing” | `setup.ts` | My wording. Confirm it’s used that way. |
-| Mac mini, “small enough to hide under the monitor riser” | `setup.ts` | Visible in the photo, but confirm. |
 | Hotspot positions on the desk close-up | `setup.ts` (`spot`) | Checked by eye against the photo. Nudge any that feel off: they’re % of width/height. |
 
 ## 2. Copy I wrote in your voice (please read and rewrite freely)
 
+- **Home glimpses** (`src/content/glimpses.ts`, new 4 Dec 2026): “A few glimpses. Each one leads somewhere.”, “Off a hill, on purpose.”, “Pull-ups.”, “Rush128, MVP.”, “Lately: Ravix.”, “Birthday.”, “Where most of it happens.”, “The last morning of 2023.” Also the café caption on /work, “the same page, on my laptop”, and the desk close-up lines in `setup.ts` (“Custom build. Valorant lives here.”, “My development machine, wearing a Claude sticker.”, “The one with the stickers.”).
+
 The red-pencil notes are the site’s personality, and they’re mine until you change them. Every one should be something you’d actually scribble. (Revised 4 Dec 2026: fewer notes.)
 
 - **Cold open** (`story.ts`):
-  - “I like building things and finding out how they work. Lately that’s Ravix. Also: lifting, football, basketball, padel, waveboards, motorcycles, Valorant, anime, stoicism and poetry. Based between Pune and Bangalore. Still working on all of it.” (the list is his own, from the brief)
-  - Meta description: “Rushabh Singwi. Draft 23, not final: builds things (Ravix, lately), lifts, rides, plays Valorant, reads the stoics. Still working on all of it.”
+  - Meta description: “Rushabh Singwi. Body of an athlete, mind of a stoic, spirit of a warrior, heart of a poet. That’s the goal.” (his four lines)
   - Pencil note on the clip: “ball, phone, board. all at once.” Caption: “waveboard · basketball · phone”.
 - **Ravix** (`work.ts`):
   - The body paragraph, “Invite-only for now.”
@@ -43,7 +42,7 @@ The red-pencil notes are the site’s personality, and they’re mine until you 
   - “The author, 00:53. Still up.”
   - The influences line (iced coffee, Naruto, JJK, Demon Slayer, Solo Leveling, Marvel, Valorant)
   - Post-credits: “Not mine.” (the Ferrari)
-- **404:** “Cut in an earlier revision, or never written.” / “a dead end. arms open anyway.”
+- **404:** “Nothing here.” / “Wrong turn, or a page that never existed. The short links (/meets, /li, /x) still work.”
 
 ## 3. Photographs needing your approval
 

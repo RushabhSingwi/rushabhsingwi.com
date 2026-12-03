@@ -1,0 +1,20 @@
+---
+/**
+ * The end of /about and /work: where to go next. Contact is one click from every page.
+ */
+interface Props { next: { href: string; label: string } }
+const { next } = Astro.props;
+---
+<nav class="end wrap" aria-label="Next">
+  <a class="hello" href="/#hello">Say hello <span aria-hidden="true">→</span></a>
+  <p class="more mono"><a href={next.href}>{next.label} <span aria-hidden="true">→</span></a> <a href="/">Home</a></p>
+</nav>
+
+<style>
+  .end { margin-top: var(--scene); padding-top: 18px; padding-bottom: 72px; border-top: 1px solid var(--ink); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 16px 32px; }
+  .hello { font-size: var(--t-1); font-weight: 600; font-stretch: 80%; letter-spacing: -0.045em; line-height: 1; text-decoration: none; }
+  .hello:hover { color: var(--pencil); }
+  .more { display: flex; gap: 24px; }
+  .more a { color: var(--muted); text-decoration: none; }
+  .more a:hover { color: var(--pencil); }
+</style>

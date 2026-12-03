@@ -1,0 +1,21 @@
+---
+/** /work: what he does day to day. Kept apart from who he is. */
+import Base from '../layouts/Base.astro';
+import Ravix from '../components/Ravix.astro';
+import PageEnd from '../components/PageEnd.astro';
+import { pages } from '../content/story';
+---
+<Base title={pages.work.title} description={pages.work.description}>
+  <main id="main">
+    <header class="page wrap">
+      <h1>Work</h1>
+    </header>
+    <Ravix />
+    <PageEnd next={{ href: '/about', label: 'About me' }} />
+  </main>
+</Base>
+
+<style>
+  .page { padding-top: clamp(32px, 6vw, 88px); }
+  h1 { font-size: var(--t-name); line-height: .86; letter-spacing: -0.05em; font-stretch: 80%; }
+</style>

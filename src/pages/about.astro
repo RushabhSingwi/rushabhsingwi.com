@@ -1,0 +1,25 @@
+---
+/** /about: the four lines in full, the desk, and how he got here. */
+import Base from '../layouts/Base.astro';
+import Goal from '../components/Goal.astro';
+import Setup from '../components/Setup.astro';
+import History from '../components/History.astro';
+import PageEnd from '../components/PageEnd.astro';
+import { pages } from '../content/story';
+---
+<Base title={pages.about.title} description={pages.about.description}>
+  <main id="main">
+    <header class="page wrap">
+      <h1>About me</h1>
+    </header>
+    <Goal />
+    <Setup />
+    <History />
+    <PageEnd next={{ href: '/work', label: 'Work' }} />
+  </main>
+</Base>
+
+<style>
+  .page { padding-top: clamp(32px, 6vw, 88px); }
+  h1 { font-size: var(--t-name); line-height: .86; letter-spacing: -0.05em; font-stretch: 80%; }
+</style>
