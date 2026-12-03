@@ -40,7 +40,7 @@ export type Photo = {
 };
 
 export const photos = {
-  deskRoom: { src: deskRoom, alt: 'A standing desk in a corner room at dusk: two monitors, a backlit pegboard, headphones on the wall, a gaming PC under the desk, marigolds scattered across the desk.', taken: '08.11.26 · 17:47' },
+  deskRoom: { src: deskRoom, alt: 'A standing desk in a corner room at dusk: two monitors, a backlit pegboard, a gaming PC under the desk, marigolds scattered across the desk.', taken: '08.11.26 · 17:47' },
   deskClose: { src: deskClose, alt: 'Close view of the desk: a tall LG DualUp monitor beside a BenQ monitor showing a lock screen, a Mac mini under the riser, a Keychron keyboard, a trackpad, a mouse, and a MacBook Air covered in stickers. Marigolds everywhere.', taken: '08.11.26 · 17:48' },
   mountain: { src: mountain, alt: 'Rushabh in a blue puffer jacket, arms open, on a ridge with snow peaks behind.', taken: '31.12.23 · 09:37', focus: '64% 50%' },
   paragliding: { src: paragliding, alt: 'Tandem paragliding over hazy hills, Rushabh in front with his feet up.', taken: '28.12.23 · 14:45', focus: '45% 45%' },
@@ -56,9 +56,9 @@ export const photos = {
   mural: { src: mural, alt: 'Rushabh smiling in front of a painted truck mural.', taken: '12.08.24 · 00:53', focus: '50% 40%' },
   ferrari: { src: ferrari, alt: 'Walking past a red Formula 1 car mounted on a wall at night.', taken: '25.03.26 · 23:31' },
   wall: { src: wall, alt: 'Rushabh standing against a plain tiled wall, arms stretched out.', taken: '25.03.26 · 09:08', focus: '50% 40%' },
-  deskMe: { src: deskMe, alt: 'Rushabh, barefoot in a black raglan tee and khaki cargos, leaning back against his standing desk and smiling. Two monitors behind him, headphones on the wall, the gaming PC beside the desk, a red beanbag stool by his feet.', taken: '30.09.26 · 12:33', focus: '50% 30%' },
+  deskMe: { src: deskMe, alt: 'Rushabh, barefoot in a black raglan tee and khaki cargos, leaning back against his standing desk and smiling. Two monitors behind him, the gaming PC beside the desk, a red beanbag stool by his feet.', taken: '30.09.26 · 12:33', focus: '50% 30%' },
   stickers: { src: stickers, alt: 'The MacBook Air lid from above, covered in stickers: Claude, South Park Commons, OpenAI, Anthropic, two Tech Week 2025 stickers, a New York one and a small orange robot.', taken: '03.12.26 · 23:54' },
-  pegboard: { src: pegboard, alt: 'A black pegboard lit from behind: a small shelf with a lamp, a plant, a cup of pens, a few cards and notes; headphones hang on a hook to the left.', taken: '03.12.26 · 23:55' },
+  pegboard: { src: pegboard, alt: 'A black pegboard lit from behind: a small shelf with a lamp, a plant, a cup of pens, a few cards and notes.', taken: '03.12.26 · 23:55' },
   macmini: { src: macmini, alt: 'A silver Mac mini under the monitor riser, with a Claude sticker on its side.', taken: '03.12.26 · 23:55' },
   pc: { src: pc, alt: 'The custom gaming PC: a black glass-sided case with a GeForce RTX card inside.', taken: '03.12.26 · 23:55' },
   ravixCafe: { src: ravixCafe, alt: 'A MacBook on a café table showing ravix.sh (“Coding agents, now multiplayer.”) beside a tall green iced drink.', taken: '24.11.26 · 14:34', focus: '45% 60%' },

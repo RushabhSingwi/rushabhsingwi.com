@@ -36,7 +36,6 @@ export const setup: SetupItem[] = [
   { id: 'keychron', name: 'Keychron keyboard', kind: 'Input', detail: 'With a wooden wrist rest.', spot: { on: 'close', x: 53, y: 75 } },
   { id: 'trackpad', name: 'Apple Magic Trackpad', kind: 'Input', detail: 'Black.', spot: { on: 'close', x: 31.5, y: 79 } },
   { id: 'mouse', name: 'Redragon Phaser M609', kind: 'Input', detail: 'For when the trackpad isn’t enough.', spot: { on: 'close', x: 82.5, y: 77.5 } },
-  { id: 'cmf', name: 'CMF Headphone Pro by Nothing', kind: 'Audio', detail: 'On the wall hook.', spot: { on: 'room', x: 14, y: 25 } },
   { id: 'samsung', name: 'Samsung USB-C earphones', kind: 'Audio', detail: 'Wired. They never need charging.' },
   { id: 'skadis', name: 'IKEA SKÅDIS pegboard', kind: 'Desk', detail: 'Backlit, behind the monitors.', spot: { on: 'close', x: 16, y: 12 }, shots: [{ photo: photos.pegboard, caption: '03.12.26 · 23:55' }] },
   { id: 'walkpad', name: 'Cockatoo WP100 walking pad', kind: 'Desk', detail: 'Out of shot, under the standing desk.' },
