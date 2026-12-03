@@ -18,7 +18,7 @@ Approved 4 Dec 2026: the revised direction (cold open on the waveboard clip, sce
 
 ## 2. Copy I wrote in your voice (please read and rewrite freely)
 
-- **Home film** (`src/content/film.ts`): no captions any more (he didn’t like them). Each scene shows only its real capture time and a link named with his own four lines. Still mine: the café caption on /work, “the same page, on my laptop”, and the desk close-up lines in `setup.ts` (“Custom build. Valorant lives here.”, “My development machine, wearing a Claude sticker.”, “The one with the stickers.”).
+- **Home** (`src/content/explore.ts`): “in short” rows, *plays* “Lifting, football, basketball, padel, waveboards”, *also* “Motorcycles, Valorant, anime”, *works on* “Ravix, as co-founder of Ravi” (from your own list); the doors’ lines “Athlete, stoic, warrior, poet, in photos.”, “Ravix, and the real demo.”, “The setup, with close-ups.”, “From a CS degree to Ravi, by year.” Still mine: the café caption on /work and the desk close-up lines in `setup.ts`.
 
 The red-pencil notes are the site’s personality, and they’re mine until you change them. Every one should be something you’d actually scribble. (Revised 4 Dec 2026: fewer notes.)
 

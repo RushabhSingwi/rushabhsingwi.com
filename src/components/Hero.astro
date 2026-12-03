@@ -8,6 +8,7 @@ import Loop from './Loop.astro';
 import { video } from '../content/photos';
 import { hero } from '../content/story';
 import { chapters } from '../content/goal';
+import { inShort } from '../content/explore';
 ---
 <section class="hero wrap" id="top" aria-labelledby="name">
   <div class="text">
@@ -21,6 +22,11 @@ import { chapters } from '../content/goal';
         ))}
       </ol>
     </nav>
+    <dl class="short">
+      {inShort.map((r) => (
+        <div><dt class="mono">{r.label}</dt><dd>{r.href ? <a href={r.href}>{r.text} <span aria-hidden="true">→</span></a> : r.text}</dd></div>
+      ))}
+    </dl>
   </div>
 
   <figure class="shot clip">
@@ -53,6 +59,12 @@ import { chapters } from '../content/goal';
   }
   .spec em { font-family: var(--pencil-font); font-style: normal; font-weight: 400; color: var(--pencil); font-variation-settings: 'opsz' 40; letter-spacing: -0.01em; }
   .spec a:hover { color: var(--pencil); }
+  .short { margin: 18px 0 0; max-width: 40rem; display: grid; gap: 4px; }
+  .short div { display: grid; grid-template-columns: 5.5rem 1fr; align-items: baseline; }
+  .short dt { color: var(--muted); }
+  .short dd { margin: 0; font-size: 1.125rem; line-height: 1.35; }
+  .short a { text-decoration-color: var(--pencil); text-underline-offset: .2em; }
+  .short a:hover { color: var(--pencil); }
 
   .clip .media { aspect-ratio: 4 / 5; overflow: hidden; border-radius: 2px; position: relative; }
 
@@ -64,6 +76,8 @@ import { chapters } from '../content/goal';
     h1 { order: 2; }
     .clip { order: 3; margin-top: 24px; width: min(100%, 480px); }
     .spec { order: 4; margin-top: 44px; grid-template-columns: 1fr; }
+    .short { order: 5; margin-top: 24px; }
+    .short div { grid-template-columns: 5rem 1fr; }
     .lbl { margin-bottom: 6px; }
   }
   @media (max-width: 899px) and (min-width: 600px) { h1 span { display: inline; } }

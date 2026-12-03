@@ -6,9 +6,9 @@ Personal site for **Rushabh Singwi**: co-founder & President at Ravi, building R
 
 ## The concept
 
-A person, not a job title. The “Draft 23 / not final” framing was **retired on 4 Dec 2026** (“gonna make it official now”): no draft numbers, “not final”, revisions or *stet* anywhere. The red pencil annotations stay. **Three pages** (since 4 Dec 2026, his call: the front page shows his life “like a movie”, people click where they want to go):
+A person, not a job title. The “Draft 23 / not final” framing was **retired on 4 Dec 2026** (“gonna make it official now”): no draft numbers, “not final”, revisions or *stet* anywhere. The red pencil annotations stay. **Three pages** (since 4 Dec 2026, his call: a stranger gets who he is at a glance, then picks where to explore):
 
-1. **`/` Home:** his name, “Pune · Bangalore”, the four lines (each links to its chapter on /about) and the waveboard + basketball + phone clip (no note or caption on it: people can see); then **the film** (`film.ts`, `Film.astro`): his life in the order it happened, one real shot per screen (sticky, each scene cuts in over the last), year cards between acts, **no captions**: only the real date/time and a link named with his four lines or the page; then **Say hello**, credits and the post-credits outtake. **No paragraph and no job title.**
+1. **`/` Home:** his name, “Pune · Bangalore”, the four lines (each links to its chapter on /about), three “in short” rows (plays / also / works on, from his own list) and the waveboard + basketball + phone clip (no note or caption on it: people can see); then **Explore** (`explore.ts`, `Explore.astro`): four doors in an even grid: The goal, Work, The desk, So far; then **Say hello**, credits and the post-credits outtake. **No paragraph and no job title.**
 2. **`/about` About me:** 01 The goal (mountain, four chapters with evidence, “That’s the goal.”), 02 The desk (him at the desk + the Diwali close-up, hotspots open his own close-ups; **no gear list or specs**, he worried it read as showing off), 03 So far (career by year).
 3. **`/work` Work:** Ravix only: the trimmed public demo on a dark “screen”, Ravix on his laptop in a café, ravix.sh.
 
@@ -34,12 +34,12 @@ Plus a 404.
 src/content/        ← ALL copy, links, photos, equipment: edit here, not in components
   profile.ts        name, links, PROTECTED_ROUTES
   story.ts          opening text, nav, scene markers, page titles, hello + credits copy
-  film.ts           the home page film: shots in capture order, real time, where each leads
+  explore.ts        home “in short” rows and the four doors
   work.ts           Ravix copy + demo notes, career history
   goal.ts           four chapters: shots, captions, pencil notes (x/y in % of the shot)
   setup.ts          desk inventory, hotspots, close-up shots per item, desk notes
   photos.ts         every photo + every video loop: alt text, REAL `taken` time, crop focus
-src/components/     Hero, Film, Hello (home) · Goal, Setup, History (about) · Ravix (work) · PageEnd, Note, Loop, Photo
+src/components/     Hero, Explore, Hello (home) · Goal, Setup, History (about) · Ravix (work) · PageEnd, Note, Loop, Photo
 src/pages/          index, about, work, 404
 src/layouts/Base.astro   head/SEO/JSON-LD, sticky header, reveal + note drawing, absurd mode
 src/styles/global.css    tokens, @font-face, shared photo treatment, absurd mode

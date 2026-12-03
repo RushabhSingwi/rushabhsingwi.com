@@ -30,13 +30,10 @@ test.describe('home', () => {
     await expect(lines.first()).toHaveAttribute('href', '/about#l-athlete');
   });
 
-  test('the film: scenes in the order they happened, each linking to a page and section that exist', async ({ page, request }) => {
-    const whens = await page.locator('#film .when').allTextContents();
-    expect(whens.length).toBeGreaterThanOrEqual(8);
-    const key = (t: string) => { const [d, m, y] = t.slice(0, 8).split('.'); return `${y}${m}${d}${t.slice(-5)}`; };
-    expect(whens.map(key)).toEqual([...whens.map(key)].sort());
-    await expect(page.locator('#film .note, #film figcaption')).toHaveCount(0);
-    const links = page.locator('#film a');
+  test('at a glance, then four doors that each lead to a page and section that exist', async ({ page, request }) => {
+    await expect(page.locator('#top .short')).toContainText('Ravix');
+    const links = page.locator('#explore a');
+    await expect(links).toHaveCount(4);
     for (const href of await links.evaluateAll((as) => as.map((a) => a.getAttribute('href')!))) {
       const [path, hash] = href.split('#');
       const res = await request.get(path);
@@ -200,7 +197,7 @@ test('works without JavaScript: everything is readable', async ({ browser }) => 
   const page = await ctx.newPage();
   await page.goto('/');
   await expect(page.locator('#hello a.call')).toBeVisible();
-  await expect(page.locator('#film a').first()).toBeVisible();
+  await expect(page.locator('#explore a').first()).toBeVisible();
   await page.goto('/about');
   for (const id of ['athlete', 'stoic', 'warrior', 'poet']) await expect(page.locator(`#l-${id}`)).toHaveCSS('opacity', '1');
   await expect(page.locator('#desk [data-cu]')).toHaveCount(4);

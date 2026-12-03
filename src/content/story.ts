@@ -11,7 +11,7 @@ export const hero = {
   specLabel: 'the goal',
 };
 
-/** Site navigation: home is his life as a film, the rest are pages. */
+/** Site navigation: home is who he is, then where to go, the rest are pages. */
 export const nav = [
   { href: '/about', label: 'About me' },
   { href: '/work', label: 'Work' },
