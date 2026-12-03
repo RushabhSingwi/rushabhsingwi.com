@@ -8,7 +8,7 @@ Personal site for **Rushabh Singwi**: co-founder & President at Ravi, building R
 
 A person, not a job title. The “Draft 23 / not final” framing was **retired on 4 Dec 2026** (“gonna make it official now”): no draft numbers, “not final”, revisions or *stet* anywhere. The red pencil annotations stay. **Three pages** (since 4 Dec 2026, his call: a stranger gets who he is at a glance, then picks where to explore):
 
-1. **`/` Home:** his name, “Pune · Bangalore”, the four lines (each links to its chapter on /about), three “in short” rows (plays / also / works on, from his own list) and the waveboard + basketball + phone clip (no note or caption on it: people can see); then **Explore** (`explore.ts`, `Explore.astro`): four doors in an even grid: The goal, Work, The desk, So far; then **Say hello** and the post-credits outtake (the footer credits/colophon were removed at his request, 4 Dec 2026). **No paragraph and no job title.**
+1. **`/` Home:** his name, “Pune · Bangalore”, the four lines (each links to its chapter on /about), three “in short” rows (plays / also / works on, from his own list) and the waveboard + basketball + phone clip (no note or caption on it: people can see); then **Explore** (`explore.ts`, `Explore.astro`): four doors in an even grid: The goal, Work, The desk, So far; then **Say hello**, where the page ends (footer credits and the Ferrari outtake removed at his request, 4 Dec 2026). **No paragraph and no job title.**
 2. **`/about` About me:** 01 The goal (mountain, four chapters with evidence, “That’s the goal.”), 02 The desk (him at the desk + the Diwali close-up, hotspots open his own close-ups; **no gear list or specs**, he worried it read as showing off), 03 So far (career by year).
 3. **`/work` Work:** Ravix only: the trimmed public demo on a dark “screen”, Ravix on his laptop in a café, ravix.sh.
 
@@ -21,7 +21,7 @@ Plus a 404.
   - Instrument Sans: the person (name, headings, text).
   - Fraunces pencil italic: notes plus the last word of each of the four lines, nothing else.
   - Plex Mono: timestamps, drafts, labels.
-- **The main story is never behind an interaction.** Easter eggs (uniquely_absurd mode, toggled only by typing “absurd”; the post-credits Ferrari) reward curiosity and hide nothing. No forms, no fake inputs.
+- **The main story is never behind an interaction.** Easter egg (uniquely_absurd mode, toggled only by typing “absurd”) reward curiosity and hide nothing. No forms, no fake inputs.
 - **The person, not the title.** Co-founder & President is part of his life, not the whole of him: never lead with it (opening, OG image, meta description). Work is its own scene (“For work”). No long paragraphs in the opening.
 - **No em dashes** in anything published (copy, alt text, titles, OG image). Use commas, colons, full stops, parentheses or “·”. Check `dist/*.html` for “—” after a build.
 - **Restraint.** Improve composition before adding features.
@@ -34,7 +34,7 @@ Plus a 404.
 ```
 src/content/        ← ALL copy, links, photos, equipment: edit here, not in components
   profile.ts        name, links, PROTECTED_ROUTES
-  story.ts          opening text, nav, scene markers, page titles, hello + post-credits copy
+  story.ts          opening text, nav, scene markers, page titles, hello copy
   explore.ts        home “in short” rows and the four doors
   work.ts           Ravix copy + demo notes, career history
   goal.ts           four chapters: shots, captions, pencil notes (x/y in % of the shot)

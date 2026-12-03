@@ -23,7 +23,7 @@ Revised 4 Dec 2026 (approved direction): open on the character, not a postcard; 
 | 02 | **Currently building** | Ravix as an exciting product, then how he got here | Dark *screen* with the real public demo, trimmed to the 5.6 s where something happens. Back on paper: Ravix on his own laptop in a café (24.11.26), beside the **revision history** (Draft 17 RCOEM → Draft 23 Ravi, “← you are here”). |
 | 03 | **The desk** | Signature interaction, with him in it | Him leaning on the desk (30.09.26) + the desk alone on Diwali (08.11.26). Numbered hotspots open his own close-ups: sticker lid, Mac mini (Claude sticker), the PC **and a Valorant MVP screen** (Rush128, 24/9/8), the pegboard. The sticker lid is shown from the start; inventory listed below. |
 | 04 | **Say hello** | Contact, plainly | Header “Say hello” is always visible in red. Video call button and five links. The author photo (00:53, still up). |
-| — | Post-credits | Reward for reaching the end | The Ferrari: *Not mine.* (footer credits removed 4 Dec 2026) |
+| — | (removed) | | Footer credits and the Ferrari outtake removed 4 Dec 2026 at his request |
 
 ## Setups and payoffs
 
@@ -40,7 +40,6 @@ Revised 4 Dec 2026 (approved direction): open on the character, not a postcard; 
 ## Easter eggs
 
 - **uniquely_absurd mode:** type `absurd` anywhere (the credits button is gone). Headings switch to the soft, wonky pencil face and photos tilt. It lasts for the tab.
-- The post-credits Ferrari.
 
 ## Removed on purpose
 

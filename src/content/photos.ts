@@ -19,7 +19,6 @@ import sky from '../assets/photos/sky.jpg';
 import bangkok from '../assets/photos/bangkok.jpg';
 import sundae from '../assets/photos/sundae.jpg';
 import mural from '../assets/photos/mural.jpg';
-import ferrari from '../assets/photos/ferrari.jpg';
 import wall from '../assets/photos/wall.jpg';
 import deskMe from '../assets/photos/desk-me.jpg';
 import stickers from '../assets/photos/stickers.jpg';
@@ -54,7 +53,6 @@ export const photos = {
   bangkok: { src: bangkok, alt: 'Arms open in front of a palace with golden spires.', taken: '12.12.24 · 13:09', focus: '50% 70%' },
   sundae: { src: sundae, alt: 'An ice-cream sundae with a wafer, a cherry and a striped straw.', taken: '27.10.26 · 21:33' },
   mural: { src: mural, alt: 'Rushabh smiling in front of a painted truck mural.', taken: '12.08.24 · 00:53', focus: '50% 40%' },
-  ferrari: { src: ferrari, alt: 'Walking past a red Formula 1 car mounted on a wall at night.', taken: '25.03.26 · 23:31' },
   wall: { src: wall, alt: 'Rushabh standing against a plain tiled wall, arms stretched out.', taken: '25.03.26 · 09:08', focus: '50% 40%' },
   deskMe: { src: deskMe, alt: 'Rushabh, barefoot in a black raglan tee and khaki cargos, leaning back against his standing desk and smiling. Two monitors behind him, the gaming PC beside the desk, a red beanbag stool by his feet.', taken: '30.09.26 · 12:33', focus: '50% 30%' },
   stickers: { src: stickers, alt: 'The MacBook Air lid from above, covered in stickers: Claude, South Park Commons, OpenAI, Anthropic, two Tech Week 2025 stickers, a New York one and a small orange robot.', taken: '03.12.26 · 23:54' },

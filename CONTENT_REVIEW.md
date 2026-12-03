@@ -41,7 +41,6 @@ The red-pencil notes are the site’s personality, and they’re mine until you 
   - “no forms, just links”
   - “The author, 00:53. Still up.”
   - The influences line (iced coffee, Naruto, JJK, Demon Slayer, Solo Leveling, Marvel, Valorant)
-  - Post-credits: “Not mine.” (the Ferrari)
 - **404:** “Nothing here.” / “Wrong turn, or a page that never existed. The short links (/meets, /li, /x) still work.”
 
 ## 3. Photographs needing your approval

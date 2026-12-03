@@ -1,6 +1,6 @@
 ---
 /**
- * Scene 05 — Say hello. Straightforward links, then a post-credits outtake.
+ * Scene 05 — Say hello. Straightforward links. The page ends here.
  */
 import Photo from './Photo.astro';
 import Icon from './Icon.astro';
@@ -41,16 +41,9 @@ const rest = links.slice(1);
   </div>
 </section>
 
-<aside class="post wrap" aria-label="Post-credits">
-  <p class="mono dots" aria-hidden="true">· · ·</p>
-  <figure class="shot outtake">
-    <div class="media"><Photo photo={photos.ferrari} sizes="240px" widths={[240, 480]} /></div>
-    <figcaption><span class="pencil">{hello.postCredits}</span> <span class="mono">{photos.ferrari.taken}</span></figcaption>
-  </figure>
-</aside>
 
 <style>
-  .scene { padding-top: var(--scene); }
+  .scene { padding-top: var(--scene); padding-bottom: clamp(64px, 8vw, 120px); }
   .grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 300px); gap: clamp(32px, 6vw, 120px); margin-top: clamp(28px, 4vw, 56px); align-items: end; }
   h2 { font-size: var(--t-name); line-height: .86; letter-spacing: -0.05em; font-stretch: 80%; }
   .lede { margin-top: 24px; font-size: var(--t-lead); line-height: 1.4; max-width: 30ch; color: var(--ink-2); }
@@ -68,13 +61,6 @@ const rest = links.slice(1);
   .author .media { aspect-ratio: 4 / 5; overflow: hidden; }
   .author .media :global(img) { width: 100%; height: 100%; object-fit: cover; }
 
-  .post { padding-top: var(--scene); padding-bottom: 80px; display: grid; justify-items: center; gap: 24px; }
-  .dots { color: var(--muted); letter-spacing: .4em; }
-  .outtake { width: 240px; }
-  .outtake .media { aspect-ratio: 4 / 3; overflow: hidden; rotate: -2deg; }
-  .outtake .media :global(img) { width: 100%; height: 100%; object-fit: cover; }
-  .outtake figcaption { display: flex; justify-content: space-between; align-items: baseline; margin-top: 10px; }
-  .outtake .pencil { font-size: 1.25rem; }
 
   @media (max-width: 899px) {
     .grid { grid-template-columns: 1fr; }

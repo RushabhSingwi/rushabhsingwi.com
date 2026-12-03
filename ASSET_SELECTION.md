@@ -26,7 +26,7 @@ Times below are the real capture times from the originals; the site prints them 
 | `IMG_0860-1.jpg` | `bangkok.jpg` | 12.12.24 13:09 | *poet* | 4:5 | Arms open to a palace. Low-res, fine small. |
 | `IMG_1237.HEIC` | `sundae.jpg` | 27.10.26 21:33 | *poet* | 4:5 | A birthday sundae (approved). |
 | `IMG_20240812_005315_907.jpg` | `mural.jpg` | 12.08.24 00:53 | **05 Say hello**: “The author, 00:53. Still up.” | 4:5 | Your warmest real portrait, as the closing face. Low-res (647×809), shown at ≤300 px. |
-| `20260325_233059.jpg` | `ferrari.jpg` | 25.03.26 23:31 | **Post-credits**: “Not mine.” | 4:3, tilted | A small reward for scrolling to the very end. |
+| `20260325_233059.jpg` | (removed) | 25.03.26 23:31 | Was the post-credits outtake; removed 4 Dec 2026 at his request | | |
 | `20260325_090850.jpg` | `wall.jpg` | 25.03.26 09:08 | **404** | 3:4 | Arms open at a blank wall: a dead end, cheerfully. |
 | `3e8d6292-…mov` (s 12.0–15.2) | `public/media/balance.{mp4,webm}` + poster | — (export; no reliable time) | **Cold open** | 4:5, 480 px, silent | The character beat: board, ball, phone, all at once. The segment avoids the framed family portrait visible elsewhere in the clip. |
 | `IMG_2658.MOV` (s 6.0–9.6) | `public/media/pullups.*` | — (no date in file) | *athlete*, tall strip | Narrow crop around him only | Real strength training. People watching are outside the crop. |

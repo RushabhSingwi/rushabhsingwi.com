@@ -37,7 +37,6 @@ const MANIFEST = [
   ['motion_photo_2173165617765568261.jpg', 'misty-rock-wide', 1200],
   ['IMG_6224.HEIC', 'hill', 2000],
   ['IMG_0860-1.jpg', 'bangkok', 1200],
-  ['20260325_233059.jpg', 'ferrari', 2000],
   ['IMG_20240812_005315_907.jpg', 'mural', 1200],
   ['1000182363.webp', 'gym-story', 1600],
   ['IMG_0828.HEIC', 'sky', 2400],
