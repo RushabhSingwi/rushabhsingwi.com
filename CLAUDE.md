@@ -8,9 +8,9 @@ Personal site for **Rushabh Singwi**: co-founder & President at Ravi, building R
 
 A person still developing, presented as a working draft: **Draft 23 — not final** (the draft number is his age, computed from `profile.birthday`). One page, scenes in order:
 
-1. **Cold open:** name, role, the four lines stated up front as the spec, and the character beat: the waveboard + basketball + phone clip.
-2. **01 Ravix:** the real public demo (trimmed) on a dark “screen”, then Ravix on his laptop in a café and the revision history (Draft 17 → 23).
-3. **02 The goal:** opens on the mountain (“the goal, roughly”), four chapters with evidence in view (pull-ups, beach push-ups…), ends “That’s the goal. *stet*”.
+1. **Cold open:** name, a sentence about the person (Ravix is one item in it, not the headline), the four lines stated up front as the spec, and the character beat: the waveboard + basketball + phone clip.
+2. **01 The goal:** opens on the mountain (“the goal, roughly”), four chapters with evidence in view (pull-ups, beach push-ups…), ends “That’s the goal. *stet*”.
+3. **02 Ravix:** the real public demo (trimmed) on a dark “screen”, then Ravix on his laptop in a café and the revision history (Draft 17 → 23).
 4. **03 The desk:** him at the desk + the Diwali close-up, hotspots open his own close-ups (stickers, Mac mini, PC + Valorant MVP, pegboard); one is shown from the start.
 5. **04 Say hello:** then credits, then a post-credits outtake.
 
@@ -22,6 +22,8 @@ Plus a 404.
   - Fraunces pencil italic: notes plus the last word of each of the four lines, nothing else.
   - Plex Mono: timestamps, drafts, labels.
 - **The main story is never behind an interaction.** Easter eggs (uniquely_absurd mode, the post-credits Ferrari) reward curiosity and hide nothing. No forms, no fake inputs.
+- **The person, not the title.** Co-founder & President is part of his life, not the whole of him: never lead with it (opening, OG image, meta description). It belongs in the Ravix scene.
+- **No em dashes** in anything published (copy, alt text, titles, OG image). Use commas, colons, full stops, parentheses or “·”. Check `dist/*.html` for “—” after a build.
 - **Restraint.** Improve composition before adding features.
   - Rejected by Rushabh: museum- or manuscript-like presentation, a desk-as-the-whole-interface, document overlays, too much serif, a fake password input.
   - Generally unwanted: command palettes, theme toggles, skill grids, logos, counters, typing effects, AI gradients/orbs, glassmorphism, stock or AI imagery.

@@ -20,7 +20,7 @@ const groups = ['Computer', 'Display', 'Input', 'Audio', 'Desk'] as const;
 const plural: Record<string, string> = { Computer: 'Computers', Display: 'Displays', Input: 'Input', Audio: 'Audio', Desk: 'Around it' };
 ---
 <section class="scene wrap" id="desk" aria-labelledby="desk-title" data-desk data-default={desk.defaultItem}>
-  <p class="marker mono"><span><b>{s.n}</b> — {s.label}</span><span>30.09.26 → 08.11.26</span></p>
+  <p class="marker mono"><span><b>{s.n}</b>&ensp;{s.label}</span><span>30.09.26 → 08.11.26</span></p>
   <div class="head">
     <h2 id="desk-title" data-reveal>{desk.title}</h2>
     <p class="body" data-reveal>{desk.body}</p>
@@ -74,8 +74,8 @@ const plural: Record<string, string> = { Computer: 'Computers', Display: 'Displa
         <ul>
           {setup.filter((i) => i.kind === g).map((i) => (
             <li>
-              <button type="button" class="row" data-item={i.id} aria-pressed="false" disabled={!i.spot} data-line={`${i.name} — ${i.detail}`}>
-                <span class="n mono">{i.spot ? num(i.id) : '—'}</span>
+              <button type="button" class="row" data-item={i.id} aria-pressed="false" disabled={!i.spot} data-line={`${i.name}: ${i.detail}`}>
+                <span class="n mono">{i.spot ? num(i.id) : '·'}</span>
                 <span class="nm">{i.name}</span>
               </button>
               <p class="dt">{i.detail}</p>

@@ -10,13 +10,13 @@ The desk is the **signature interaction**, not the interface. (The earlier “De
 
 ## How it unfolds
 
-Revised 4 Dec 2026 (approved direction): open on the character, not a postcard; fold the résumé into the product scene; let the four lines be the spine.
+Revised 4 Dec 2026 (approved direction): open on the character, not a postcard; fold the résumé into the product scene; let the four lines be the spine. The job title is part of his life, not the headline: The goal comes before Ravix.
 
 | # | Scene | Job | Notes |
 |---|---|---|---|
-| — | **Cold open** | Establish the main character in three seconds | Huge name; one sentence (role, Ravix, engineer, where, still working on the rest); the four lines set small as **the spec** (“the goal”), each linking to its chapter. Beside it the character beat: a silent loop of him riding a waveboard indoors, spinning a basketball, reading his phone. Pencil: circles *not final*; “ball, phone, board. all at once.” |
-| 01 | **Currently building** | Ravix as an exciting product, then how he got here | Dark *screen* with the real public demo, trimmed to the 5.6 s where something happens. Back on paper: Ravix on his own laptop in a café (24.11.26), beside the **revision history** (Draft 17 RCOEM → Draft 23 Ravi, “← you are here”). |
-| 02 | **The goal** | The emotional centre | Opens on the mountain, full width: “the goal, roughly” → the peaks. Four chapters, each with its own composition. *Athlete* is now real training: a tall pull-up strip beside a wide beach push-up loop, plus his own “Crazy pump, bad story”. Ends on **That’s the goal.** with *stet*. |
+| — | **Cold open** | Establish the main character in three seconds | Huge name; one sentence about the person (building things, Ravix lately, then his own list: lifting, football, basketball, padel, waveboards, motorcycles, Valorant, anime, stoicism, poetry); the four lines set small as **the spec** (“the goal”), each linking to its chapter. Beside it the character beat: a silent loop of him riding a waveboard indoors, spinning a basketball, reading his phone. Pencil: circles *not final*; “ball, phone, board. all at once.” |
+| 01 | **The goal** | The emotional centre | Opens on the mountain, full width: “the goal, roughly” → the peaks. Four chapters, each with its own composition. *Athlete* is now real training: a tall pull-up strip beside a wide beach push-up loop, plus his own “Crazy pump, bad story”. Ends on **That’s the goal.** with *stet*. |
+| 02 | **Currently building** | Ravix as an exciting product, then how he got here | Dark *screen* with the real public demo, trimmed to the 5.6 s where something happens. Back on paper: Ravix on his own laptop in a café (24.11.26), beside the **revision history** (Draft 17 RCOEM → Draft 23 Ravi, “← you are here”). |
 | 03 | **The desk** | Signature interaction, with him in it | Him leaning on the desk (30.09.26) + the desk alone on Diwali (08.11.26). Numbered hotspots open his own close-ups: sticker lid, Mac mini (Claude sticker), the PC **and a Valorant MVP screen** (Rush128, 24/9/8), the pegboard. The sticker lid is shown from the start; inventory listed below. |
 | 04 | **Say hello** | Contact, plainly | Header “Say hello” is always visible in red. Video call button and five links. The author photo (00:53, still up). |
 | — | Credits / post-credits | Reward for reaching the end | Colophon, uniquely_absurd mode, then the Ferrari: *Not mine.* |

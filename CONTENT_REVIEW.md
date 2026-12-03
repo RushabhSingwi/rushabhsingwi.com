@@ -24,7 +24,8 @@ Approved 4 Dec 2026: the revised direction (cold open on the waveboard clip, sce
 The red-pencil notes are the site’s personality, and they’re mine until you change them. Every one should be something you’d actually scribble. (Revised 4 Dec 2026: fewer notes.)
 
 - **Cold open** (`story.ts`):
-  - “Co-founder & President at Ravi, building Ravix — coding agents, now multiplayer. An engineer before that. Based between Pune and Bangalore. Still working on the rest.”
+  - “I like building things and finding out how they work. Lately that’s Ravix. Also: lifting, football, basketball, padel, waveboards, motorcycles, Valorant, anime, stoicism and poetry. Based between Pune and Bangalore. Still working on all of it.” (the list is his own, from the brief)
+  - Meta description: “Rushabh Singwi. Draft 23, not final: builds things (Ravix, lately), lifts, rides, plays Valorant, reads the stoics. Still working on all of it.”
   - Pencil note on the clip: “ball, phone, board. all at once.” Caption: “waveboard · basketball · phone”.
 - **Ravix** (`work.ts`):
   - The body paragraph, “Invite-only for now.”

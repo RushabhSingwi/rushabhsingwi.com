@@ -17,7 +17,7 @@ export const profile = {
   birthday: { year: 2003, month: 10, day: 27 },
   site: 'https://rushabhsingwi.com',
   description:
-    'Rushabh Singwi — engineer turned co-founder, building Ravix. A desk, a draft, and the rest of it.',
+    'Rushabh Singwi. Draft 23, not final: builds things (Ravix, lately), lifts, rides, plays Valorant, reads the stoics. Still working on all of it.',
 } as const;
 
 /** Short links already live on Cloudflare (verified 2 Dec 2026). */

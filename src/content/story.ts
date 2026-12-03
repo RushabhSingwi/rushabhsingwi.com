@@ -9,7 +9,7 @@ export const hero = {
   first: 'Rushabh',
   last: 'Singwi',
   intro:
-    'Co-founder & President at Ravi, building Ravix — coding agents, now multiplayer. An engineer before that. Based between Pune and Bangalore. Still working on the rest.',
+    'I like building things and finding out how they work. Lately that’s Ravix. Also: lifting, football, basketball, padel, waveboards, motorcycles, Valorant, anime, stoicism and poetry. Based between Pune and Bangalore. Still working on all of it.',
   /** The four lines, stated up front as the spec. Each links to its chapter in scene 02. */
   specLabel: 'the goal',
   /** Pencil note on the opening clip (observational, true). */
@@ -19,8 +19,8 @@ export const hero = {
 
 /** Scene markers. `id` doubles as the anchor and the nav entry. */
 export const scenes = [
-  { id: 'work', n: '01', label: 'Currently building', nav: 'Ravix' },
-  { id: 'life', n: '02', label: 'The goal', nav: 'The goal' },
+  { id: 'life', n: '01', label: 'The goal', nav: 'The goal' },
+  { id: 'work', n: '02', label: 'Currently building', nav: 'Ravix' },
   { id: 'desk', n: '03', label: 'The desk', nav: 'Desk' },
   { id: 'hello', n: '04', label: 'Say hello', nav: 'Say hello' },
 ] as const;

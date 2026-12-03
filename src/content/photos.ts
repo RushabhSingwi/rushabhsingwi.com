@@ -61,7 +61,7 @@ export const photos = {
   pegboard: { src: pegboard, alt: 'A black pegboard lit from behind: a small shelf with a lamp, a plant, a cup of pens, a few cards and notes; headphones hang on a hook to the left.', taken: '03.12.26 · 23:55' },
   macmini: { src: macmini, alt: 'A silver Mac mini under the monitor riser, with a Claude sticker on its side.', taken: '03.12.26 · 23:55' },
   pc: { src: pc, alt: 'The custom gaming PC: a black glass-sided case with a GeForce RTX card inside.', taken: '03.12.26 · 23:55' },
-  ravixCafe: { src: ravixCafe, alt: 'A MacBook on a café table showing ravix.sh — “Coding agents, now multiplayer.” — beside a tall green iced drink.', taken: '24.11.26 · 14:34', focus: '45% 60%' },
+  ravixCafe: { src: ravixCafe, alt: 'A MacBook on a café table showing ravix.sh (“Coding agents, now multiplayer.”) beside a tall green iced drink.', taken: '24.11.26 · 14:34', focus: '45% 60%' },
   valorantMvp: { src: valorantMvp, alt: 'A Valorant victory screen photographed off a monitor: Rush128, playing Chamber, MVP, average combat score 360, 24 kills, 9 deaths, 8 assists.', taken: '15.08.26 · 01:41' },
   ravix: { src: ravixRunning, alt: 'The Ravix app: a shared thread on the left where a prompt asked for a tic-tac-toe game, and a live preview of the game on the right, with web, API and Postgres running.' },
 } satisfies Record<string, Photo>;

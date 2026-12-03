@@ -13,7 +13,7 @@ test.describe('home', () => {
     await expect(h1).toHaveCount(1);
     await expect(h1).toHaveText(/Rushabh\s+Singwi/);
     await expect(h1).toBeInViewport();
-    await expect(page.locator('#top .intro')).toContainText('Co-founder & President at Ravi');
+    await expect(page.locator('#top .intro')).toContainText('Ravix');
     await expect(page.locator('#top figure img')).toBeInViewport({ ratio: 0.3 });
     // The four lines are stated up front and link to their chapters.
     await expect(page.locator('#top .spec a')).toHaveCount(4);

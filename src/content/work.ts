@@ -4,7 +4,7 @@ import { profile } from './profile';
 export const ravix = {
   title: 'Coding agents, now multiplayer.',
   body:
-    'I co-founded Ravi, where I’m President, and we’re building Ravix. Share a Claude Code or Codex thread with your team: teammates join, guide the agent, and try the running app together — in the browser, on a cloud machine.',
+    'I co-founded Ravi, where I’m President, and we’re building Ravix. Share a Claude Code or Codex thread with your team: teammates join, guide the agent, and try the running app together, in the browser, on a cloud machine.',
   backed: 'Backed by South Park Commons.',
   invite: 'Invite-only for now.',
   cta: { label: 'ravix.sh', href: 'https://ravix.sh' },
@@ -63,7 +63,7 @@ export const changelog: Change[] = [
     phase: 'Engineer',
     role: 'Software development engineer',
     where: 'Anaira AI',
-    text: 'Production AI infrastructure — RAG, async processing, distributed systems — mostly moving proofs of concept into production.',
+    text: 'Production AI infrastructure (RAG, async processing, distributed systems), mostly moving proofs of concept into production.',
   },
   {
     draft: 'now',

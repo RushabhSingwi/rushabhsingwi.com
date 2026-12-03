@@ -44,9 +44,9 @@ const og = `<html><head><style>${font}
   .u { font: 400 18px M; color: #6b665e; }
   img { width: 440px; height: 518px; object-fit: cover; border-radius: 2px; }
 </style></head><body><div class="t">
-  <div class="k">Draft ${draft} — <b>not final<svg viewBox="0 0 120 40" preserveAspectRatio="none"><path d="M64 4 C 100 2, 117 12, 114 22 C 110 34, 70 38, 40 36 C 12 34, 3 26, 6 17 C 9 8, 34 3, 72 5" fill="none" stroke="#c8361a" stroke-width="2" stroke-linecap="round"/></svg></b></div>
+  <div class="k">Draft ${draft} · <b>not final<svg viewBox="0 0 120 40" preserveAspectRatio="none"><path d="M64 4 C 100 2, 117 12, 114 22 C 110 34, 70 38, 40 36 C 12 34, 3 26, 6 17 C 9 8, 34 3, 72 5" fill="none" stroke="#c8361a" stroke-width="2" stroke-linecap="round"/></svg></b></div>
   <h1>Rushabh<br>Singwi</h1>
-  <p>Co-founder &amp; President at Ravi, building Ravix.</p>
+  <p>Body of an athlete.<br>Mind of a stoic.<br>Spirit of a warrior.<br>Heart of a poet.</p>
   <div class="u">rushabhsingwi.com</div></div>
   <img src="data:image/jpeg;base64,${pB64}"></body></html>`;
 

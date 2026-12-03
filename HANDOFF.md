@@ -4,7 +4,7 @@
 
 ## 1. Where things stand, in one paragraph
 
-A one-page Astro site called **“Draft 23”** builds, passes all 34 tests and runs locally (Lighthouse mobile 99/100/100/100). On 4 Dec 2026 Rushabh **approved a revised direction** after a critical review of the 3 Dec version (which read as a well-typeset portfolio: hero / product / résumé / about / setup / contact). The page now **opens on the character**: his name, role and the four lines as “the spec”, beside a silent loop of him waveboarding across a living room while spinning a basketball and reading his phone. Then **01 Ravix** (trimmed demo on a dark screen, Ravix on his laptop in a café, the revision history Draft 17 → 23), **02 The goal** (opens on the mountain “the goal, roughly”, real training clips in *athlete*, ends “That’s the goal. *stet*”), **03 The desk** (him at the desk + the Diwali close-up; hotspots open his own close-ups, incl. a Valorant MVP behind the PC), **04 Say hello**. Copy in his voice is still unverified; he hasn’t answered whether he’ll hand-write the notes.
+A one-page Astro site called **“Draft 23”** builds, passes all 34 tests and runs locally (Lighthouse mobile 99/100/100/100). On 4 Dec 2026 Rushabh **approved a revised direction** after a critical review of the 3 Dec version (which read as a well-typeset portfolio: hero / product / résumé / about / setup / contact). The page now **opens on the character**: his name, role and the four lines as “the spec”, beside a silent loop of him waveboarding across a living room while spinning a basketball and reading his phone. Then **01 The goal** (opens on the mountain “the goal, roughly”, real training clips in *athlete*, ends “That’s the goal. *stet*”), **02 Ravix** (trimmed demo on a dark screen, Ravix on his laptop in a café, the revision history Draft 17 → 23), **03 The desk** (him at the desk + the Diwali close-up; hotspots open his own close-ups, incl. a Valorant MVP behind the PC), **04 Say hello**. Copy in his voice is still unverified; he hasn’t answered whether he’ll hand-write the notes.
 
 ## 2. How we got here (the decisions and the feedback that drove them)
 
@@ -30,7 +30,8 @@ A one-page Astro site called **“Draft 23”** builds, passes all 34 tests and 
    - **Direction:** make Draft 23 the identity of the whole site, with the workspace as the signature interaction rather than the interface. Establish who he is immediately. Think like a film introducing its main character. Don’t add features; fix composition, hierarchy, pacing and identity.
 6. **3 Dec version** (commit `b9234a5`) was the response to that review.
 7. **4 Dec independent review** (this session) found five problems: “Draft 23” was a label rather than something the site does; the pencil notes are not in his voice; the opening was a postcard (a 2023 mountain portrait + two buttons) rather than a character beat; the four lines were galleries whose photos didn’t back them up; and every scene had the same rhythm, ending in a résumé and an equipment catalogue.
-8. **Rushabh approved the revised direction** (“Approve”), added new photos and clips, and approved IMG_1035 *as is*. The current version implements it.
+8. **Later on 4 Dec he asked** that “Co-founder & President” not be the main thing (“part of my life, not complete me”) and for no em dashes. The opening sentence now leads with the person, The goal comes before Ravix, the OG image shows the four lines, and published copy has no em dashes.
+9. **Rushabh approved the revised direction** (“Approve”), added new photos and clips, and approved IMG_1035 *as is*. The current version implements it.
 
 ## 3. What is complete
 
