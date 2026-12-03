@@ -5,7 +5,6 @@
  * Each line leads to its chapter on /about.
  */
 import Loop from './Loop.astro';
-import Note from './Note.astro';
 import { video } from '../content/photos';
 import { hero } from '../content/story';
 import { chapters } from '../content/goal';
@@ -28,8 +27,6 @@ import { chapters } from '../content/goal';
     <div class="media">
       <Loop {...video.balance} eager />
     </div>
-    <Note text={hero.note} x={-4} y={9} to="right" align="end" keep maxw="9ch" class="n-clip" />
-    <figcaption class="mono">{hero.caption}</figcaption>
   </figure>
 </section>
 
@@ -58,7 +55,6 @@ import { chapters } from '../content/goal';
   .spec a:hover { color: var(--pencil); }
 
   .clip .media { aspect-ratio: 4 / 5; overflow: hidden; border-radius: 2px; position: relative; }
-  .clip figcaption { display: block; }
 
   @media (max-width: 899px) {
     /* Phones and tablets: name, then the shot, then the sentence and the spec. */
@@ -69,7 +65,6 @@ import { chapters } from '../content/goal';
     .clip { order: 3; margin-top: 24px; width: min(100%, 480px); }
     .spec { order: 4; margin-top: 44px; grid-template-columns: 1fr; }
     .lbl { margin-bottom: 6px; }
-    .n-clip { display: none; }
   }
   @media (max-width: 899px) and (min-width: 600px) { h1 span { display: inline; } }
 </style>

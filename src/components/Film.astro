@@ -1,0 +1,79 @@
+---
+/**
+ * Home: his life as a film. One shot per screen, in the order they were taken; each scene holds
+ * (sticky) while the next one cuts in over it. Year cards between the acts. No captions: only the
+ * real date and time, and where the scene leads. Works the same without JS and under reduced motion.
+ */
+import Photo from './Photo.astro';
+import Loop from './Loop.astro';
+import { film, yearOf } from '../content/film';
+import { video } from '../content/photos';
+
+const rows: ({ kind: 'year'; year: string } | { kind: 'scene'; i: number; wide: boolean; s: (typeof film)[number] })[] = [];
+let last = '';
+film.forEach((s, i) => {
+  const y = yearOf(s.taken);
+  if (y !== last) rows.push({ kind: 'year', year: (last = y) });
+  const w = s.video ? video[s.video].width : s.photo!.src.width;
+  const h = s.video ? video[s.video].height : s.photo!.src.height;
+  rows.push({ kind: 'scene', i, wide: w > h, s });
+});
+const pad = (n: number) => String(n).padStart(2, '0');
+---
+<section class="film" id="film" aria-labelledby="film-title">
+  <h2 id="film-title" class="visually-hidden">His life so far, in the order it happened</h2>
+  <ol class="reel">
+    {rows.map((r) => r.kind === 'year' ? (
+      <li class="card" aria-hidden="true"><div class="wrap in"><p class="yr">{r.year}</p></div></li>
+    ) : (
+      <li class:list={['scene', r.wide ? 'wide' : 'tall']}>
+        <div class="wrap in">
+          <div class="frame" style={r.s.maxw ? `max-width:${r.s.maxw}px` : undefined}>
+            {r.s.video
+              ? <div class="vid" style={`aspect-ratio:${video[r.s.video].width}/${video[r.s.video].height}`}><Loop {...video[r.s.video]} /></div>
+              : <Photo photo={r.s.photo!} sizes={r.wide ? '(min-width: 700px) 92vw, 100vw' : '(min-width: 700px) 50vh, 92vw'} widths={[480, 720, 960, 1280, 1600, 2000, 2400]} />}
+          </div>
+          <p class="slate">
+            <span class="no mono">{pad(r.i + 1)}</span>
+            <span class="when mono">{r.s.taken}</span>
+            <a class="to" href={r.s.href}>{r.s.to} <span aria-hidden="true">→</span></a>
+          </p>
+        </div>
+      </li>
+    ))}
+  </ol>
+</section>
+
+<style>
+  .film { --top: 52px; }
+  .reel { list-style: none; margin: 0; padding: 0; }
+  .reel > li { position: sticky; top: var(--top); height: calc(100svh - var(--top)); background: var(--ground); }
+  .in { height: 100%; display: grid; grid-template-rows: minmax(0, 1fr) auto; padding-block: clamp(12px, 2vh, 24px) clamp(16px, 3vh, 32px); }
+
+  /* Year cards: the act breaks. */
+  .card { border-top: 1px solid var(--ink); }
+  .card .in { grid-template-rows: 1fr; align-items: end; }
+  .yr { font-size: clamp(7rem, 4rem + 18vw, 20rem); font-weight: 600; font-stretch: 80%; letter-spacing: -0.06em; line-height: .8; }
+
+  /* Every shot shown whole, as large as the screen allows: a projector, not a crop. */
+  .frame { min-height: 0; display: flex; justify-content: center; align-items: center; }
+  .frame :global(picture) { display: contents; }
+  .frame :global(img) { display: block; max-width: 100%; max-height: 100%; width: auto; height: auto; border-radius: 2px; }
+  .vid { width: 100%; max-height: 100%; position: relative; border-radius: 2px; overflow: hidden; }
+
+  .slate { display: flex; align-items: baseline; gap: 6px 20px; flex-wrap: wrap; padding-top: 14px; }
+  .no { color: var(--pencil); }
+  .when { color: var(--muted); }
+  .to { margin-left: auto; text-decoration: none; font-weight: 600; font-stretch: 86%; letter-spacing: -0.02em; font-size: clamp(1.125rem, 1rem + .5vw, 1.5rem); }
+  .to:hover { color: var(--pencil); }
+
+  @media (min-width: 700px) {
+    /* Wide shots fill the screen edge to edge, like a frame of film. */
+    .wide .frame :global(img) { width: 100%; height: 100%; object-fit: cover; }
+    .wide .frame { margin-inline: auto; width: 100%; }
+    .wide .vid { height: 100%; aspect-ratio: auto !important; }
+    /* Tall shots stand at full height in the middle, like vertical footage on a cinema screen. */
+    .tall .frame { height: 100%; }
+    .tall .frame :global(img) { height: 100%; width: auto; }
+  }
+</style>

@@ -18,13 +18,12 @@ Approved 4 Dec 2026: the revised direction (cold open on the waveboard clip, sce
 
 ## 2. Copy I wrote in your voice (please read and rewrite freely)
 
-- **Home glimpses** (`src/content/glimpses.ts`, new 4 Dec 2026): “A few glimpses. Each one leads somewhere.”, “Off a hill, on purpose.”, “Pull-ups.”, “Rush128, MVP.”, “Lately: Ravix.”, “Birthday.”, “Where most of it happens.”, “The last morning of 2023.” Also the café caption on /work, “the same page, on my laptop”, and the desk close-up lines in `setup.ts` (“Custom build. Valorant lives here.”, “My development machine, wearing a Claude sticker.”, “The one with the stickers.”).
+- **Home film** (`src/content/film.ts`): no captions any more (he didn’t like them). Each scene shows only its real capture time and a link named with his own four lines. Still mine: the café caption on /work, “the same page, on my laptop”, and the desk close-up lines in `setup.ts` (“Custom build. Valorant lives here.”, “My development machine, wearing a Claude sticker.”, “The one with the stickers.”).
 
 The red-pencil notes are the site’s personality, and they’re mine until you change them. Every one should be something you’d actually scribble. (Revised 4 Dec 2026: fewer notes.)
 
 - **Cold open** (`story.ts`):
   - Meta description: “Rushabh Singwi. Body of an athlete, mind of a stoic, spirit of a warrior, heart of a poet. That’s the goal.” (his four lines)
-  - Pencil note on the clip: “ball, phone, board. all at once.” Caption: “waveboard · basketball · phone”.
 - **Ravix** (`work.ts`):
   - The body paragraph, “Invite-only for now.”
   - Demo notes: “one thread, the whole team”, “the app, running”.

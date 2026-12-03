@@ -9,12 +9,9 @@ export const hero = {
   place: 'Pune · Bangalore',
   /** The four lines are the introduction. Each links to its chapter on /about. */
   specLabel: 'the goal',
-  /** Pencil note on the opening clip (observational, true). */
-  note: 'ball, phone, board. all at once.',
-  caption: 'waveboard · basketball · phone',
 };
 
-/** Site navigation: home is glimpses, the rest are pages. */
+/** Site navigation: home is his life as a film, the rest are pages. */
 export const nav = [
   { href: '/about', label: 'About me' },
   { href: '/work', label: 'Work' },

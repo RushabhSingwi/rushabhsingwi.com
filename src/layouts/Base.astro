@@ -78,7 +78,6 @@ const person = {
         <nav aria-label="Site">
           <ul>{nav.map((n) => <li><a href={n.href} class:list={{ hi: 'hi' in n }} aria-current={cleanPath === n.href ? 'page' : undefined}>{n.label}</a></li>)}</ul>
         </nav>
-        <a class="ver" href="https://rushabhsingwi.com/insta" rel="me noopener">@uniquely_absurd</a>
       </div>
     </header>
     <slot />
@@ -117,20 +116,16 @@ const person = {
 
     <style>
       .bar { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--ground) 96%, transparent); box-shadow: 0 1px 0 color-mix(in srgb, var(--rule) 60%, transparent); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
-      .bar-in { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 16px; height: 52px; }
+      .bar-in { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 16px; height: 52px; }
       .who { text-decoration: none; color: var(--ink); justify-self: start; display: inline-flex; align-items: center; min-height: 32px; }
       nav ul { display: flex; gap: clamp(14px, 2.4vw, 32px); list-style: none; margin: 0; padding: 0; }
       nav a { text-decoration: none; color: var(--muted); padding: 14px 0; }
       nav a:hover { color: var(--ink); }
       nav a.hi { color: var(--pencil); }
       nav a[aria-current='page'] { color: var(--ink); text-decoration: underline; text-decoration-color: var(--pencil); text-underline-offset: .45em; }
-      .ver { justify-self: end; color: var(--muted); white-space: nowrap; text-decoration: none; }
-      .ver:hover { color: var(--pencil); }
+      nav { justify-self: end; }
       @media (max-width: 699px) {
-        .bar-in { grid-template-columns: auto 1fr; height: auto; padding-block: 10px; row-gap: 4px; }
-        nav { grid-column: 1 / -1; grid-row: 2; }
-        nav ul { gap: 20px; }
-        nav a { padding: 6px 0; }
+        nav ul { gap: 16px; }
       }
     </style>
   </body>
