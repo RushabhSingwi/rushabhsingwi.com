@@ -13,8 +13,8 @@ export const ravix = {
   notes: {
     thread: 'one thread, the whole team',
     preview: 'the app, running',
-    env: 'a cloud machine, not a laptop',
   },
+  historyLabel: 'Revision history',
 };
 
 /** Draft number = age at the start of each chapter. */

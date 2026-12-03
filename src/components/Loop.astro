@@ -6,19 +6,22 @@
  */
 interface Props {
   mp4: string;
-  webm: string;
+  webm?: string;
   poster: string;
   alt: string;
   width: number;
   height: number;
   dark?: boolean;
+  /** The opening shot: poster loads eagerly (it is the LCP image); the video still waits for the page to load. */
+  eager?: boolean;
+  taken?: string;
 }
-const { mp4, webm, poster, alt, width, height, dark = false } = Astro.props;
+const { mp4, webm, poster, alt, width, height, dark = false, eager = false } = Astro.props;
 ---
-<div class:list={['loop', { dark }]} data-loop>
-  <img class="poster" src={poster} alt="" loading="lazy" decoding="async" width={width} height={height} />
+<div class:list={['loop', { dark }]} data-loop data-eager={eager ? '' : undefined}>
+  <img class="poster" src={poster} alt="" loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : undefined} decoding="async" width={width} height={height} />
   <video muted loop playsinline preload="none" aria-label={alt} width={width} height={height}>
-    <source src={webm} type="video/webm" />
+    {webm && <source src={webm} type="video/webm" />}
     <source src={mp4} type="video/mp4" />
   </video>
   <button type="button" class="ctl mono" hidden>play</button>
@@ -30,13 +33,16 @@ const { mp4, webm, poster, alt, width, height, dark = false } = Astro.props;
     const btn = root.querySelector<HTMLButtonElement>('.ctl')!;
     let userPaused = matchMedia('(prefers-reduced-motion: reduce)').matches;
     let visible = false;
+    // The opening clip waits for the page itself to finish loading, so it never competes with first paint.
+    let ready = !root.hasAttribute('data-eager') || document.readyState === 'complete';
+    if (!ready) addEventListener('load', () => { ready = true; sync(); }, { once: true });
     btn.hidden = false;
     const sync = () => {
-      const play = visible && !userPaused;
+      const play = visible && !userPaused && ready;
       if (play) vid.play().then(() => root.classList.add('playing')).catch(() => {});
       else vid.pause();
-      btn.textContent = play ? 'pause' : 'play';
-      btn.setAttribute('aria-label', `${play ? 'Pause' : 'Play'} video: ${vid.getAttribute('aria-label')}`);
+      btn.textContent = visible && !userPaused ? 'pause' : 'play';
+      btn.setAttribute('aria-label', `${visible && !userPaused ? 'Pause' : 'Play'} video: ${vid.getAttribute('aria-label')}`);
     };
     btn.addEventListener('click', () => { userPaused = !userPaused; sync(); });
     new IntersectionObserver((es) => { visible = es[0].isIntersecting; sync(); }, { threshold: 0.35 }).observe(root);

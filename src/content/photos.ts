@@ -21,6 +21,13 @@ import sundae from '../assets/photos/sundae.jpg';
 import mural from '../assets/photos/mural.jpg';
 import ferrari from '../assets/photos/ferrari.jpg';
 import wall from '../assets/photos/wall.jpg';
+import deskMe from '../assets/photos/desk-me.jpg';
+import stickers from '../assets/photos/stickers.jpg';
+import pegboard from '../assets/photos/pegboard.jpg';
+import macmini from '../assets/photos/macmini.jpg';
+import pc from '../assets/photos/pc.jpg';
+import ravixCafe from '../assets/photos/ravix-cafe.jpg';
+import valorantMvp from '../assets/photos/valorant-mvp.jpg';
 import ravixRunning from '../assets/ravix/demo-running.png';
 
 export type Photo = {
@@ -49,21 +56,50 @@ export const photos = {
   mural: { src: mural, alt: 'Rushabh smiling in front of a painted truck mural.', taken: '12.08.24 · 00:53', focus: '50% 40%' },
   ferrari: { src: ferrari, alt: 'Walking past a red Formula 1 car mounted on a wall at night.', taken: '25.03.26 · 23:31' },
   wall: { src: wall, alt: 'Rushabh standing against a plain tiled wall, arms stretched out.', taken: '25.03.26 · 09:08', focus: '50% 40%' },
+  deskMe: { src: deskMe, alt: 'Rushabh, barefoot in a black raglan tee and khaki cargos, leaning back against his standing desk and smiling. Two monitors behind him, headphones on the wall, the gaming PC beside the desk, a red beanbag stool by his feet.', taken: '30.09.26 · 12:33', focus: '50% 30%' },
+  stickers: { src: stickers, alt: 'The MacBook Air lid from above, covered in stickers: Claude, South Park Commons, OpenAI, Anthropic, two Tech Week 2025 stickers, a New York one and a small orange robot.', taken: '03.12.26 · 23:54' },
+  pegboard: { src: pegboard, alt: 'A black pegboard lit from behind: a small shelf with a lamp, a plant, a cup of pens, a few cards and notes; headphones hang on a hook to the left.', taken: '03.12.26 · 23:55' },
+  macmini: { src: macmini, alt: 'A silver Mac mini under the monitor riser, with a Claude sticker on its side.', taken: '03.12.26 · 23:55' },
+  pc: { src: pc, alt: 'The custom gaming PC: a black glass-sided case with a GeForce RTX card inside.', taken: '03.12.26 · 23:55' },
+  ravixCafe: { src: ravixCafe, alt: 'A MacBook on a café table showing ravix.sh — “Coding agents, now multiplayer.” — beside a tall green iced drink.', taken: '24.11.26 · 14:34', focus: '45% 60%' },
+  valorantMvp: { src: valorantMvp, alt: 'A Valorant victory screen photographed off a monitor: Rush128, playing Chamber, MVP, average combat score 360, 24 kills, 9 deaths, 8 assists.', taken: '15.08.26 · 01:41' },
   ravix: { src: ravixRunning, alt: 'The Ravix app: a shared thread on the left where a prompt asked for a tic-tac-toe game, and a live preview of the game on the right, with web, API and Postgres running.' },
 } satisfies Record<string, Photo>;
+
+export type Clip = { mp4: string; webm?: string; poster: string; alt: string; width: number; height: number; taken?: string };
 
 export const video = {
   ravix: {
     mp4: '/media/ravix-demo.mp4',
     webm: '/media/ravix-demo.webm',
     poster: '/media/ravix-demo-poster.webp',
+    width: 1136,
+    height: 710,
     alt: 'Ravix: a prompt asks for a tic-tac-toe game; Claude Code reads the request, builds the board, starts the preview, and the game appears running on the right.',
   },
-  waveboard: {
-    mp4: '/media/waveboard.mp4',
-    webm: '/media/waveboard.webm',
-    poster: '/media/waveboard-poster.webp',
-    taken: '28.03.24 · 23:22',
-    alt: 'Waveboarding down an empty road at night, filmed one-handed.',
+  /** The opening shot. No reliable capture time (the file is an export), so none is printed. */
+  balance: {
+    mp4: '/media/balance.mp4',
+    webm: '/media/balance.webm',
+    poster: '/media/balance-poster.webp',
+    width: 480,
+    height: 600,
+    alt: 'Rushabh riding a waveboard across a living room, spinning a basketball on one hand and reading his phone in the other.',
   },
-};
+  pullups: {
+    mp4: '/media/pullups.mp4',
+    webm: '/media/pullups.webm',
+    poster: '/media/pullups-poster.webp',
+    width: 400,
+    height: 1300,
+    alt: 'Pull-ups on an outdoor bar at a calisthenics gym, in a red T-shirt.',
+  },
+  pushups: {
+    mp4: '/media/pushups.mp4',
+    poster: '/media/pushups-poster.webp',
+    width: 720,
+    height: 406,
+    taken: '15.12.24 · 16:53',
+    alt: 'Push-ups on a beach at the water’s edge, in a patterned shirt.',
+  },
+} satisfies Record<string, Clip>;

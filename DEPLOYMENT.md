@@ -40,7 +40,7 @@ The site never creates pages at `/meets /insta /li /x /gh /yt /linkedin`. The li
 
 ## Steps to go live (after you approve)
 
-1. **Put the code on GitHub.** `git init`, commit, push. `.gitignore` already excludes `raw-assets/`, `concepts/`, `dist/`, `.env*` and HEIC files. Check `git status` before the first commit; no originals should appear.
+1. **Put the code on GitHub.** `git init`, commit, push. `.gitignore` already excludes `raw pics/`, `concepts/`, `dist/`, `.env*` and HEIC files. Check `git status` before the first commit; no originals should appear.
 2. **First deploy to a preview URL.**
    ```sh
    npx wrangler login

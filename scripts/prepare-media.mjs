@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Prepares website media from the private originals in raw-assets/.
+ * Prepares website media from the private originals in raw pics/ (private, git-ignored).
  *
  *   npm run media
  *
@@ -23,36 +23,53 @@ import { join, extname } from 'node:path';
 import sharp from 'sharp';
 
 const ROOT = new URL('..', import.meta.url).pathname;
-const RAW = join(ROOT, 'raw-assets');
+const RAW = join(ROOT, 'raw pics');
 const OUT = join(ROOT, 'src/assets/photos');
 const VIDEO_OUT = join(ROOT, 'public/media');
 
-/** [source path relative to raw-assets, output slug, max long edge] */
+/** [source file in raw pics/, output slug, max long edge, optional crop as fractions of the upright frame] */
 const MANIFEST = [
-  ['Website-1-001/20231231_093738.jpg', 'mountain', 2800],
-  ['Website-1-001/DSC_0063.JPG', 'paragliding', 2400],
-  ['Website-1-001/20230501_052429.jpg', 'motorcycle', 2400],
-  ['Website-1-001/20241217_082104.jpg', 'sea', 2000],
-  ['Website-1-001/motion_photo_5585959403112102796.jpg', 'misty-rock', 1200],
-  ['Website-1-001/motion_photo_2173165617765568261.jpg', 'misty-rock-wide', 1200],
-  ['Website-1-001/IMG_6224.HEIC', 'hill', 2000],
-  ['Website-1-001/IMG_0860-1.jpg', 'bangkok', 1200],
-  ['Website-1-001/20260325_233059.jpg', 'ferrari', 2000],
-  ['Website-1-001/IMG_20240812_005315_907.jpg', 'mural', 1200],
-  ['Website-1-001/1000182363.webp', 'gym-story', 1600],
-  ['Website-1-001/IMG_0828.HEIC', 'sky', 2400],
-  ['Website-1-001/IMG_1237.HEIC', 'sundae', 1400],
-  ['Website-1-001/20260325_090850.jpg', 'wall', 1600],
-  ['workspace/IMG_1296.HEIC', 'desk-room', 2400],
-  ['workspace/IMG_1299.HEIC', 'desk-close', 2800],
+  ['20231231_093738.jpg', 'mountain', 2800],
+  ['DSC_0063.JPG', 'paragliding', 2400],
+  ['20230501_052429.jpg', 'motorcycle', 2400],
+  ['20241217_082104.jpg', 'sea', 2000],
+  ['motion_photo_5585959403112102796.jpg', 'misty-rock', 1200],
+  ['motion_photo_2173165617765568261.jpg', 'misty-rock-wide', 1200],
+  ['IMG_6224.HEIC', 'hill', 2000],
+  ['IMG_0860-1.jpg', 'bangkok', 1200],
+  ['20260325_233059.jpg', 'ferrari', 2000],
+  ['IMG_20240812_005315_907.jpg', 'mural', 1200],
+  ['1000182363.webp', 'gym-story', 1600],
+  ['IMG_0828.HEIC', 'sky', 2400],
+  ['IMG_1237.HEIC', 'sundae', 1400],
+  ['20260325_090850.jpg', 'wall', 1600],
+  ['IMG_1296.HEIC', 'desk-room', 2400],
+  ['IMG_1299.HEIC', 'desk-close', 2800],
+  // Dec 2026 additions
+  ['IMG_1035.HEIC', 'desk-me', 2000],
+  ['IMG_1531.HEIC', 'stickers', 1800],
+  ['IMG_1532.HEIC', 'pegboard', 1800],
+  ['IMG_1533.HEIC', 'macmini', 1400],
+  ['IMG_1534.HEIC', 'pc', 1400],
+  // Ravix on his laptop in a café; cropped above the tables so no other customers are in frame.
+  ['IMG_1428.HEIC', 'ravix-cafe', 2000, { left: 0, top: 0.17, width: 1, height: 0.83 }],
+  // Valorant result: only his own MVP card (other players' names are cropped out).
+  ['IMG_0600.HEIC', 'valorant-mvp', 1400, { left: 0.43, top: 0.17, width: 0.185, height: 0.53 }],
 ];
 
-const VIDEO = {
-  src: 'Website-1-001/20240328_232223.mp4',
-  slug: 'waveboard',
-  start: 11.2,
-  duration: 4.6,
-};
+/**
+ * Silent loops. `crop` is ffmpeg crop on the upright frame (iw/ih expressions); `w` is the output width.
+ * `webm: false` ships MP4 only (when VP9 comes out larger, e.g. sea spray).
+ * ffmpeg auto-applies the phone's rotation flag; `vf` overrides for sources stored sideways without one.
+ */
+const VIDEOS = [
+  // Waveboard + basketball + phone, indoors. 12.0–15.2 s is the stretch with nothing personal on the walls.
+  { src: '3e8d6292-a911-4301-941d-7d67eb79fb36.mov', slug: 'balance', start: 12.0, duration: 3.2, crop: 'iw:iw*5/4:0:(ih-iw*5/4)*0.55', w: 480, crf: 29, posterAt: 1.6 },
+  // Pull-ups. A narrow strip around him only: the people watching are outside the crop.
+  { src: 'IMG_2658.MOV', slug: 'pullups', start: 6.0, duration: 3.6, crop: 'iw*0.46:ih*0.84:iw*0.27:ih*0.04', w: 400, crf: 31, posterAt: 1.2 },
+  // Beach push-ups, 15 Dec 2024.
+  { src: 'IMG_1044.MOV', slug: 'pushups', start: 2.0, duration: 3.2, crop: 'iw*0.62:iw*0.62*9/16:0:ih*0.12', w: 720, crf: 31, webm: false, posterAt: 1.0 },
+];
 
 mkdirSync(OUT, { recursive: true });
 mkdirSync(VIDEO_OUT, { recursive: true });
@@ -69,7 +86,7 @@ function decodeToTemp(src) {
 }
 
 try {
-  for (const [rel, slug, max] of MANIFEST) {
+  for (const [rel, slug, max, crop] of MANIFEST) {
     const src = join(RAW, rel);
     if (!existsSync(src)) {
       console.warn(`skip (missing): ${rel}`);
@@ -78,26 +95,32 @@ try {
     const decoded = decodeToTemp(src);
     const out = join(OUT, `${slug}.jpg`);
     // .rotate() applies EXIF orientation; sharp drops all metadata by default.
-    const info = await sharp(decoded)
-      .rotate()
+    let img = sharp(decoded).rotate();
+    if (crop) {
+      // Bake the rotation first so the crop fractions refer to the upright frame.
+      const upright = await img.toBuffer({ resolveWithObject: true });
+      const { width: W, height: H } = upright.info;
+      img = sharp(upright.data).extract({ left: Math.round(crop.left * W), top: Math.round(crop.top * H), width: Math.round(crop.width * W), height: Math.round(crop.height * H) });
+    }
+    const info = await img
       .resize({ width: max, height: max, fit: 'inside', withoutEnlargement: true })
       .jpeg({ quality: 88, mozjpeg: true, chromaSubsampling: '4:4:4' })
       .toFile(out);
     console.log(`${slug.padEnd(16)} ${info.width}x${info.height}  ${(info.size / 1024).toFixed(0)}kB  <- ${rel}`);
   }
 
-  // Waveboard loop: the original is portrait footage stored sideways.
-  const vsrc = join(RAW, VIDEO.src);
-  if (existsSync(vsrc)) {
-    const base = join(VIDEO_OUT, VIDEO.slug);
-    const common = ['-y', '-v', 'error', '-ss', String(VIDEO.start), '-t', String(VIDEO.duration), '-i', vsrc, '-an', '-map_metadata', '-1'];
-    const vf = 'transpose=1,scale=540:-2,fps=30';
-    execFileSync('ffmpeg', [...common, '-vf', vf, '-c:v', 'libx264', '-profile:v', 'main', '-crf', '27', '-preset', 'slow', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', `${base}.mp4`]);
-    execFileSync('ffmpeg', [...common, '-vf', vf, '-c:v', 'libvpx-vp9', '-crf', '38', '-b:v', '0', '-row-mt', '1', `${base}.webm`]);
-    const posterTmp = join(tmp, 'poster.png');
-    execFileSync('ffmpeg', ['-y', '-v', 'error', '-ss', String(VIDEO.start + 1.4), '-i', vsrc, '-frames:v', '1', '-vf', vf, posterTmp]);
+  for (const v of VIDEOS) {
+    const vsrc = join(RAW, v.src);
+    if (!existsSync(vsrc)) { console.warn(`skip (missing): ${v.src}`); continue; }
+    const base = join(VIDEO_OUT, v.slug);
+    const vf = `${v.crop ? `crop=${v.crop},` : ''}scale=${v.w}:-2,fps=30`;
+    const common = ['-y', '-v', 'error', '-ss', String(v.start), '-t', String(v.duration), '-i', vsrc, '-an', '-map_metadata', '-1', '-vf', vf];
+    execFileSync('ffmpeg', [...common, '-c:v', 'libx264', '-profile:v', 'main', '-crf', String(v.crf ?? 27), '-preset', 'slow', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', `${base}.mp4`]);
+    if (v.webm !== false) execFileSync('ffmpeg', [...common, '-c:v', 'libvpx-vp9', '-crf', String((v.crf ?? 27) + 13), '-b:v', '0', '-row-mt', '1', `${base}.webm`]);
+    const posterTmp = join(tmp, `${v.slug}.png`);
+    execFileSync('ffmpeg', ['-y', '-v', 'error', '-ss', String(v.start + v.posterAt), '-i', vsrc, '-frames:v', '1', '-vf', vf, posterTmp]);
     await sharp(posterTmp).webp({ quality: 70 }).toFile(`${base}-poster.webp`);
-    console.log(`video            -> public/media/${VIDEO.slug}.{mp4,webm} + poster`);
+    console.log(`video ${v.slug.padEnd(10)} -> public/media/${v.slug}.{mp4,webm} + poster`);
   }
 } finally {
   rmSync(tmp, { recursive: true, force: true });

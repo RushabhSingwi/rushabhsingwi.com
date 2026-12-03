@@ -10,24 +10,19 @@ export const hero = {
   last: 'Singwi',
   intro:
     'Co-founder & President at Ravi, building Ravix — coding agents, now multiplayer. An engineer before that. Based between Pune and Bangalore. Still working on the rest.',
-  cta: [
-    { label: 'What I’m building', href: '#work' },
-    { label: 'Say hello', href: '#hello' },
-  ],
-  /** Pencil notes on the portrait (positions are % of the photo box). */
-  notes: {
-    me: 'me, last morning of 2023',
-    peaks: 'the goal, roughly',
-  },
+  /** The four lines, stated up front as the spec. Each links to its chapter in scene 02. */
+  specLabel: 'the goal',
+  /** Pencil note on the opening clip (observational, true). */
+  note: 'ball, phone, board. all at once.',
+  caption: 'waveboard · basketball · phone',
 };
 
 /** Scene markers. `id` doubles as the anchor and the nav entry. */
 export const scenes = [
-  { id: 'work', n: '01', label: 'Currently building', nav: 'Work' },
-  { id: 'changelog', n: '02', label: 'Changelog', nav: null },
-  { id: 'life', n: '03', label: 'The goal', nav: 'Life' },
-  { id: 'desk', n: '04', label: 'The desk', nav: 'Desk' },
-  { id: 'hello', n: '05', label: 'Say hello', nav: 'Hello' },
+  { id: 'work', n: '01', label: 'Currently building', nav: 'Ravix' },
+  { id: 'life', n: '02', label: 'The goal', nav: 'The goal' },
+  { id: 'desk', n: '03', label: 'The desk', nav: 'Desk' },
+  { id: 'hello', n: '04', label: 'Say hello', nav: 'Say hello' },
 ] as const;
 
 export const hello = {

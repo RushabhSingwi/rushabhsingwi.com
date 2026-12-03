@@ -5,7 +5,7 @@ Photos and videos that would make the existing design better, in priority order.
 **For every photo and video:**
 
 - Send the **original files** straight from the phone or camera, not WhatsApp, Instagram or screenshot exports. The site shows real capture times, and exports strip them.
-- Drop them into `raw-assets/` (private, git-ignored). They get processed with `npm run media`.
+- Drop them into `raw pics/` (private, git-ignored). They get processed with `npm run media`.
 - **Keep screens, notifications and documents out of frame.** Avoid third-party faces unless that person has agreed.
 - **Landscape vs portrait matters**, so follow the orientation given.
 

@@ -1,10 +1,10 @@
 # Handoff: rushabhsingwi.com
 
-*Checkpoint of 3 Dec 2026. This is a working prototype, not a finished website. Nothing is deployed, and nothing in Cloudflare has been changed.*
+*Checkpoint of 4 Dec 2026. This is a working prototype, not a finished website. Nothing is deployed, and nothing in Cloudflare has been changed.*
 
 ## 1. Where things stand, in one paragraph
 
-A one-page Astro site called **“Draft 23”** builds, passes all tests and runs locally. It opens with Rushabh’s name and real portrait. It then presents Ravix as a recorded product demo, the career as a “changelog”, the four-line Instagram-bio philosophy as photographic chapters, the real desk as an interactive scene, and a plain contact section. A red-pencil annotation layer ties it together. Rushabh hasn’t approved this version: it answers his last review, and he hasn’t reacted to it yet. Several pieces of copy are mine and unverified, some photos are low-resolution, and the equipment detail views have no imagery yet.
+A one-page Astro site called **“Draft 23”** builds, passes all 34 tests and runs locally (Lighthouse mobile 99/100/100/100). On 4 Dec 2026 Rushabh **approved a revised direction** after a critical review of the 3 Dec version (which read as a well-typeset portfolio: hero / product / résumé / about / setup / contact). The page now **opens on the character**: his name, role and the four lines as “the spec”, beside a silent loop of him waveboarding across a living room while spinning a basketball and reading his phone. Then **01 Ravix** (trimmed demo on a dark screen, Ravix on his laptop in a café, the revision history Draft 17 → 23), **02 The goal** (opens on the mountain “the goal, roughly”, real training clips in *athlete*, ends “That’s the goal. *stet*”), **03 The desk** (him at the desk + the Diwali close-up; hotspots open his own close-ups, incl. a Valorant MVP behind the PC), **04 Say hello**. Copy in his voice is still unverified; he hasn’t answered whether he’ll hand-write the notes.
 
 ## 2. How we got here (the decisions and the feedback that drove them)
 
@@ -28,67 +28,57 @@ A one-page Astro site called **“Draft 23”** builds, passes all tests and run
    - The overlays felt like **opening documents**.
    - **Preserve:** Draft 23 / not final, the interactive workspace, real photos and videos, the four-line philosophy, red proofreading annotations where appropriate, the laptop stickers and marigolds, the understated humour, the restraint.
    - **Direction:** make Draft 23 the identity of the whole site, with the workspace as the signature interaction rather than the interface. Establish who he is immediately. Think like a film introducing its main character. Don’t add features; fix composition, hierarchy, pacing and identity.
-6. **Current version** (branch `main`, also `refine/draft-23`) is the response to that review.
+6. **3 Dec version** (commit `b9234a5`) was the response to that review.
+7. **4 Dec independent review** (this session) found five problems: “Draft 23” was a label rather than something the site does; the pencil notes are not in his voice; the opening was a postcard (a 2023 mountain portrait + two buttons) rather than a character beat; the four lines were galleries whose photos didn’t back them up; and every scene had the same rhythm, ending in a résumé and an equipment catalogue.
+8. **Rushabh approved the revised direction** (“Approve”), added new photos and clips, and approved IMG_1035 *as is*. The current version implements it.
 
 ## 3. What is complete
 
-- **Opening:** big name (Instrument Sans, condensed) and the 31 Dec 2023 mountain portrait with pencil notes (“me, last morning of 2023”, “the goal, roughly” → the peaks). One-sentence intro, two actions.
-- **01 Ravix:** the **real public ravix.sh demo, screen-recorded** (12.5 s, 86 kB) on a dark stage, with three pencil notes. Copy follows ravix.sh’s own positioning. Mentions South Park Commons and invite-only (both public on ravix.sh, approved).
-- **02 Changelog:** Draft 17 (RCOEM) → Draft 23 (Ravi), every row visible, “← you are here”.
-- **03 The goal:** four chapters, each with its own composition, **11 photos and videos visible without any clicks**. Ends “That’s the goal.” with *stet*.
-- **04 Desk:** wide and close-up photos, 10 hotspots, full inventory always visible. Pencil notes on the clock, stickers and marigolds.
-- **05 Say hello:** a Video call button and five links, no forms. Author photo, credits, uniquely_absurd mode (button or type “absurd”), post-credits Ferrari (“Not mine.”).
-- **404:** “This page isn’t in this draft”, with the arms-open wall photo.
-- **Infrastructure:**
-  - Media pipeline (metadata stripped; 0 of 165 output images carry EXIF/XMP/IPTC).
-  - Ravix capture script, icons/OG generator.
-  - Route guard for short links.
-  - Fonts subset to 102 kB.
-  - SEO: canonical, OG, Person JSON-LD with no birth date, sitemap, robots.
-  - `wrangler.jsonc` for Cloudflare Workers static assets (validated with a dry run only).
-- **Tests:** 32 Playwright tests (desktop and mobile). They cover interactions, keyboard, reduced motion, no-JS, axe WCAG 2.2 AA, 404, metadata and short-link non-shadowing. `npm test` passes.
-- **Lighthouse (local, simulated, 3 Dec):** mobile 98–99 / 100 / 100 / 100, desktop 100 / 100 / 100 / 100. These are lab numbers, not field data.
+- **Cold open:** name; one-sentence intro; the four lines as the spec, each linking to its chapter; `balance` loop (poster is LCP; video starts after `load`, plays in view, pause control); pencil “ball, phone, board. all at once.” Phones: name → clip → text. Header has a red “Say hello”.
+- **01 Ravix:** real public demo trimmed to 5.6 s (prompt → build → game), two pencil notes; then `ravix-cafe` beside the **revision history** (`#changelog`, five rows, draft numbers computed) and the toolbox line.
+- **02 The goal:** mountain full-width opening (“the goal, roughly” → peaks); *athlete* = pull-up strip + beach push-up loop + gym story; stoic, warrior, poet as before; “That’s the goal.” + *stet*.
+- **03 Desk:** `desk-me` (hotspots: headphones, PC) + `desk-close` (hotspots 3–10, incl. pegboard). A close-up panel shows his own photos (stickers by default; Mac mini; PC + Valorant MVP; pegboard); items without one keep the last on screen. Without JS all four close-ups are listed. Inventory below, lighter.
+- **04 Say hello**, credits, uniquely_absurd mode, post-credits Ferrari, 404: unchanged.
+- **Media pipeline** now reads `raw pics/` (flat), supports per-photo crops and per-clip crop/quality/MP4-only. `raw pics/` is git-ignored.
+- **Tests:** 34 Playwright tests (desktop + mobile), incl. the spec links and the desk close-ups (default, swap, no-JS). `npm test` passes.
 
 ## 4. What is incomplete
 
-- **Rushabh hasn’t approved this version.** It may need another pass after he looks at it.
-- **Equipment detail views have no imagery.** Manufacturer photos were researched (see `EQUIPMENT_IMAGERY.md`), but none are cleared for publication, so none are used. The desk’s “detail view” today is just a one-line readout under the photos plus the inventory list.
-- **Copy in his voice is unverified.** All pencil notes, captions and most short lines are mine. They're listed in `CONTENT_REVIEW.md` §2.
-- **Facts to confirm** (`CONTENT_REVIEW.md` §1): the official college name (RCOEM vs Ramdeobaba University), Ravi’s start date, which headphones hang on the wall, walking-pad usage, the “Bangkok” label.
-- **No public email** (the contact section supports one; `profile.ts` → `email`).
-- **`rushabhsingwi.com/linkedin` is broken today** (522). The site uses `/li`.
-- **Assets:** several photos are low-resolution exports (mural 647 px, Bangkok 627 px, misty rocks 543 px), and there's no strength-training or team-sport photo. See `ASSETS_NEEDED.md`.
-- **Not deployed.** The domain step needs his approval (`DEPLOYMENT.md`).
-- **Docs:** `CONTENT_REVIEW.md` §1 quotes some desk lines in older wording (the current text is in `setup.ts`). Re-sync it before review.
+- **Notes in his voice:** still mine (`CONTENT_REVIEW.md` §2). He hasn’t said whether he’ll hand-write them (recommended: red pen on white paper, shot flat, then traced to SVG).
+- **Facts to confirm** (`CONTENT_REVIEW.md` §1): college name, Ravi start date, which headphones hang on the wall, walking-pad usage, the “Bangkok” label.
+- **No public email**; `/linkedin` still 522 (the site uses `/li`).
+- **Candidate assets not used yet** (see `ASSET_SELECTION.md`): “We are… Hiring!” note, KitKat movie posters, night desk pair, IMG_1034.
+- **Equipment imagery:** his own close-ups now cover laptop, Mac mini, PC and pegboard; no manufacturer image is cleared (`EQUIPMENT_IMAGERY.md`).
+- **The Ravix capture script** still records the full 12.5 s; the trim to 5.6 s was done by hand with ffmpeg (`-t 5.6`). Re-trim after `npm run capture:ravix`.
+- **OG image** still uses the mountain portrait.
+- **Not deployed.**
 
 ## 5. Known design weaknesses (candid)
 
-- **The voice risk.** About 15 pencil notes is a lot. If they don’t sound like him, the site turns cute instead of personal. The notes are the biggest single risk to “this actually feels like you”.
+- **The voice risk.** Now 9 pencil notes (was ~15). If they don’t sound like him, the site turns cute instead of personal. The notes are the biggest single risk to “this actually feels like you”.
 - **The pencil “handwriting” is a typeface** (Fraunces italic, soft and wonky), not real handwriting. It reads as editorial and could still feel slightly literary. Real handwritten notes (scanned) are a possible upgrade, but that's a decision for him.
-- **Ravix on phones:** even cropped to the thread and preview, a whole app UI at 390 px is small. The demo uses ravix.sh’s demo persona (“Sergey”, “Acme”). The last ~6 s of the loop are static.
+- **Ravix on phones:** even cropped to the thread and preview, a whole app UI at 390 px is small. The demo uses ravix.sh’s demo persona (“Sergey”, “Acme”). (Static tail trimmed 4 Dec.)
 - **The dark product stage** is the only dark surface. It's intended as a “screen”, but someone could still read it as a second visual world.
-- **The changelog is plain.** It's correct and scannable, but it's the most résumé-like part of the page.
-- **Desk interaction is functional, not delightful.** Selecting an item lights the hotspot and row and prints a line. There's no richer detail view yet, which is where product imagery would go. Hotspot positions were placed by eye.
+- **The revision history** is now a compact list beside the café photo, but it is still the most résumé-like part of the page.
+- **Desk interaction:** four items have his own close-ups; the other six only print a line. Hotspot positions were placed by eye.
 - **Soft images:** the stoic chapter uses two 543 px frames, and the author photo and Bangkok are similar.
-- **Athlete evidence is thin.** It's an Instagram-story collage, a night waveboard clip and a distant sea shot. No strength training or team sport.
+- **Athlete evidence** is now real (pull-ups, beach push-ups, the opening waveboard). Still no team sport. The opening clip is a 1024×576 export: soft on large screens.
 - **Notes are positioned by % over photos.** That's fragile if crops change. Some notes are hidden on tablet or phone widths by design.
-- **Long single page:** there’s a sticky nav (Work / Life / Desk / Hello) but no other wayfinding.
+- **Long single page:** sticky nav (Ravix / The goal / Desk / Say hello) plus the four lines in the opening linking to their chapters.
+- **Page weight** grew from 208 kB to 456 KiB (Lighthouse) because of the clips; Performance is still 99.
 - **uniquely_absurd mode** is a light gimmick (headings go italic, photos tilt). Keep or cut is his call.
 - **The OG image is static.** Run `npm run icons` after each birthday so “Draft N” stays right. The page itself updates automatically.
 - **No dark mode** (intentional, single theme).
 
 ## 6. Pending creative decisions (unresolved; don't invent answers)
 
-1. Does this “Draft 23” version address his review, or does he want another pass?
-2. Do the pencil notes sound like him? Which go, which get rewritten?
-3. **Equipment imagery:** if licensed product photos become available, how should a detail view appear (small card beside the photo? inline under the readout?) without turning into a catalogue? Or should detail views use his own photos only (see `ASSETS_NEEDED.md` #3–5)?
-4. Keep the dark product stage, or present Ravix on the light ground?
-5. Keep the mountain photo as the opening portrait, or use a new portrait (`ASSETS_NEEDED.md` #12)?
-6. Name places in captions? (Needs him to confirm locations.)
-7. Keep uniquely_absurd mode? Keep the post-credits Ferrari?
-8. Should writing / notes ever appear, and where?
-9. Real handwriting vs the pencil typeface.
-10. Launch timing, and whether to fix `/linkedin` and change www → apex to a 301 at launch.
+1. Does the revised version land? (Show 390 and 1440.)
+2. Do the pencil notes sound like him? Will he hand-write them?
+3. Use the “We are… Hiring!” note (e.g. in Say hello)? Only if still true.
+4. The KitKat “Guess the movie” posters: an easter egg, or leave out?
+5. OG image: keep the mountain or cut a frame from the opening clip?
+6. Name places in captions? Keep uniquely_absurd mode and the Ferrari?
+7. Launch timing; `/linkedin` fix; www → apex 301.
 
 ## 7. Additional assets needed
 
@@ -129,7 +119,7 @@ Matching is case-sensitive and exact. Short links drop query strings. The apex `
 | Manufacturer product imagery: sources and licensing | `EQUIPMENT_IMAGERY.md` |
 | Hosting, redirects, go-live, rollback | `DEPLOYMENT.md` |
 | All copy and data | `src/content/*.ts` |
-| Scenes | `src/components/{Hero,Ravix,Changelog,Goal,Setup,Hello}.astro` |
+| Scenes | `src/components/{Hero,Ravix,Goal,Setup,Hello}.astro` |
 | Shared pieces | `Note.astro` (pencil), `Loop.astro` (video), `Photo.astro`, `Draft.astro` |
 | Page shell | `src/layouts/Base.astro`, `src/styles/global.css` |
 | Scripts | `scripts/prepare-media.mjs`, `capture-ravix.mjs`, `make-icons.mjs`, `check-routes.mjs` |
@@ -140,30 +130,23 @@ Matching is case-sensitive and exact. Short links drop query strings. The apex `
 ```sh
 npm install                 # Node 22+; then `npx playwright install chromium` for tests
 npm run dev                 # dev server → http://localhost:4321
-npm test                    # astro check + production build + route guard + 32 Playwright tests
+npm test                    # astro check + production build + route guard + 34 Playwright tests
 npm run build               # → dist/
 npx astro preview --background   # serve dist/ on :4321 (stop with: npx astro preview stop)
 node tests/shots.mjs /tmp/shots http://localhost:4321 390,1440   # screenshots for visual review
-npm run media               # needs raw-assets/ (private, local only) + macOS sips + ffmpeg
+npm run media               # needs raw pics/ (private, local only) + macOS sips + ffmpeg
 npm run capture:ravix       # re-record the Ravix demo from ravix.sh
 npm run icons               # favicons + og.jpg
 npx wrangler deploy --dry-run   # validates Cloudflare config; NEVER `npm run deploy` without approval
 ```
 
-**On a fresh clone:** `raw-assets/` and `concepts/` won't exist. They live only on Rushabh’s Mac. The site still builds, because the processed masters are committed in `src/assets/photos/` and `public/media/`.
+**On a fresh clone:** `raw pics/` and `concepts/` won't exist. They live only on Rushabh’s Mac. The site still builds, because the processed masters are committed in `src/assets/photos/` and `public/media/`.
 
 ## 11. Plan for the next session (prioritised)
 
-1. **Get Rushabh’s reaction to this version** before changing anything big. Show it at 390 px and 1440 px. Ask decisions 1–2 from §6 first.
-2. **Rewrite the pencil notes and short copy with him** (`CONTENT_REVIEW.md` §2). This is highest impact for the least code.
-3. **Confirm facts** (college name, Ravi start date, places, headphones) and add a public email if he wants one.
-4. **Bring in new assets** as he supplies them (`ASSETS_NEEDED.md` P1): `npm run media`, register in `photos.ts`, replace the low-res frames, add the basketball clip if it exists.
-5. **Desk detail views:** decide the treatment (§6.3). Use his own close-ups first. Manufacturer images only if they're cleared (`EQUIPMENT_IMAGERY.md`).
-6. **Smaller polish:**
-   - Ravix loop: trim the static tail, and consider a phone-specific crop or recording.
-   - Changelog typography.
-   - Check hotspot accuracy against the full-res photos.
-7. **Pre-launch:**
-   - Refresh `CONTENT_REVIEW.md` and `ASSET_SELECTION.md`.
-   - Run `npm test` and Lighthouse.
-   - Get his explicit approval, then follow `DEPLOYMENT.md` (preview URL first).
+1. **Get Rushabh’s reaction to the revised version** at 390 and 1440; settle §6.1–2.
+2. **Rewrite the notes with him** (or scan his handwriting). Highest impact, least code.
+3. Confirm facts (`CONTENT_REVIEW.md` §1); add an email if wanted.
+4. Decide on the hiring note / KitKat posters; regenerate the OG image if the opening changes it.
+5. Polish: a phone-specific Ravix recording; check hotspot positions on real devices; consider a mobile-only placement for the opening pencil note (hidden below 900 px today).
+6. Pre-launch: refresh docs, `npm test`, Lighthouse, his explicit approval, then `DEPLOYMENT.md` (preview URL first).

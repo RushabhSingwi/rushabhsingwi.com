@@ -6,26 +6,31 @@ A person who is still developing, presented like a working draft: **Draft 23 —
 
 The desk is the **signature interaction**, not the interface. (The earlier “Desk, in Draft” prototype is tagged `prototype-bc` in git.)
 
-**The test:** swap in another founder’s name and photos and it stops making sense. They don’t have “the goal, roughly” pointing at real Himalayan peaks, a monitor reading 5:48 a minute after the wide shot, or “Crazy pump, bad story” annotated *my caption, sadly accurate*.
+**The test:** swap in another founder’s name and photos and it stops making sense. They don’t open on themselves waveboarding across a living room with a basketball and a phone, have “the goal, roughly” pointing at real Himalayan peaks, a Valorant MVP behind the PC hotspot, or “Crazy pump, bad story” annotated *my caption, sadly accurate*.
 
 ## How it unfolds
 
+Revised 4 Dec 2026 (approved direction): open on the character, not a postcard; fold the résumé into the product scene; let the four lines be the spine.
+
 | # | Scene | Job | Notes |
 |---|---|---|---|
-| — | **Opening** | Establish the main character in five seconds | Huge name, his face (31.12.23, 09:37), one sentence: role, Ravix, engineer, where, still working on the rest. Pencil: circles *not final*; “me, last morning of 2023”; “the goal, roughly” → the peaks. |
-| 01 | **Currently building** | Ravix as an exciting product | The page’s one dark surface is a *screen*: the real public demo recorded playing (prompt → Claude Code builds → game running). The pencil crosses onto it: “one thread, the whole team”, “the app, running”, “a cloud machine, not a laptop”. |
-| 02 | **Changelog** | The professional story at a glance | Releases of a person: Draft 17 (RCOEM) → Draft 23 (Ravi). Student → Engineer → Founder. Pencil: “← you are here”. |
-| 03 | **The goal** | Personality, the emotional centre | Each of the four lines is its own chapter with its photos in plain view. Every chapter has its own composition: tall and staggered (athlete), quiet with air (stoic), the widest frame on the page (warrior), an ordinary sky made big (poet). Ends on **That’s the goal.** with *stet — let it stand*. |
-| 04 | **The desk** | Signature interaction | Wide and close-up photos, 10 numbered hotspots, the full inventory always visible. Pencil marks the clock, the stickers and the marigolds. |
-| 05 | **Say hello** | Contact, plainly | One big “Video call” button and five links. The author photo (00:53, still up). |
-| — | Credits / post-credits | Reward for reaching the end | Colophon, the uniquely_absurd mode button, then “· · ·” and the Ferrari: *Not mine.* |
+| — | **Cold open** | Establish the main character in three seconds | Huge name; one sentence (role, Ravix, engineer, where, still working on the rest); the four lines set small as **the spec** (“the goal”), each linking to its chapter. Beside it the character beat: a silent loop of him riding a waveboard indoors, spinning a basketball, reading his phone. Pencil: circles *not final*; “ball, phone, board. all at once.” |
+| 01 | **Currently building** | Ravix as an exciting product, then how he got here | Dark *screen* with the real public demo, trimmed to the 5.6 s where something happens. Back on paper: Ravix on his own laptop in a café (24.11.26), beside the **revision history** (Draft 17 RCOEM → Draft 23 Ravi, “← you are here”). |
+| 02 | **The goal** | The emotional centre | Opens on the mountain, full width: “the goal, roughly” → the peaks. Four chapters, each with its own composition. *Athlete* is now real training: a tall pull-up strip beside a wide beach push-up loop, plus his own “Crazy pump, bad story”. Ends on **That’s the goal.** with *stet*. |
+| 03 | **The desk** | Signature interaction, with him in it | Him leaning on the desk (30.09.26) + the desk alone on Diwali (08.11.26). Numbered hotspots open his own close-ups: sticker lid, Mac mini (Claude sticker), the PC **and a Valorant MVP screen** (Rush128, 24/9/8), the pegboard. The sticker lid is shown from the start; inventory listed below. |
+| 04 | **Say hello** | Contact, plainly | Header “Say hello” is always visible in red. Video call button and five links. The author photo (00:53, still up). |
+| — | Credits / post-credits | Reward for reaching the end | Colophon, uniquely_absurd mode, then the Ferrari: *Not mine.* |
 
 ## Setups and payoffs
 
-- **“the goal, roughly”** points at the peaks in the opening photo. Scene 03 ends on “That’s the goal.”
+- **The four lines** are stated in the cold open as a spec (small, a table of contents) and paid off in scene 02, which saves “That’s the goal.” for its last frame.
+- **“the goal, roughly”** points at the peaks at the start of scene 02; the scene ends on “That’s the goal.”
+- **Balance:** the cold open (ball, phone, board) is the thesis: company, body, mind, all at once, mostly upright.
+- **Ravix twice:** the demo on a screen, then the same landing page on his own laptop in a café; the Claude and South Park Commons stickers come back on the desk.
+- **Valorant:** “Valorant lives here” on the PC hotspot opens the proof: Rush128, MVP.
 - **Arms open:** the mountain (opening), Bangkok (“same pose as the mountain”), the blank wall (404: “a dead end. arms open anyway.”).
 - **Draft numbers:** the header, the opening, every changelog row (computed from age at each step) and the credits (“Next revision: next birthday.”).
-- **Time:** the desk caption says 17:47, the close-up’s note says the monitor shows “5:48 — a minute after the wide shot”, and both photos carry their real timestamps.
+- **Time:** every photo carries its real capture time; the close-up’s note reads the lock screen: “5:48, Diwali evening” (the photo is 17:48).
 - **The pencil circle** around *not final* is the same stroke as the favicon’s circle.
 
 ## Easter eggs
@@ -35,7 +40,7 @@ The desk is the **signature interaction**, not the interface. (The earlier “De
 
 ## Removed on purpose
 
-The fake password input (contact is now direct), proof-sheet overlays, the dark-room / cream-paper split, tabs hiding the four lines, footnote-only career details, the roman serif. One page and a 404.
+The fake password input (contact is now direct), proof-sheet overlays, the dark-room / cream-paper split, tabs hiding the four lines, footnote-only career details, the roman serif. On 4 Dec 2026: the mountain as the opening portrait (moved to open scene 02), the hero buttons, the standalone changelog scene, the night waveboard clip, and three pencil notes (“sitting still. rare.”, “front seat, feet up”, the Diwali label). One page and a 404.
 
 ## Visual system
 
@@ -75,6 +80,6 @@ The fake password input (contact is now direct), proof-sheet overlays, the dark-
 ## Accessibility and performance (measured 3 Dec 2026)
 
 - **Lighthouse (local, simulated):** mobile Performance 98–99, Accessibility 100, Best Practices 100, SEO 100; desktop 100 across all four.
-- **Mobile load:** LCP 2.2s, CLS 0, page weight 208 kB.
+- **Mobile load:** LCP 2.2s, CLS 0. Page weight 456 KiB in Lighthouse (was 208 kB): the opening clip (~160 kB) starts after `load`; the rest is lazy media inside Chrome's look-ahead. Lighthouse 4 Dec: mobile 99 / 100 / 100 / 100.
 - **axe (WCAG 2.2 AA tags):** 0 violations on desktop and mobile.
-- **Playwright:** 32 tests, covering interactions, keyboard, reduced motion, no-JS, 404 and metadata.
+- **Playwright:** 34 tests, covering interactions, keyboard, reduced motion, no-JS, 404 and metadata.

@@ -1,5 +1,6 @@
 # Private source media — never commit or deploy
 raw-assets/
+raw pics/
 private/
 *.HEIC
 *.heic

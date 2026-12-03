@@ -3,6 +3,7 @@
 Private checklist for Rushabh. Nothing here blocks the build; everything here should be looked at before going public. Each item points at the file where the text lives.
 
 Already approved (3 Dec 2026): the sundae captioned *27.10.26 · birthday*, the *Diwali* label on 8 Nov 2026, the public Ravix demo screenshot, and "backed by South Park Commons".
+Approved 4 Dec 2026: the revised direction (cold open on the waveboard clip, scenes 01–04), and **IMG_1035 (him at the desk) used as is**, screens included.
 
 ## 1. Facts to confirm
 
@@ -20,25 +21,23 @@ Already approved (3 Dec 2026): the sundae captioned *27.10.26 · birthday*, the 
 
 ## 2. Copy I wrote in your voice (please read and rewrite freely)
 
-The red-pencil notes are the site’s personality, and they’re mine until you change them. Every one should be something you’d actually scribble.
+The red-pencil notes are the site’s personality, and they’re mine until you change them. Every one should be something you’d actually scribble. (Revised 4 Dec 2026: fewer notes.)
 
-- **Opening** (`story.ts`):
+- **Cold open** (`story.ts`):
   - “Co-founder & President at Ravi, building Ravix — coding agents, now multiplayer. An engineer before that. Based between Pune and Bangalore. Still working on the rest.”
-  - Pencil notes: “me, last morning of 2023”, “the goal, roughly” (pointing at the peaks).
+  - Pencil note on the clip: “ball, phone, board. all at once.” Caption: “waveboard · basketball · phone”.
 - **Ravix** (`work.ts`):
   - The body paragraph, “Invite-only for now.”
-  - Demo notes: “one thread, the whole team”, “the app, running”, “a cloud machine, not a laptop”. These paraphrase ravix.sh. Correct anything you’d phrase differently about your own product.
-- **Changelog** (`work.ts`):
+  - Demo notes: “one thread, the whole team”, “the app, running”.
+- **Revision history** (`work.ts`):
   - Row descriptions, including “Built an automatic timetable generator, a fitness tracker for myself, and a Telegram bot that reminds me of things”, “and automating the boring parts”, “mostly moving proofs of concept into production”.
   - “← you are here”.
-- **The four lines** (`goal.ts`):
-  - Notes under each line:
-    - stoic: “Reading it is easier than practising it.”
-    - warrior: “Saying yes before thinking it through.”
-    - athlete: “Waveboarding — at night, apparently.”
-  - Pencil notes: “my caption, sadly accurate” (gym story), “sitting still. rare.”, “front seat, feet up” (paragliding), “same pose as the mountain” (Bangkok).
-  - Captions: “one hand on the camera”, “off a hill, on purpose”, “nothing happened”, “fog, a rock”, “same rock, closer”.
-- **Desk** (`setup.ts`): “Where most of it happens.”, “Valorant lives here.”, “For when the trackpad isn’t enough.”, “Wired. They never need charging.”
+- **The goal** (`goal.ts`):
+  - Opening photo notes: “the goal, roughly” (the peaks), “me, last morning of 2023”.
+  - Under each line: athlete “Strength training. Football, basketball, padel. Anything with a board.”; stoic “Reading it is easier than practising it.”; warrior “Saying yes before thinking it through.”
+  - Pencil notes: “my caption, sadly accurate” (gym story), “same pose as the mountain” (Bangkok).
+  - Captions: “pull-ups”, “off a hill, on purpose”, “nothing happened”, “fog, a rock”, “same rock, closer”.
+- **Desk** (`setup.ts`): “Me at the desk on 30 September, and the desk on its own on Diwali — hence the marigolds. Pick a number for a closer look.”, “5:48, Diwali evening”, “Valorant lives here.”, “Custom build:”, “wearing a Claude sticker”, “For when the trackpad isn’t enough.”, “Wired. They never need charging.”
 - **Hello & credits** (`story.ts`):
   - “no forms, just links”
   - “The author, 00:53. Still up.”
@@ -57,7 +56,12 @@ The red-pencil notes are the site’s personality, and they’re mine until you 
 | `desk-room` | Shown in the desk scene. The room shows a wallet on a shelf, an air purifier, a power strip. Nothing sensitive that I found; the lock screen shows only the name “Rushabh”. |
 | Ravix demo video | A recording of the public demo on ravix.sh (demo persona “Sergey”, demo workspace “Acme”). |
 | `mural` | Author photo in “Say hello”. |
-| `mountain` | Now the **main portrait** (opening scene and OG image). |
+| `balance` clip (cold open) | Filmed at home. The used 3.2 s avoid the framed portrait on the wall; furniture is visible. |
+| `pullups` clip | A narrow crop; a person standing behind is partly visible (no face). |
+| `pushups` clip | Distant swimmers in the background, unidentifiable. |
+| `valorant-mvp` | Only your MVP card; your in-game name **Rush128** is published. |
+| `ravix-cafe` | A café interior; cropped so no customers are in frame. Café not named. |
+| `mountain` | Opens scene 02 and is still the **OG image** (`npm run icons`). |
 
 **Deliberately not used:**
 

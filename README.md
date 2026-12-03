@@ -29,7 +29,7 @@ You never need to touch a component to change a sentence or swap a photo.
 
 ## Photos and video
 
-Originals live in `raw-assets/`, which is git-ignored and never deployed.
+Originals live in `raw pics/`, which is git-ignored and never deployed.
 
 1. Add the original there, and a line to `MANIFEST` in `scripts/prepare-media.mjs`.
 2. Run `npm run media`. This writes metadata-free masters to `src/assets/photos/` and the video to `public/media/`.

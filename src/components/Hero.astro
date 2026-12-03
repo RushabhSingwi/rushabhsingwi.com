@@ -1,14 +1,15 @@
 ---
 /**
- * Scene 00 — the main character. Name, face, one sentence. Nothing to click to understand who this is.
- * The pencil circles "not final" and annotates the portrait: "me" and "the goal, roughly" (the peaks) —
- * a quiet setup for "That's the goal." in scene 03.
+ * The cold open. Name, role, and the four lines stated up front as the spec: the thing still in development.
+ * Beside it, the character beat: waveboard, basketball, phone, all at once, indoors.
+ * The four lines are set small here (a table of contents for scene 02); “That’s the goal.” is saved for the end of that scene.
  */
-import Photo from './Photo.astro';
+import Loop from './Loop.astro';
 import Note from './Note.astro';
 import Draft from './Draft.astro';
-import { photos } from '../content/photos';
+import { video } from '../content/photos';
 import { hero } from '../content/story';
+import { chapters } from '../content/goal';
 ---
 <section class="hero wrap" id="top" aria-labelledby="name">
   <div class="text">
@@ -18,32 +19,35 @@ import { hero } from '../content/story';
     </p>
     <h1 id="name"><span>{hero.first}</span> <span>{hero.last}</span></h1>
     <p class="intro">{hero.intro}</p>
-    <ul class="cta">
-      {hero.cta.map((c, i) => (
-        <li><a href={c.href} class:list={{ primary: i === 0 }}>{c.label} <span aria-hidden="true">{i === 0 ? '↓' : '→'}</span></a></li>
-      ))}
-    </ul>
+    <nav class="spec" aria-label="The goal, in four lines">
+      <p class="mono lbl">{hero.specLabel}</p>
+      <ol>
+        {chapters.map((c) => (
+          <li><a href={`#l-${c.id}`}>{c.lead} <em>{c.word}</em></a></li>
+        ))}
+      </ol>
+    </nav>
   </div>
 
-  <figure class="shot portrait">
-    <Photo photo={photos.mountain} eager sizes="(min-width: 1000px) min(40vw, 560px), calc(100vw - 40px)" widths={[400, 560, 720, 900, 1120, 1400]} />
-    <Note text={hero.notes.me} x={39} y={47} to="right" align="end" keep maxw="10ch" />
-    <Note text={hero.notes.peaks} x={7} y={5} to="down" keep maxw="12ch" />
-    <figcaption class="mono">{photos.mountain.taken}</figcaption>
+  <figure class="shot clip">
+    <div class="media">
+      <Loop {...video.balance} eager />
+    </div>
+    <Note text={hero.note} x={-4} y={9} to="right" align="end" keep maxw="9ch" class="n-clip" />
+    <figcaption class="mono">{hero.caption}</figcaption>
   </figure>
 </section>
 
 <style>
   .hero {
     display: grid;
-    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-    gap: clamp(32px, 5vw, 88px);
-    align-items: end;
-    padding-top: clamp(24px, 5vh, 64px);
+    grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+    gap: clamp(32px, 6vw, 120px);
+    align-items: center;
+    padding-top: clamp(20px, 4vh, 48px);
     padding-bottom: var(--scene);
     min-height: calc(100svh - 52px);
   }
-  .text { align-self: center; padding-bottom: 4vh; }
   .kicker { color: var(--muted); font-size: .8125rem; }
   .nf { position: relative; color: var(--pencil); padding: 0 .2em; white-space: nowrap; }
   .nf svg { position: absolute; left: -3%; top: -50%; width: 110%; height: 200%; overflow: visible; }
@@ -52,37 +56,33 @@ import { hero } from '../content/story';
     .nf path { stroke-dasharray: 1 1; stroke-dashoffset: 1; animation: draw 1.1s cubic-bezier(.6, .05, .3, 1) .5s forwards; }
     @keyframes draw { to { stroke-dashoffset: 0; } }
   }
-  h1 { font-size: var(--t-name); line-height: .84; letter-spacing: -0.05em; margin-top: 18px; font-stretch: 80%; }
+  h1 { font-size: clamp(4rem, 1rem + 9.6vw, 10rem); line-height: .84; letter-spacing: -0.05em; margin-top: 18px; font-stretch: 80%; }
   h1 span { display: block; }
-  .intro { margin-top: clamp(24px, 3vw, 40px); font-size: var(--t-lead); line-height: 1.4; max-width: 34ch; color: var(--ink-2); }
-  .cta { display: flex; flex-wrap: wrap; gap: 10px; list-style: none; padding: 0; margin: 28px 0 0; }
-  .cta a {
-    display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px;
-    border: 1px solid var(--ink); border-radius: 999px; text-decoration: none; font-weight: 500;
-    transition: background-color .2s, color .2s;
+  .intro { margin-top: clamp(20px, 2.4vw, 32px); font-size: var(--t-lead); line-height: 1.4; max-width: 34ch; color: var(--ink-2); }
+
+  .spec { margin-top: clamp(28px, 3.4vw, 48px); border-top: 1px solid var(--ink); padding-top: 12px; display: grid; grid-template-columns: 5.5rem 1fr; max-width: 34rem; }
+  .lbl { color: var(--muted); padding-top: .35em; }
+  .spec ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+  .spec a {
+    text-decoration: none; font-size: clamp(1.125rem, .95rem + .55vw, 1.45rem); font-weight: 600; font-stretch: 86%;
+    letter-spacing: -0.02em; line-height: 1.35; display: inline-block;
   }
-  .cta a.primary, .cta a:hover { background: var(--ink); color: var(--ground); }
-  .cta a.primary:hover { background: var(--pencil); border-color: var(--pencil); }
+  .spec em { font-family: var(--pencil-font); font-style: normal; font-weight: 400; color: var(--pencil); font-variation-settings: 'opsz' 40; letter-spacing: -0.01em; }
+  .spec a:hover { color: var(--pencil); }
 
-  .portrait { aspect-ratio: 4 / 5; }
-  .portrait :global(img) { border-radius: 2px; }
-  .portrait figcaption { position: absolute; left: 0; bottom: -26px; }
+  .clip .media { aspect-ratio: 4 / 5; overflow: hidden; border-radius: 2px; position: relative; }
+  .clip figcaption { display: block; }
 
-  @media (max-width: 999px) {
-    /* Phones and tablets: name, then face, then the sentence. */
-    .hero { grid-template-columns: 1fr; min-height: 0; align-items: start; padding-top: 20px; gap: 0; }
+  @media (max-width: 899px) {
+    /* Phones and tablets: name, then the shot, then the sentence and the spec. */
+    .hero { grid-template-columns: 1fr; min-height: 0; padding-top: 20px; gap: 0; }
     .text { display: contents; }
     .kicker { order: 1; }
     h1 { order: 2; }
-    .portrait { order: 3; margin-top: 28px; }
-    .intro { order: 4; margin-top: 52px; }
-    .cta { order: 5; }
-    h1 span { display: inline; }
+    .clip { order: 3; margin-top: 24px; width: min(100%, 480px); }
+    .intro { order: 4; margin-top: 44px; }
+    .spec { order: 5; }
+    .n-clip { display: none; }
   }
-  @media (max-width: 999px) and (min-width: 600px) {
-    .portrait { width: min(100%, 560px); }
-  }
-  @media (max-width: 599px) {
-    h1 span { display: block; }
-  }
+  @media (max-width: 899px) and (min-width: 600px) { h1 span { display: inline; } }
 </style>

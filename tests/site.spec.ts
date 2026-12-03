@@ -15,6 +15,8 @@ test.describe('home', () => {
     await expect(h1).toBeInViewport();
     await expect(page.locator('#top .intro')).toContainText('Co-founder & President at Ravi');
     await expect(page.locator('#top figure img')).toBeInViewport({ ratio: 0.3 });
+    // The four lines are stated up front and link to their chapters.
+    await expect(page.locator('#top .spec a')).toHaveCount(4);
   });
 
   test('loads cleanly: no console errors, no horizontal scroll', async ({ page }) => {
@@ -45,7 +47,7 @@ test.describe('home', () => {
       await line.scrollIntoViewIfNeeded();
       await expect(line).toBeVisible();
     }
-    await expect(page.locator('#life figure')).toHaveCount(11);
+    await expect(page.locator('#life figure')).toHaveCount(12);
     await expect(page.locator('#changelog li')).toHaveCount(5);
     await expect(page.locator('.goal-end')).toHaveText(/That’s the goal\./);
   });
@@ -90,6 +92,19 @@ test.describe('home', () => {
     await expect(page.locator('#desk [data-readout]')).toContainText('RTX 4060 Ti');
     await expect(row).toHaveAttribute('aria-pressed', 'false');
     await expect(page.locator('#desk .dt').first()).toBeVisible();
+  });
+
+  test('desk: one close-up is shown from the start, and picking an item swaps it', async ({ page }) => {
+    const stickers = page.locator('#desk [data-cu="macbook"]');
+    await stickers.scrollIntoViewIfNeeded();
+    await expect(stickers).toBeVisible();
+    await page.locator('#desk .hs[data-item="pc"]').click();
+    await expect(page.locator('#desk [data-cu="pc"]')).toBeVisible();
+    await expect(page.locator('#desk [data-cu="pc"] img')).toHaveCount(2);
+    await expect(stickers).toBeHidden();
+    // Items without a close-up keep the last one on screen.
+    await page.locator('#desk .hs[data-item="keychron"]').click();
+    await expect(page.locator('#desk [data-cu="pc"]')).toBeVisible();
   });
 
   test('uniquely_absurd mode: footer button and typing “absurd”', async ({ page }) => {
@@ -147,6 +162,8 @@ test('works without JavaScript: the whole story is readable', async ({ browser }
   await page.goto('/');
   for (const id of ['athlete', 'stoic', 'warrior', 'poet']) await expect(page.locator(`#l-${id}`)).toHaveCSS('opacity', '1');
   await expect(page.locator('#desk .dt').first()).toBeVisible();
+  await expect(page.locator('#desk [data-cu]')).toHaveCount(4);
+  for (const cu of await page.locator('#desk [data-cu]').all()) await expect(cu).toBeVisible();
   await expect(page.locator('#hello a.call')).toBeVisible();
   await ctx.close();
 });
