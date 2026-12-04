@@ -2,7 +2,7 @@
 import { Image } from 'astro:assets';
 import Loop from './Loop.astro';
 import room from '../assets/cartoon/living-room.webp';
-import rider from '../assets/cartoon/waveboard-rider.webp';
+import rider from '../assets/cartoon/waveboard-rider-finger.webp';
 import { video } from '../content/photos';
 ---
 
@@ -13,7 +13,7 @@ import { video } from '../content/photos';
       <div class="glide">
         <span class="shadow" aria-hidden="true"></span>
         <div class="pose">
-          <Image class="rider" src={rider} alt="Cartoon Rushabh balancing on a waveboard while looking at his phone and spinning a basketball." widths={[200, 352]} sizes="(min-width: 900px) 160px, 105px" loading="eager" />
+          <Image class="rider" src={rider} alt="Cartoon Rushabh looking at his phone on a waveboard while spinning a basketball on his index finger." widths={[200, 324]} sizes="(min-width: 900px) 160px, 105px" loading="eager" />
           <span class="basketball" aria-hidden="true"></span>
         </div>
       </div>
@@ -25,7 +25,6 @@ import { video } from '../content/photos';
   </div>
   <div class="controls mono" hidden>
     <button type="button" data-scene-toggle aria-controls="opening-cartoon opening-original" aria-pressed="false">Original clip</button>
-    <button type="button" data-motion-toggle aria-controls="opening-cartoon">Pause cartoon</button>
   </div>
 </figure>
 
@@ -37,36 +36,14 @@ import { video } from '../content/photos';
     const original = scene.querySelector<HTMLElement>('.original')!;
     const controls = scene.querySelector<HTMLElement>('.controls')!;
     const sceneToggle = scene.querySelector<HTMLButtonElement>('[data-scene-toggle]')!;
-    const motionToggle = scene.querySelector<HTMLButtonElement>('[data-motion-toggle]')!;
-    const preference = matchMedia('(prefers-reduced-motion: reduce)');
-    let paused = preference.matches;
-
-    const updateMotion = () => {
-      scene.toggleAttribute('data-paused', paused || cartoon.hasAttribute('hidden'));
-      motionToggle.textContent = paused ? 'Play cartoon' : 'Pause cartoon';
-    };
-
     controls.hidden = false;
-    updateMotion();
     scene.setAttribute('data-motion-ready', '');
 
     sceneToggle.addEventListener('click', () => {
       const showOriginal = original.hasAttribute('hidden');
       original.hidden = !showOriginal;
       cartoon.hidden = showOriginal;
-      motionToggle.hidden = showOriginal;
       sceneToggle.setAttribute('aria-pressed', String(showOriginal));
-      updateMotion();
-    });
-
-    motionToggle.addEventListener('click', () => {
-      paused = !paused;
-      updateMotion();
-    });
-
-    preference.addEventListener('change', () => {
-      paused = preference.matches;
-      updateMotion();
     });
   }
 </script>
@@ -98,7 +75,7 @@ import { video } from '../content/photos';
     left: 47%;
     bottom: 9%;
     height: 76%;
-    aspect-ratio: 352 / 760;
+    aspect-ratio: 324 / 760;
     translate: -50% 0;
   }
 
@@ -116,8 +93,9 @@ import { video } from '../content/photos';
 
   .basketball {
     position: absolute;
-    left: 4%;
-    top: 7%;
+    left: 6.1%;
+    top: 13.7%;
+    translate: -50% -100%;
     width: 25%;
     aspect-ratio: 1;
     border: 2px solid #321f24;
@@ -129,10 +107,11 @@ import { video } from '../content/photos';
       radial-gradient(circle at 35% 28%, #ffa65b, #ed652f 61%, #ae3e24);
   }
 
-  .sequence[data-motion-ready] .glide { animation: glide 6.4s ease-in-out infinite; }
-  .sequence[data-motion-ready] .pose { animation: sway 6.4s ease-in-out infinite; }
-  .sequence[data-motion-ready] .basketball { animation: spin .87s linear infinite; }
-  .sequence[data-paused] :is(.glide, .pose, .basketball) { animation-play-state: paused; }
+  @media (prefers-reduced-motion: no-preference) {
+    .sequence[data-motion-ready] .glide { animation: glide 4.6s ease-in-out; }
+    .sequence[data-motion-ready] .pose { animation: sway 4.6s ease-in-out; }
+    .sequence[data-motion-ready] .basketball { animation: spin .92s linear 5; }
+  }
 
   @keyframes glide {
     0%, 100% { translate: -50% 0; }
@@ -142,16 +121,15 @@ import { video } from '../content/photos';
   }
 
   @keyframes sway {
-    0%, 100% { transform: rotate(-6deg); }
+    0%, 100% { transform: rotate(0); }
     25% { transform: rotate(5deg) scaleY(.985); }
     57% { transform: rotate(-6deg); }
     79% { transform: rotate(6deg) scaleY(.982); }
   }
 
   @keyframes spin {
-    0% { transform: translateY(0) rotate(0deg); }
-    50% { transform: translateY(-14%) rotate(180deg); }
-    100% { transform: translateY(0) rotate(360deg); }
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
   }
 
   .controls { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 10px; }

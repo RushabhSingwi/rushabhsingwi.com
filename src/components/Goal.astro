@@ -44,7 +44,7 @@ const half = '(min-width: 900px) 31vw, 46vw';
                 <div class="media">
                   {clip
                     ? <Loop {...clip} />
-                    : sh.photo && <Photo photo={sh.photo} sizes={c.id === 'warrior' && i > 0 ? half : wide} widths={[360, 540, 720, 960, 1280, 1600]} />}
+                    : sh.photo && <Photo photo={sh.photo} sizes={c.id === 'stoic' ? '(min-width: 420px) 360px, 92vw' : c.id === 'warrior' && i > 0 ? half : wide} widths={[360, 540, 720, 960, 1280, 1600]} />}
                 </div>
                 <figcaption class="mono">{sh.caption}{taken && ` · ${taken}`}</figcaption>
               </figure>
@@ -105,10 +105,13 @@ const half = '(min-width: 900px) 31vw, 46vw';
   .media { position: relative; aspect-ratio: 3 / 2; overflow: hidden; border-radius: 2px; }
   .media :global(picture), .media :global(img) { display: block; width: 100%; height: 100%; object-fit: cover; }
 
-  .ch-athlete .chapter-media { grid-template-columns: minmax(0, 3.2fr) minmax(0, 1fr); }
+  .ch-athlete .chapter-media { grid-template-columns: minmax(0, 3.2fr) repeat(2, minmax(0, 1fr)); }
   .ch-athlete .media { aspect-ratio: 16 / 9; }
-  .ch-athlete .shot:last-child .media { aspect-ratio: 5 / 9; }
-  .ch-athlete .shot:last-child :global(video), .ch-athlete .shot:last-child :global(.poster) { object-position: 50% 19%; }
+  .ch-athlete .shot:nth-child(n+2) .media { aspect-ratio: 5 / 9; }
+  .ch-athlete .shot:nth-child(2) :is(:global(video), :global(.poster)) { object-position: 50% 19%; }
+  .ch-athlete .shot:nth-child(3) :is(:global(video), :global(.poster)) { object-position: 50% 100%; }
+  .ch-stoic .shot { width: min(100%, 360px); }
+  .ch-stoic .media { aspect-ratio: 3 / 4; }
   .ch-warrior .chapter-media { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .ch-warrior .shot:first-child { grid-column: 1 / -1; }
   .ch-poet .media { aspect-ratio: 2 / 1; }
@@ -145,7 +148,8 @@ const half = '(min-width: 900px) 31vw, 46vw';
     .ch { grid-template-columns: minmax(0, 1fr); }
     .say { margin-top: 10px; }
     .opening .media { aspect-ratio: 4 / 3; }
-    .ch-athlete .chapter-media { grid-template-columns: minmax(0, 2.4fr) minmax(0, 1fr); }
-    .ch-athlete .media { aspect-ratio: 4 / 3; }
+    .ch-athlete .chapter-media { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .ch-athlete .shot:first-child { grid-column: 1 / -1; }
+    .ch-athlete .shot:nth-child(n+2) .media { aspect-ratio: 4 / 5; }
   }
 </style>

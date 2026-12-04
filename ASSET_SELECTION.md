@@ -41,16 +41,14 @@ Times below are the real capture times from the originals; the site prints them 
 
 ## Not used, and why
 
-Added 4 Dec 2026 and not used (yet): `IMG_1034` (near-duplicate of IMG_1035), `IMG_1166`/`IMG_1167` (night desk, monitors off: no matching frame for a day→night transition), `EA49C5E9…jpg` (scoreboard shows other players’ names), `IMG_1276` (gaming café, not his), `IMG_0964` (“We are… Hiring!” note: needs his OK and a current date), `IMG_0602`/`IMG_0603` (“Guess the movie / Win a KitKat” posters: candidate easter egg, needs context), `20240328_232223.mp4` (night waveboard clip, superseded by the indoor one).
+Added 4 Dec 2026 and not used (yet): `IMG_1034` (near-duplicate of IMG_1035), `IMG_1166`/`IMG_1167` (night desk, monitors off: no matching frame for a day→night transition), `EA49C5E9…jpg` (scoreboard shows other players’ names), `IMG_1276` (gaming café, not his), `IMG_0964` (“We are… Hiring!” note: needs his OK and a current date), `IMG_0602`/`IMG_0603` (“Guess the movie / Win a KitKat” posters: candidate easter egg, needs context).
 
 
 | Original | Reason |
 |---|---|
-| `CD50AC9E-B621-4191-B44B-04D86BE0D7C4.png` | **AI-generated** (OpenAI C2PA manifest, `trainedAlgorithmicMedia`). Never use as a portrait. |
 | `file_00000000fa9471fa9654427346b07116.png` | ChatGPT-export filename, no provenance. Possibly AI-edited. |
 | `IMG_3357.heif`, `IMG_3360.heif`, `IMG_3367.heif` | Family. |
 | `G1190728.JPG`, `IMG_6473.HEIC`, `IMG-20190322-WA0003.jpg` | Identifiable third parties. |
-| `workspace/IMG_0717.HEIC` | Screens show code and app content. |
 | `workspace/IMG_1298.HEIC` | Near-duplicate of IMG_1296. |
 | `IMG_20240812_005315_831.jpg` | Near-duplicate of the mural photo (looking away). |
 | `IMG_20240418_141907_491.jpg`, `IMG_6179.heif` | Singapore skyline: no person, no story the site needs. |

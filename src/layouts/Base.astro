@@ -2,6 +2,7 @@
 import '../styles/global.css';
 import { profile, sameAs } from '../content/profile';
 import { nav } from '../content/story';
+import SitePets from '../components/SitePets.astro';
 
 interface Props {
   title?: string;
@@ -82,6 +83,7 @@ const person = {
       </div>
     </header>
     <slot />
+    <SitePets />
 
     <script>
       // Reveal + pencil notes: each settles once as it enters the viewport.

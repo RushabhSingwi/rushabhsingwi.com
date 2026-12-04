@@ -3,6 +3,7 @@
  * Prepares website media from the private originals in raw pics/ (private, git-ignored).
  *
  *   npm run media
+ *   npm run media -- generated-portrait night-desk night-waveboard
  *
  * - Reads ONLY the files listed in MANIFEST below (never the whole folder).
  * - HEIC/HEIF are decoded with macOS `sips` (sharp's prebuilt libheif has no HEVC).
@@ -26,6 +27,7 @@ const ROOT = new URL('..', import.meta.url).pathname;
 const RAW = join(ROOT, 'raw pics');
 const OUT = join(ROOT, 'src/assets/photos');
 const VIDEO_OUT = join(ROOT, 'public/media');
+const selected = new Set(process.argv.slice(2));
 
 /** [source file in raw pics/, output slug, max long edge, optional crop as fractions of the upright frame] */
 const MANIFEST = [
@@ -37,6 +39,8 @@ const MANIFEST = [
   ['motion_photo_2173165617765568261.jpg', 'misty-rock-wide', 1200],
   ['IMG_6224.HEIC', 'hill', 2000],
   ['IMG_0860-1.jpg', 'bangkok', 1200],
+  ['CD50AC9E-B621-4191-B44B-04D86BE0D7C4.png', 'generated-portrait', 1000],
+  ['IMG_0717.HEIC', 'night-desk', 1280],
   ['IMG_20240812_005315_907.jpg', 'mural', 1200],
   ['1000182363.webp', 'gym-story', 1600],
   ['IMG_0828.HEIC', 'sky', 2400],
@@ -66,6 +70,7 @@ const MANIFEST = [
 const VIDEOS = [
   // Waveboard + basketball + phone, indoors. 12.0–15.2 s is the stretch with nothing personal on the walls.
   { src: '3e8d6292-a911-4301-941d-7d67eb79fb36.mov', slug: 'balance', start: 12.0, duration: 3.2, crop: 'iw:iw*5/4:0:(ih-iw*5/4)*0.55', w: 480, crf: 29, posterAt: 1.5 },
+  { src: '20240328_232223.mp4', slug: 'night-waveboard', start: 11.2, duration: 4.6, vf: 'transpose=1', w: 540, crf: 29, posterAt: 1.4 },
   // Pull-ups. A narrow strip around him only: the people watching are outside the crop.
   { src: 'IMG_2658.MOV', slug: 'pullups', start: 6.0, duration: 3.6, crop: 'iw*0.46:ih*0.84:iw*0.27:ih*0.04', w: 400, crf: 31, posterAt: 1.2 },
   // Beach push-ups, 15 Dec 2024.
@@ -76,11 +81,13 @@ mkdirSync(OUT, { recursive: true });
 mkdirSync(VIDEO_OUT, { recursive: true });
 const tmp = mkdtempSync(join(tmpdir(), 'rs-media-'));
 
-function decodeToTemp(src) {
+function decodeToTemp(src, slug) {
   const ext = extname(src).toLowerCase();
   if (ext === '.heic' || ext === '.heif') {
     const out = join(tmp, `${Date.now()}-${Math.random().toString(36).slice(2)}.png`);
-    execFileSync('sips', ['-s', 'format', 'png', src, '--out', out], { stdio: 'ignore' });
+    // This HEIC uses a tiled image that sips doesn't decode reliably.
+    if (slug === 'night-desk') execFileSync('ffmpeg', ['-v', 'error', '-i', src, '-frames:v', '1', out]);
+    else execFileSync('sips', ['-s', 'format', 'png', src, '--out', out], { stdio: 'ignore' });
     return out;
   }
   return src;
@@ -88,12 +95,13 @@ function decodeToTemp(src) {
 
 try {
   for (const [rel, slug, max, crop] of MANIFEST) {
+    if (selected.size && !selected.has(slug)) continue;
     const src = join(RAW, rel);
     if (!existsSync(src)) {
       console.warn(`skip (missing): ${rel}`);
       continue;
     }
-    const decoded = decodeToTemp(src);
+    const decoded = decodeToTemp(src, slug);
     const out = join(OUT, `${slug}.jpg`);
     // .rotate() applies EXIF orientation; sharp drops all metadata by default.
     let img = sharp(decoded).rotate();
@@ -103,6 +111,15 @@ try {
       const { width: W, height: H } = upright.info;
       img = sharp(upright.data).extract({ left: Math.round(crop.left * W), top: Math.round(crop.top * H), width: Math.round(crop.width * W), height: Math.round(crop.height * H) });
     }
+    if (slug === 'night-desk') {
+      // Blur both displays before writing any public image. The polygon hugs their bezels.
+      const upright = await img.resize({ width: max, height: max, fit: 'inside', withoutEnlargement: true }).toBuffer();
+      const { width, height } = await sharp(upright).metadata();
+      const mask = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 680 907" preserveAspectRatio="none"><path fill="white" d="M83 399 291 384 318 611 105 646Z M290 410 596 362 626 551 313 586Z"/></svg>`);
+      const blurred = await sharp(upright).blur(24).ensureAlpha().toBuffer();
+      const screens = await sharp(blurred).composite([{ input: mask, blend: 'dest-in' }]).png().toBuffer();
+      img = sharp(upright).composite([{ input: screens }]);
+    }
     const info = await img
       .resize({ width: max, height: max, fit: 'inside', withoutEnlargement: true })
       .jpeg({ quality: 88, mozjpeg: true, chromaSubsampling: '4:4:4' })
@@ -111,10 +128,11 @@ try {
   }
 
   for (const v of VIDEOS) {
+    if (selected.size && !selected.has(v.slug)) continue;
     const vsrc = join(RAW, v.src);
     if (!existsSync(vsrc)) { console.warn(`skip (missing): ${v.src}`); continue; }
     const base = join(VIDEO_OUT, v.slug);
-    const vf = `${v.crop ? `crop=${v.crop},` : ''}scale=${v.w}:-2,fps=30`;
+    const vf = [v.vf, v.crop && `crop=${v.crop}`, `scale=${v.w}:-2`, 'fps=30'].filter(Boolean).join(',');
     const common = ['-y', '-v', 'error', '-ss', String(v.start), '-t', String(v.duration), '-i', vsrc, '-an', '-map_metadata', '-1', '-vf', vf];
     execFileSync('ffmpeg', [...common, '-c:v', 'libx264', '-profile:v', 'main', '-crf', String(v.crf ?? 27), '-preset', 'slow', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', `${base}.mp4`]);
     if (v.webm !== false) execFileSync('ffmpeg', [...common, '-c:v', 'libvpx-vp9', '-crf', String((v.crf ?? 27) + 13), '-b:v', '0', '-row-mt', '1', `${base}.webm`]);

@@ -61,12 +61,12 @@ The red-pencil notes are the site’s personality, and they’re mine until you 
 | `ravix-cafe` | A café interior; cropped so no customers are in frame. Café not named. |
 | `mountain` | Opens scene 02 and is still the **OG image** (`npm run icons`). |
 
+**Added to the animation branch:** The selected `CD50AC9E…png` appears on About with an AI-generated caption. `IMG_0717.HEIC` appears on Work with both screens blurred. The night waveboard clip appears under Athlete.
+
 **Deliberately not used:**
 
-- **`CD50AC9E-B621-4191-B44B-04D86BE0D7C4.png`** — **AI-generated.** It carries an OpenAI C2PA manifest marking it as `trainedAlgorithmicMedia` (gpt-image).
 - **`file_00000000fa9471fa9654427346b07116.png`** — named like a ChatGPT export, with no provenance data. Treated as possibly AI-edited.
 - Family photos (`IMG_3357`, `IMG_3360`, `IMG_3367`), group photos with third parties (`G1190728` snorkelling, `IMG_6473` Jewel Changi, `IMG-20190322-WA0003` school group).
-- `IMG_0717`: its screens show code and app content.
 
 ## 4. Missing information
 

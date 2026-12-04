@@ -64,6 +64,11 @@ const withShots = setup.filter((i) => i.shots?.length);
     </div>
   </div>
 
+  <figure class="shot night-desk" data-reveal>
+    <Photo photo={photos.nightDesk} sizes="(min-width: 900px) 450px, 92vw" widths={[360, 540, 720, 960]} />
+    <figcaption class="mono">How I work at night</figcaption>
+  </figure>
+
 </section>
 
 <script>
@@ -141,6 +146,8 @@ const withShots = setup.filter((i) => i.shots?.length);
   .cu-shots .shot { flex: 0 1 auto; }
   .cu-shots .media { height: clamp(260px, 30vw, 440px); overflow: hidden; }
   .cu-shots .media :global(img) { height: 100%; width: auto; max-width: 100%; object-fit: cover; }
+  .night-desk { width: min(100%, 450px); margin-top: clamp(40px, 6vw, 76px); }
+  .night-desk :global(img) { height: auto; border-radius: 3px; }
   /* With JS: one close-up at a time. Without: all of them, listed. */
   :global(.js) .one-up .cu { display: none; }
   :global(.js) .one-up .cu.show { display: block; }

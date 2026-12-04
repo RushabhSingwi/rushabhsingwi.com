@@ -42,13 +42,10 @@ test.describe('home', () => {
     }
   });
 
-  test('the cartoon can be paused and the original clip keeps looping while browsing Home', async ({ page }) => {
+  test('the cartoon plays once and the original clip keeps looping while browsing Home', async ({ page }) => {
     const position = page.locator('#opening-cartoon .glide');
-    await expect(position).toHaveCSS('animation-play-state', 'running');
-    await page.getByRole('button', { name: 'Pause cartoon' }).click();
-    await expect(position).toHaveCSS('animation-play-state', 'paused');
-    await page.getByRole('button', { name: 'Play cartoon' }).click();
-    await expect(position).toHaveCSS('animation-play-state', 'running');
+    await expect(position).toHaveCSS('animation-iteration-count', '1');
+    await expect(page.getByRole('button', { name: 'Pause cartoon' })).toHaveCount(0);
     await page.getByRole('button', { name: 'Original clip' }).click();
     const clip = page.locator('#top video');
     await expect(clip).toBeVisible();
@@ -87,7 +84,7 @@ test.describe('about', () => {
   });
 
   test('the four lines and their photos are on the page, no interaction needed', async ({ page }) => {
-    for (const [id, shots] of Object.entries({ athlete: 2, stoic: 1, warrior: 3, poet: 1 })) {
+    for (const [id, shots] of Object.entries({ athlete: 3, stoic: 1, warrior: 3, poet: 1 })) {
       const line = page.locator(`#l-${id}`);
       await line.scrollIntoViewIfNeeded();
       await expect(line).toBeVisible();
