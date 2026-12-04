@@ -1,24 +1,33 @@
 ---
-import cat from '../assets/cartoon/ginger-cat-cels.webp';
-import dog from '../assets/cartoon/caramel-dog-cels.webp';
+import cat from '../assets/cartoon/ginger-cat-play-cels.webp';
+import dog from '../assets/cartoon/caramel-dog-play-cels.webp';
 ---
 
 <canvas class="pets" data-site-pets data-cat={cat.src} data-dog={dog.src} aria-hidden="true"></canvas>
+<canvas class="pets perch" data-pet-perch aria-hidden="true"></canvas>
 
 <script>
   import { mountSitePets } from '../scripts/site-pets';
 
   const canvas = document.querySelector<HTMLCanvasElement>('[data-site-pets]');
-  if (canvas) void mountSitePets(canvas);
+  const perch = document.querySelector<HTMLCanvasElement>('[data-pet-perch]');
+  if (canvas && perch) void mountSitePets(canvas, perch);
 </script>
 
 <style>
+  :global(main#main) {
+    position: relative;
+    z-index: 1;
+  }
+
   .pets {
     position: fixed;
-    z-index: 8;
+    z-index: 0;
     inset: 0;
     width: 100%;
     height: 100%;
     pointer-events: none;
   }
+
+  .perch { z-index: 2; }
 </style>

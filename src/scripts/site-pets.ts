@@ -1,21 +1,21 @@
-type Pose = 'rest' | 'walk' | 'run' | 'crouch' | 'eat';
+type Pose = 'rest' | 'walk' | 'run' | 'crouch' | 'eat' | 'jump' | 'wag' | 'lie';
 type Beat = [time: number, x: number, depth: number, facing: 1 | -1, pose: Pose];
-type Actor = { x: number; depth: number; facing: 1 | -1; pose: Pose };
+type Actor = { x: number; depth: number; facing: 1 | -1; pose: Pose; progress: number };
 type Scene = { name: string; cat: Beat[]; dog: Beat[]; prop?: 'box' | 'bowl' };
 
 const catHome: Beat = [0, 0, 0, 1, 'rest'];
 const dogHome: Beat = [0, 1, 0, -1, 'rest'];
-const end = 4600;
+const end = 4800;
 
 const scenes: Scene[] = [
   {
     name: 'chase',
-    cat: [catHome, [230, .05, -3, 1, 'walk'], [750, .19, -5, 1, 'crouch'], [1030, .29, -5, 1, 'run'],
-      [2240, .91, -4, 1, 'run'], [2460, .91, -4, -1, 'crouch'], [2680, .83, -12, -1, 'run'],
-      [4070, .06, -4, -1, 'run'], [end, 0, 0, 1, 'rest']],
-    dog: [dogHome, [120, .99, 2, -1, 'run'], [1060, .11, 4, -1, 'run'], [1360, .24, 3, 1, 'run'],
-      [2360, .68, 6, 1, 'run'], [2810, .88, 6, 1, 'walk'], [3160, .91, 5, 1, 'crouch'],
-      [3730, .95, 0, 1, 'walk'], [end, 1, 0, -1, 'rest']],
+    cat: [catHome, [160, .02, -4, 1, 'walk'], [950, .24, -3, 1, 'crouch'], [1390, .24, -3, 1, 'jump'],
+      [2000, .44, -8, 1, 'wag'], [2870, .44, -8, 1, 'crouch'], [3150, .44, -8, -1, 'jump'],
+      [3700, .22, -3, -1, 'walk'], [end, .02, 0, -1, 'rest']],
+    dog: [dogHome, [220, .99, 4, -1, 'walk'], [1340, .72, 4, -1, 'wag'], [2040, .72, 4, -1, 'crouch'],
+      [2450, .72, 4, -1, 'jump'], [3090, .54, 6, -1, 'wag'], [3870, .54, 6, 1, 'walk'],
+      [end, .80, 0, 1, 'rest']],
   },
   {
     name: 'hide',
@@ -23,7 +23,7 @@ const scenes: Scene[] = [
     cat: [catHome, [240, .04, -4, 1, 'walk'], [1280, .62, -9, 1, 'run'], [1570, .62, -13, 1, 'crouch'],
       [2290, .62, -13, 1, 'crouch'], [2680, .78, -5, 1, 'walk'], [3080, .74, -8, -1, 'crouch'],
       [3400, .68, -7, -1, 'run'], [4250, .07, -3, -1, 'run'], [end, 0, 0, 1, 'rest']],
-    dog: [dogHome, [430, .92, 5, -1, 'walk'], [1780, .67, 10, -1, 'walk'], [2880, .67, 10, -1, 'crouch'],
+    dog: [dogHome, [430, .92, 5, -1, 'walk'], [1780, .67, 10, -1, 'wag'], [2880, .67, 10, -1, 'crouch'],
       [3220, .75, 5, 1, 'walk'], [end, 1, 0, -1, 'rest']],
   },
   {
@@ -45,7 +45,7 @@ function sample(track: Beat[], time: number, spread: (x: number) => number): Act
   const [stop, nextX, nextDepth] = track[index < 0 ? track.length - 1 : index];
   const fraction = stop > start ? (time - start) / (stop - start) : 0;
   const eased = fraction * fraction * (3 - 2 * fraction);
-  return { x: spread(x + (nextX - x) * eased), depth: depth + (nextDepth - depth) * eased, facing, pose };
+  return { x: spread(x + (nextX - x) * eased), depth: depth + (nextDepth - depth) * eased, facing, pose, progress: fraction };
 }
 
 function oval(ctx: CanvasRenderingContext2D, x: number, y: number, rx: number, ry: number, fill: string | CanvasGradient, outline = true) {
@@ -66,19 +66,22 @@ function drawPet(
 ) {
   const running = actor.pose === 'run';
   const moving = running || actor.pose === 'walk';
-  const phase = time / (running ? 98 : 150);
-  const frame = actor.pose === 'eat' ? 3 : actor.pose === 'crouch' ? 2 : moving ? Math.floor(phase) % 2 : 0;
+  const phase = time / (running ? 148 : 213);
+  const wag = 5 + Math.floor(time / 205) % 2;
+  const frames: Partial<Record<Pose, number>> = { eat: 3, crouch: 2, jump: 4, wag, lie: 7, rest: 5 };
+  const frame = frames[actor.pose] ?? Math.floor(phase) % 2;
   const height = width * frameHeight / frameWidth;
-  const bob = moving ? Math.sin(phase * Math.PI) ** 2 * (running ? 7 : 3) : 0;
+  const jump = actor.pose === 'jump' ? Math.sin(Math.PI * actor.progress) * 31 : 0;
+  const bob = moving ? Math.sin(phase * Math.PI) ** 2 * (running ? 5 : 2.5) : jump;
   const bite = actor.pose === 'eat' ? Math.sin(time / 93) * 1.5 : 0;
   const foot = 5 * width / frameWidth;
 
   ctx.save();
   ctx.translate(actor.x, ground + actor.depth);
-  oval(ctx, 0, -1, width * .34 - bob, 2.7, '#15101c58', false);
+  oval(ctx, 0, -1, width * .34 - bob * .45, 2.7, '#15101c58', false);
   ctx.scale(actor.facing, 1);
   ctx.translate(0, -bob + bite);
-  if (running) ctx.rotate(-.08);
+  if (running) ctx.rotate(-.06);
   ctx.drawImage(
     sheet,
     frame * frameWidth, 0, frameWidth, frameHeight,
@@ -125,10 +128,11 @@ function drawBowl(ctx: CanvasRenderingContext2D, x: number, y: number, time: num
   ctx.restore();
 }
 
-export async function mountSitePets(canvas: HTMLCanvasElement) {
+export async function mountSitePets(canvas: HTMLCanvasElement, perch: HTMLCanvasElement) {
   const ctx = canvas.getContext('2d');
+  const perchCtx = perch.getContext('2d');
   const { cat: catSource, dog: dogSource } = canvas.dataset;
-  if (!ctx || !catSource || !dogSource) return;
+  if (!ctx || !perchCtx || !catSource || !dogSource) return;
 
   const catSheet = new Image();
   const dogSheet = new Image();
@@ -153,6 +157,10 @@ export async function mountSitePets(canvas: HTMLCanvasElement) {
   let nextScene = location.pathname.startsWith('/work') ? 2 : location.pathname.startsWith('/about') ? 1 : 0;
   let active: Scene | undefined;
   let lastStopHeight = -1;
+  let lane = .5;
+  let acts = 0;
+  let resting = false;
+  let restPhoto: Element | undefined;
 
   const clampGround = (y: number) => Math.min(height - 20, Math.max(133, y));
 
@@ -172,12 +180,12 @@ export async function mountSitePets(canvas: HTMLCanvasElement) {
     if (!scene && !motion.matches) return;
     ctx.globalAlpha = scene ? Math.min(1, time / 170, (end - time) / 200) : 1;
 
-    const catWidth = width < 480 ? 67 : 80;
+    const catWidth = width < 480 ? 76 : 93;
     const dogWidth = catWidth + 8;
-    const span = Math.min(width - dogWidth - 14, 1100);
-    const left = (width - span) / 2;
+    const span = Math.min(width - dogWidth - 14, width * .62, 630);
+    const left = dogWidth / 2 + Math.max(0, width - span - dogWidth) * lane;
     const right = left + span;
-    const middle = width / 2;
+    const middle = (left + right) / 2;
     const spread = (x: number) => {
       if (scene?.prop !== 'bowl') return left + x * span;
       const near = dogWidth * .41;
@@ -191,7 +199,6 @@ export async function mountSitePets(canvas: HTMLCanvasElement) {
     const travel = Math.min(1, time / 1550);
     const approach = travel * travel * (3 - 2 * travel);
     let ground = scene ? startGround + (destinationGround - startGround) * approach : currentGround;
-    if (scene?.name === 'chase') ground -= Math.sin(time / end * Math.PI * 2) * Math.min(68, height * .15);
     ground = clampGround(ground);
 
     // Lower feet draw later, so a pet can disappear behind another pet or the box.
@@ -205,15 +212,51 @@ export async function mountSitePets(canvas: HTMLCanvasElement) {
     layers.sort((a, b) => a.depth - b.depth).forEach(({ paint }) => paint());
   }
 
+  function choosePhoto() {
+    const images = Array.from(document.querySelectorAll('main figure img, main figure video, main .author img'));
+    const candidates = images.filter(image => {
+      const rect = image.getBoundingClientRect();
+      return rect.width >= 158 && rect.height >= 64 && rect.bottom > 122 && rect.bottom < height - 12;
+    });
+    return candidates[Math.floor(Math.random() * candidates.length)];
+  }
+
+  function drawRest() {
+    if (!ctx || !perchCtx) return;
+    ctx.clearRect(0, 0, width, height);
+    perchCtx.clearRect(0, 0, width, height);
+    const photo = restPhoto?.getBoundingClientRect();
+    if (photo && (photo.bottom < 90 || photo.bottom > height + 24)) return;
+
+    const surface = photo ? perchCtx : ctx;
+    const y = photo ? photo.bottom - 5 : currentGround;
+    const left = photo ? photo.left + photo.width * .27 : width * .27;
+    const right = photo ? photo.left + photo.width * .73 : width * .73;
+    const restWidth = Math.min(width < 480 ? 86 : 108, photo ? photo.width * .44 : Infinity);
+
+    surface.save();
+    surface.globalAlpha = 1;
+    if (photo) {
+      surface.beginPath();
+      surface.rect(photo.left, photo.top, photo.width, photo.height);
+      surface.clip();
+    }
+    drawPet(surface, { x: left, depth: 0, facing: 1, pose: 'lie', progress: 0 }, catSheet, y, 0, restWidth);
+    drawPet(surface, { x: right, depth: 0, facing: -1, pose: 'lie', progress: 0 }, dogSheet, y, 0, restWidth + 5);
+    surface.restore();
+  }
+
   function resize() {
     width = canvas.clientWidth;
     height = canvas.clientHeight;
     const density = Math.min(devicePixelRatio, 1.5);
-    canvas.width = Math.round(width * density);
-    canvas.height = Math.round(height * density);
+    canvas.width = perch.width = Math.round(width * density);
+    canvas.height = perch.height = Math.round(height * density);
     ctx?.setTransform(density, 0, 0, density, 0, 0);
+    perchCtx?.setTransform(density, 0, 0, density, 0, 0);
     currentGround = clampGround(currentGround || height - 20);
-    draw(active, elapsed);
+    if (resting) drawRest();
+    else draw(active, elapsed);
   }
 
   function schedule(delay: number) {
@@ -224,6 +267,9 @@ export async function mountSitePets(canvas: HTMLCanvasElement) {
 
   function play() {
     if (motion.matches || document.hidden) return;
+    resting = false;
+    restPhoto = undefined;
+    perchCtx?.clearRect(0, 0, width, height);
     const scene = scenes[nextScene];
     nextScene = (nextScene + 1 + Math.floor(Math.random() * (scenes.length - 1))) % scenes.length;
     active = scene;
@@ -231,6 +277,7 @@ export async function mountSitePets(canvas: HTMLCanvasElement) {
     startGround = currentGround;
     destinationGround = chooseGround();
     lastStopHeight = destinationGround;
+    lane = .16 + Math.random() * .68;
     animationStart = performance.now();
     frame = requestAnimationFrame(tick);
   }
@@ -241,7 +288,16 @@ export async function mountSitePets(canvas: HTMLCanvasElement) {
     if (elapsed >= end) {
       currentGround = destinationGround;
       stop();
-      schedule(9000 + Math.random() * 8500);
+      acts++;
+      if (acts % 3 === 1) {
+        resting = true;
+        restPhoto = choosePhoto();
+        canvas.dataset.scene = 'rest';
+        drawRest();
+        schedule(5600 + Math.random() * 4800);
+      } else {
+        schedule(6700 + Math.random() * 4900);
+      }
       return;
     }
     draw(active, elapsed);
@@ -259,12 +315,16 @@ export async function mountSitePets(canvas: HTMLCanvasElement) {
 
   function sync() {
     currentGround = height - 20;
+    resting = false;
+    restPhoto = undefined;
+    perchCtx?.clearRect(0, 0, width, height);
     stop();
     schedule(1100);
   }
 
   resize();
   addEventListener('resize', resize, { passive: true });
+  addEventListener('scroll', () => { if (resting && restPhoto) drawRest(); }, { passive: true });
   document.addEventListener('visibilitychange', sync);
   motion.addEventListener('change', sync);
   schedule(900);
