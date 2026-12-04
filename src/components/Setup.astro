@@ -1,6 +1,6 @@
 ---
 /**
- * /about, the desk. He is in it. Two real photos (him at the desk, the desk alone on Diwali) with four
+ * /work, the desk. He is in it. Two real photos (him at the desk, the desk alone on Diwali) with four
  * numbered hotspots, each opening his own close-up (PC + Valorant MVP, pegboard, Mac mini, sticker lid).
  * No gear list, no specs. One close-up is shown from the start; without JS every close-up is listed.
  */
@@ -17,7 +17,7 @@ const num = (id: string) => numbered.findIndex((p) => p.id === id) + 1;
 const withShots = setup.filter((i) => i.shots?.length);
 ---
 <section class="scene wrap" id="desk" aria-labelledby="desk-title" data-desk data-default={desk.defaultItem}>
-  <p class="marker mono"><span><b>{s.n}</b>&ensp;{s.label}</span><span>30.09.26 → 08.11.26</span></p>
+  <p class="marker mono"><span>{s.label}</span><span>30.09.26 → 08.11.26</span></p>
   <div class="head">
     <h2 id="desk-title" data-reveal>{desk.title}</h2>
     <p class="body" data-reveal>{desk.body}</p>
@@ -28,24 +28,24 @@ const withShots = setup.filter((i) => i.shots?.length);
       <div class="media">
         <Photo photo={photos.deskMe} sizes="(min-width: 900px) 30vw, 92vw" widths={[480, 720, 960, 1280]} />
         {numbered.filter((i) => i.spot!.on === 'room').map((i) => (
-          <button type="button" class="hs" data-item={i.id} style={`left:${i.spot!.x}%;top:${i.spot!.y}%`} aria-label={`${num(i.id)}: ${i.name}`} aria-pressed="false" data-line={`${i.name}: ${i.detail}`}><span aria-hidden="true">{num(i.id)}</span></button>
+          <button type="button" class="hs" hidden data-item={i.id} style={`left:${i.spot!.x}%;top:${i.spot!.y}%`} aria-label={`${num(i.id)}: ${i.name}`} aria-pressed="false" aria-controls="desk-detail" data-line={`${i.name}: ${i.detail}`}><span aria-hidden="true">{num(i.id)}</span></button>
         ))}
       </div>
-      <figcaption class="mono">{photos.deskMe.taken}</figcaption>
+      <figcaption class="mono">At my desk · {photos.deskMe.taken}</figcaption>
     </figure>
     <figure class="shot close" data-reveal>
       <div class="media">
         <Photo photo={photos.deskClose} sizes="(min-width: 900px) 62vw, 92vw" widths={[640, 960, 1280, 1600, 2000]} />
         {numbered.filter((i) => i.spot!.on === 'close').map((i) => (
-          <button type="button" class="hs" data-item={i.id} style={`left:${i.spot!.x}%;top:${i.spot!.y}%`} aria-label={`${num(i.id)}: ${i.name}`} aria-pressed="false" data-line={`${i.name}: ${i.detail}`}><span aria-hidden="true">{num(i.id)}</span></button>
+          <button type="button" class="hs" hidden data-item={i.id} style={`left:${i.spot!.x}%;top:${i.spot!.y}%`} aria-label={`${num(i.id)}: ${i.name}`} aria-pressed="false" aria-controls="desk-detail" data-line={`${i.name}: ${i.detail}`}><span aria-hidden="true">{num(i.id)}</span></button>
         ))}
         <Note text={desk.notes.clock} x={62} y={27} to="left" maxw="13ch" class="n-clock" />
       </div>
-      <figcaption class="mono">{photos.deskClose.taken} · Diwali</figcaption>
+      <figcaption class="mono">The desk on Diwali · {photos.deskClose.taken}</figcaption>
     </figure>
   </div>
 
-  <div class="detail">
+  <div class="detail" id="desk-detail">
     <p class="readout" aria-live="polite" data-readout></p>
     <div class="closeups">
       {withShots.map((i) => (
@@ -71,28 +71,40 @@ const withShots = setup.filter((i) => i.shots?.length);
     const all = [...root.querySelectorAll<HTMLButtonElement>('[data-item]')];
     const readout = root.querySelector<HTMLElement>('[data-readout]')!;
     const cus = [...root.querySelectorAll<HTMLElement>('[data-cu]')];
-    const lines = new Map<string, string>();
-    all.forEach((b) => lines.set(b.dataset.item!, b.dataset.line!));
+    const detail = root.querySelector<HTMLElement>('#desk-detail')!;
+    const plates = root.querySelector<HTMLElement>('.plates')!;
+    const narrow = matchMedia('(max-width: 899px)');
     root.classList.add('one-up');
-    let current: string | null = null;
-    const select = (id: string | null, announce = true) => {
-      current = id;
-      all.forEach((b) => {
-        const on = b.dataset.item === id;
-        b.classList.toggle('on', on);
-        b.setAttribute('aria-pressed', String(on));
-      });
-      // Show this item's close-ups; items without any keep the last close-up on screen.
-      if (id && cus.some((c) => c.dataset.cu === id)) cus.forEach((c) => { c.classList.toggle('show', c.dataset.cu === id); c.classList.add('anim'); });
-      if (announce) readout.textContent = id ? lines.get(id) ?? '' : '';
+    let current = all.find((b) => b.dataset.item === root.dataset.default) ?? all[0];
+    const positionDetail = () => {
+      if (narrow.matches) current.closest('figure')?.after(detail);
+      else plates.after(detail);
     };
+    const select = (button: HTMLButtonElement) => {
+      current = button;
+      positionDetail();
+      all.forEach((b) => {
+        const active = b === current;
+        b.classList.toggle('on', active);
+        b.setAttribute('aria-pressed', String(active));
+      });
+      cus.forEach((c) => c.classList.toggle('show', c.dataset.cu === current.dataset.item));
+      readout.textContent = current.dataset.line ?? '';
+    };
+    narrow.addEventListener('change', positionDetail);
+    select(current);
     all.forEach((b) => {
-      b.addEventListener('click', () => select(current === b.dataset.item ? null : b.dataset.item!));
+      b.hidden = false;
+      b.addEventListener('click', (event) => {
+        if (b === current) return;
+        select(b);
+        if (narrow.matches && event.detail > 0 && detail.getBoundingClientRect().top > innerHeight - 80) {
+          readout.scrollIntoView({ block: 'center' });
+        }
+      });
       b.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') all.forEach((x) => x.classList.toggle('peek', x.dataset.item === b.dataset.item)); });
       b.addEventListener('pointerleave', () => all.forEach((x) => x.classList.remove('peek')));
     });
-    const first = root.dataset.default;
-    if (first) { cus.forEach((c) => c.classList.toggle('show', c.dataset.cu === first)); readout.textContent = lines.get(first) ?? ''; }
   });
 </script>
 
@@ -100,9 +112,10 @@ const withShots = setup.filter((i) => i.shots?.length);
   .scene { padding-top: var(--scene); }
   .head { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(28px, 5vw, 88px); align-items: end; margin-top: clamp(28px, 4vw, 56px); }
   h2 { font-size: var(--t-1); max-width: 12ch; }
-  .body { color: var(--ink-2); max-width: 36ch; }
+  .body { display: none; color: var(--ink-2); max-width: 36ch; }
+  .one-up .body { display: block; }
 
-  .plates { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: clamp(12px, 2vw, 28px); margin-top: clamp(36px, 5vw, 64px); align-items: end; }
+  .plates { display: grid; grid-template-columns: minmax(0, 9fr) minmax(0, 16fr); gap: clamp(12px, 2vw, 28px); margin-top: clamp(32px, 4vw, 56px); align-items: start; }
   .media { position: relative; }
   .media :global(picture), .media :global(img) { display: block; width: 100%; }
   .room .media { aspect-ratio: 3 / 4; overflow: hidden; }
@@ -115,6 +128,7 @@ const withShots = setup.filter((i) => i.shots?.length);
     transition: transform .2s var(--ease), background-color .2s, box-shadow .2s;
   }
   .hs::before { content: ''; position: absolute; inset: -9px; border-radius: 50%; }
+  .hs[hidden] { display: none; }
   .hs.peek, .hs.on { background: var(--pencil); border-color: var(--pencil); box-shadow: 0 0 0 6px rgba(200, 54, 26, .28); transform: scale(1.12); }
 
   /* The close-up: his own photo of the thing you picked. */
@@ -131,15 +145,12 @@ const withShots = setup.filter((i) => i.shots?.length);
   :global(.js) .one-up .cu { display: none; }
   :global(.js) .one-up .cu.show { display: block; }
   :global(.js) .one-up .cu-name { display: none; }
-  @media (prefers-reduced-motion: no-preference) {
-    :global(.js) .one-up .cu.show.anim { animation: settle .5s var(--ease); }
-    @keyframes settle { from { opacity: 0; translate: 0 10px; } }
-  }
 
   @media (max-width: 899px) {
     .head { grid-template-columns: 1fr; align-items: start; }
     .plates { grid-template-columns: 1fr; }
-    .room { width: 72%; }
+    .plates > .detail { margin-top: 0; margin-bottom: 12px; }
+    .room { width: min(100%, 420px); }
     .media :global(.n-clock) { display: none; }
     .cu-shots .media { height: auto; }
     .cu-shots .media :global(img) { width: 100%; height: auto; }

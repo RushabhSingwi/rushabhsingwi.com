@@ -1,11 +1,7 @@
 ---
-/**
- * Home: where to go next. Four doors in a plain, even grid, each one picture, a name and what is behind it.
- * “So far” has no photo: its years are the picture.
- */
+/** Home: two places to go after the introduction. */
 import Photo from './Photo.astro';
 import { paths, exploreLabel } from '../content/explore';
-import { changelog } from '../content/work';
 ---
 <section class="explore wrap" id="explore" aria-labelledby="explore-title">
   <h2 id="explore-title" class="marker mono"><span>{exploreLabel}</span></h2>
@@ -14,9 +10,7 @@ import { changelog } from '../content/work';
       <li>
         <a href={p.href}>
           <span class="media">
-            {p.photo
-              ? <Photo photo={p.photo} sizes="(min-width: 760px) 46vw, 92vw" widths={[480, 720, 960, 1280]} />
-              : <span class="years mono" aria-hidden="true">{changelog.map((c) => <span class:list={{ now: c.now }}>{c.when}</span>)}</span>}
+            <Photo photo={p.photo} sizes="(min-width: 760px) 46vw, 92vw" widths={[480, 720, 960, 1280]} />
           </span>
           <span class="name">{p.title} <span aria-hidden="true">→</span></span>
           <span class="text">{p.text}</span>
@@ -36,7 +30,5 @@ import { changelog } from '../content/work';
   .text { display: block; margin-top: 6px; color: var(--muted); }
   .doors a:hover .name { color: var(--pencil); }
   @media (prefers-reduced-motion: no-preference) { .doors a:hover .media :global(img) { scale: 1.02; } }
-  .years { height: 100%; display: flex; flex-direction: column; justify-content: center; gap: .1em; padding-inline: 8%; font-size: clamp(1.5rem, 1rem + 2vw, 3rem); color: var(--muted); }
-  .years .now { color: var(--pencil); }
   @media (max-width: 759px) { .doors { grid-template-columns: 1fr; } }
 </style>

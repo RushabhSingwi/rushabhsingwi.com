@@ -1,7 +1,8 @@
 ---
-/** /work: what he does day to day. Kept apart from who he is. */
+/** /work: what he's building and where he does it. */
 import Base from '../layouts/Base.astro';
 import Ravix from '../components/Ravix.astro';
+import Setup from '../components/Setup.astro';
 import PageEnd from '../components/PageEnd.astro';
 import { pages } from '../content/story';
 ---
@@ -11,11 +12,12 @@ import { pages } from '../content/story';
       <h1>Work</h1>
     </header>
     <Ravix />
+    <Setup />
     <PageEnd next={{ href: '/about', label: 'About me' }} />
   </main>
 </Base>
 
 <style>
-  .page { padding-top: clamp(32px, 6vw, 88px); }
-  h1 { font-size: var(--t-name); line-height: .86; letter-spacing: -0.05em; font-stretch: 80%; }
+  .page { padding-top: clamp(32px, 5vw, 68px); }
+  h1 { font-size: var(--t-2); }
 </style>

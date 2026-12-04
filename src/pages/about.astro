@@ -1,8 +1,7 @@
 ---
-/** /about: the four lines in full, the desk, and how he got here. */
+/** /about: the four lines in full and how he got here. */
 import Base from '../layouts/Base.astro';
 import Goal from '../components/Goal.astro';
-import Setup from '../components/Setup.astro';
 import History from '../components/History.astro';
 import PageEnd from '../components/PageEnd.astro';
 import { pages } from '../content/story';
@@ -13,7 +12,6 @@ import { pages } from '../content/story';
       <h1>About me</h1>
     </header>
     <Goal />
-    <Setup />
     <History />
     <PageEnd next={{ href: '/work', label: 'Work' }} />
   </main>

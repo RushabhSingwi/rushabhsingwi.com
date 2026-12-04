@@ -16,7 +16,7 @@ import { photos } from '../content/photos';
     <figure class="shot">
       <div class="media"><Photo photo={photos.wall} sizes="(min-width: 900px) 360px, 70vw" widths={[360, 540, 720]} eager /></div>
       <figcaption class="mono">{photos.wall.taken}</figcaption>
-      <Note text="a dead end. arms open anyway." x={-6} y={18} to="right" align="end" maxw="11ch" keep />
+      <Note text="a dead end. arms open anyway." x={-6} y={18} to="right" align="end" maxw="11ch" />
     </figure>
   </main>
 </Base>
@@ -33,4 +33,8 @@ import { photos } from '../content/photos';
   .media { aspect-ratio: 3 / 4; overflow: hidden; }
   .media :global(img) { width: 100%; height: 100%; object-fit: cover; }
   @media (max-width: 899px) { .lost { grid-template-columns: 1fr; } .shot { width: 70%; } }
+  @media (700px <= width < 900px) {
+    .shot :global(.note) { position: static; translate: none; text-align: left; margin-top: 8px; }
+    .shot :global(.arrow) { display: none; }
+  }
 </style>

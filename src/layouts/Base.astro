@@ -67,7 +67,6 @@ const person = {
     {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(person)} />}
     <script is:inline>
       document.documentElement.classList.add('js');
-      try { if (sessionStorage.getItem('absurd') === '1') document.documentElement.dataset.absurd = ''; } catch (e) {}
     </script>
   </head>
   <body>
@@ -94,24 +93,6 @@ const person = {
       );
       document.querySelectorAll('[data-reveal], [data-note]').forEach((el) => io.observe(el));
 
-      // uniquely_absurd mode: the footer button, or typing “absurd” anywhere.
-      const root = document.documentElement;
-      const toggle = () => {
-        const on = !('absurd' in root.dataset);
-        if (on) root.dataset.absurd = ''; else delete root.dataset.absurd;
-        try { sessionStorage.setItem('absurd', on ? '1' : '0'); } catch {}
-        document.querySelectorAll<HTMLButtonElement>('[data-absurd-toggle]').forEach((b) => b.setAttribute('aria-pressed', String(on)));
-      };
-      document.querySelectorAll<HTMLButtonElement>('[data-absurd-toggle]').forEach((b) => {
-        b.setAttribute('aria-pressed', String('absurd' in root.dataset));
-        b.addEventListener('click', toggle);
-      });
-      let typed = '';
-      addEventListener('keydown', (e) => {
-        if (e.metaKey || e.ctrlKey || e.altKey || e.key.length !== 1) return;
-        typed = (typed + e.key.toLowerCase()).slice(-6);
-        if (typed === 'absurd') { typed = ''; toggle(); }
-      });
     </script>
 
     <style>
@@ -126,6 +107,11 @@ const person = {
       nav { justify-self: end; }
       @media (max-width: 699px) {
         nav ul { gap: 16px; }
+      }
+      @media (max-width: 359px) {
+        .bar-in { gap: 8px; font-size: .6875rem; }
+        nav ul { gap: 10px; }
+        nav a { white-space: nowrap; }
       }
     </style>
   </body>

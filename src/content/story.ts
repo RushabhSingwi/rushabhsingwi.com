@@ -21,15 +21,14 @@ export const nav = [
 /** Section markers (number + label) per page. */
 export const markers = {
   life: { n: '01', label: 'The goal', aside: 'in progress' },
-  desk: { n: '02', label: 'The desk' },
-  history: { n: '03', label: 'So far' },
-  work: { n: '01', label: 'Currently building', aside: 'Ravix' },
+  desk: { label: 'The desk' },
+  history: { n: '02', label: 'So far' },
   hello: { n: '', label: 'Say hello', aside: 'no forms, just links' },
 } as const;
 
 export const pages = {
-  about: { title: 'About me', description: 'Rushabh Singwi: the four lines, the desk, and how he got here.' },
-  work: { title: 'Work', description: 'Rushabh Singwi is co-founder and President at Ravi, building Ravix: coding agents, now multiplayer.' },
+  about: { title: 'About me', description: 'Rushabh Singwi: the four things he’s working towards and how he got here.' },
+  work: { title: 'Work', description: 'What Rushabh Singwi is building at Ravi, and a look around the desk where he works.' },
 };
 
 export const hello = {

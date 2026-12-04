@@ -10,8 +10,6 @@ export type Chapter = {
   lead: string;
   word: string;
   note: string;
-  /** Red-pencil annotation on one of the shots: x/y in % of that shot, arrow direction from the text. */
-  pencil?: { on: number; text: string; x: number; y: number; to: 'left' | 'right' | 'up' | 'down' };
   shots: Shot[];
 };
 
@@ -20,7 +18,21 @@ export const goalIntro = 'My Instagram bio, for years. A direction, not a descri
 /** The act opens on the mountain: the setup for “That’s the goal.” at the end of the scene. */
 export const goalOpening = {
   photo: photos.mountain,
-  notes: { peaks: 'the goal, roughly', me: 'me, last morning of 2023' },
+  note: 'the goal, roughly',
+  caption: 'The last morning of 2023',
+};
+
+export const sher = {
+  lines: [
+    'Chahe meri raat rahat se khafa ho jaye,',
+    'Bas unse mulaqat fir ek dafa ho jaye.',
+    'Chahe sunaale mujhe wo baatein hazaar,',
+    'Khuda... kaash mujhe dobara usi se pyaar ho jaye',
+  ],
+  author: 'Rushabh Singwi',
+  handle: '@rushabh_ki_rachnae',
+  url: 'https://www.instagram.com/rushabh_ki_rachnae/',
+  photo: photos.sher,
 };
 
 export const chapters: Chapter[] = [
@@ -29,11 +41,9 @@ export const chapters: Chapter[] = [
     lead: 'Body of an',
     word: 'athlete.',
     note: 'Strength training. Football, basketball, padel. Anything with a board.',
-    pencil: { on: 2, text: 'my caption, sadly accurate', x: 8, y: 101, to: 'up' },
     shots: [
-      { video: 'pullups', caption: 'pull-ups' },
-      { video: 'pushups', caption: '15.12.24 · 16:53' },
-      { photo: photos.gymStory, caption: 'an Instagram story' },
+      { video: 'pushups', caption: 'Push-ups at the water’s edge' },
+      { video: 'pullups', caption: 'Pull-ups' },
     ],
   },
   {
@@ -42,8 +52,7 @@ export const chapters: Chapter[] = [
     word: 'stoic.',
     note: 'Stoicism and philosophy. Reading it is easier than practising it.',
     shots: [
-      { photo: photos.mistyRockWide, caption: 'fog, a rock' },
-      { photo: photos.mistyRock, caption: 'same rock, closer' },
+      { photo: photos.mistyRockWide, caption: 'Sitting in the fog' },
     ],
   },
   {
@@ -52,21 +61,18 @@ export const chapters: Chapter[] = [
     word: 'warrior.',
     note: 'Paragliding, mountain roads, water. Saying yes before thinking it through.',
     shots: [
-      { photo: photos.paragliding, caption: '28.12.23 · 14:45 · off a hill, on purpose' },
-      { photo: photos.motorcycle, caption: '01.05.23 · 05:24' },
-      { photo: photos.hill, caption: '02.07.23 · 09:27' },
+      { photo: photos.paragliding, caption: 'Off a hill, on purpose' },
+      { photo: photos.motorcycle, caption: 'Out at dawn' },
+      { photo: photos.sea, caption: 'A morning on the water' },
     ],
   },
   {
     id: 'poet',
     lead: 'Heart of a',
     word: 'poet.',
-    note: 'Poetry, and ordinary things seen from a slightly odd angle.',
-    pencil: { on: 1, text: 'same pose as the mountain', x: 8, y: 101, to: 'up' },
+    note: 'I write sher and share them on Instagram.',
     shots: [
-      { photo: photos.sky, caption: '15.09.26 · 18:15 · nothing happened' },
-      { photo: photos.bangkok, caption: '12.12.24 · 13:09 · Bangkok' },
-      { photo: photos.sundae, caption: '27.10.26 · 21:33 · birthday' },
+      { photo: photos.sky, caption: 'Nothing happened' },
     ],
   },
 ];

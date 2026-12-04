@@ -2,55 +2,72 @@
 /**
  * Scene 02 — the goal. Opens on the mountain (“the goal, roughly”, pointing at the peaks) and pays it off
  * at the end. The four lines, each one a chapter with its photographs in plain view.
- * Every chapter has its own composition (tall & energetic / quiet / wide / scattered).
+ * Headings and photographs share an edge so each chapter reads as one piece.
  * Ends on "That's the goal."
  */
 import Photo from './Photo.astro';
 import Note from './Note.astro';
 import Loop from './Loop.astro';
-import { chapters, goalIntro, goalEnd, goalOpening } from '../content/goal';
+import { chapters, goalIntro, goalEnd, goalOpening, sher } from '../content/goal';
 import { video } from '../content/photos';
 import { markers } from '../content/story';
 
 const s = markers.life;
-const sizes: Record<string, string[]> = {
-  athlete: ['', '', '(min-width: 900px) 22vw, 46vw'],
-  stoic: ['(min-width: 900px) 30vw, 92vw', '(min-width: 900px) 22vw, 46vw'],
-  warrior: ['(min-width: 1360px) 1232px, 92vw', '(min-width: 900px) 46vw, 46vw', '(min-width: 900px) 22vw, 46vw'],
-  poet: ['(min-width: 900px) 62vw, 92vw', '(min-width: 900px) 30vw, 46vw', '(min-width: 900px) 22vw, 46vw'],
-};
+const wide = '(min-width: 900px) 62vw, 92vw';
+const half = '(min-width: 900px) 31vw, 46vw';
 ---
 <section class="scene" id="life" aria-labelledby="life-title">
   <div class="wrap">
     <p class="marker mono"><span><b>{s.n}</b>&ensp;{s.label}</span><span>{s.aside}</span></p>
     <h2 id="life-title" class="visually-hidden">The goal</h2>
+    <p class="intro pencil" data-reveal>{goalIntro}</p>
     <figure class="shot opening" data-reveal>
       <div class="media">
         <Photo photo={goalOpening.photo} sizes="(min-width: 1360px) 1232px, 92vw" widths={[640, 960, 1280, 1600, 2000, 2400]} />
       </div>
-      <Note text={goalOpening.notes.peaks} x={34} y={9} to="down" keep maxw="12ch" />
-      <Note text={goalOpening.notes.me} x={54} y={52} to="right" align="end" maxw="10ch" class="n-me" />
-      <figcaption class="mono">{goalOpening.photo.taken}</figcaption>
+      <Note text={goalOpening.note} x={22} y={12} to="down" keep maxw="12ch" />
+      <figcaption class="mono">{goalOpening.caption} · {goalOpening.photo.taken}</figcaption>
     </figure>
-    <p class="intro pencil" data-reveal>{goalIntro}</p>
 
     {chapters.map((c) => (
       <article class:list={['ch', `ch-${c.id}`]} aria-labelledby={`l-${c.id}`}>
-        <h3 class="line" id={`l-${c.id}`} data-reveal>
-          {c.lead} <em>{c.word}</em>
-        </h3>
-        <p class="say" data-reveal>{c.note}</p>
-        {c.shots.map((sh, i) => (
-          <figure class:list={['shot', `s${i}`]} data-reveal>
-            <div class="media">
-              {sh.video
-                ? <Loop {...video[sh.video]} />
-                : sh.photo && <Photo photo={sh.photo} sizes={sizes[c.id][i]} widths={[360, 540, 720, 960, 1280, 1600, 2000]} />}
+        <div class="chapter-copy" data-reveal>
+          <h3 class="line" id={`l-${c.id}`}>{c.lead} <em>{c.word}</em></h3>
+          <p class="say">{c.note}</p>
+        </div>
+        <div class="chapter-media">
+          {c.shots.map((sh, i) => {
+            const clip = sh.video && video[sh.video];
+            const taken = clip ? 'taken' in clip && clip.taken : sh.photo?.taken;
+            return (
+              <figure class="shot" data-reveal>
+                <div class="media">
+                  {clip
+                    ? <Loop {...clip} />
+                    : sh.photo && <Photo photo={sh.photo} sizes={c.id === 'warrior' && i > 0 ? half : wide} widths={[360, 540, 720, 960, 1280, 1600]} />}
+                </div>
+                <figcaption class="mono">{sh.caption}{taken && ` · ${taken}`}</figcaption>
+              </figure>
+            );
+          })}
+          {c.id === 'poet' && (
+            <div class="poem" data-reveal>
+              <figure>
+                <blockquote lang="hi-Latn">
+                  {sher.lines.map((line) => <span>{line}</span>)}
+                </blockquote>
+                <figcaption class="pencil">{sher.author}</figcaption>
+              </figure>
+              <div class="poem-links mono">
+                <details>
+                  <summary>See the original image</summary>
+                  <Photo photo={sher.photo} sizes="(min-width: 900px) 560px, 84vw" widths={[400, 640, 840, 1040]} />
+                </details>
+                <a href={sher.url} rel="me noopener">{sher.handle} <span aria-hidden="true">↗</span></a>
+              </div>
             </div>
-            <figcaption class="mono">{sh.caption}</figcaption>
-            {c.pencil?.on === i && <Note text={c.pencil.text} x={c.pencil.x} y={c.pencil.y} to={c.pencil.to} maxw="14ch" />}
-          </figure>
-        ))}
+          )}
+        </div>
       </article>
     ))}
 
@@ -62,64 +79,56 @@ const sizes: Record<string, string[]> = {
 
 <style>
   .scene { padding-top: var(--scene); }
-  .opening { margin-top: clamp(28px, 4vw, 56px); }
-  .opening .media { aspect-ratio: 21 / 9; }
-  .opening .media :global(img) { object-position: 50% 42%; }
-  .intro { margin-top: clamp(28px, 4vw, 56px); font-size: clamp(1.35rem, 1rem + 1vw, 2rem); max-width: 22ch; }
+  .opening { margin-top: 20px; }
+  .opening .media { aspect-ratio: 2 / 1; }
+  .intro { margin-top: clamp(20px, 3vw, 40px); font-size: clamp(1.35rem, 1rem + 1vw, 2rem); max-width: 22ch; }
 
   .ch {
-    display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: clamp(12px, 2vw, 28px);
-    margin-top: clamp(80px, 11vw, 168px);
+    display: grid;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    gap: clamp(20px, 4vw, 64px);
     align-items: start;
+    margin-top: clamp(56px, 8vw, 120px);
+    padding-top: clamp(20px, 3vw, 36px);
+    border-top: 1px solid var(--rule);
   }
-  .line { font-size: var(--t-1); line-height: .98; letter-spacing: -0.045em; font-stretch: 82%; }
+  .line { font-size: clamp(2.5rem, 1.25rem + 3vw, 4.75rem); line-height: .98; letter-spacing: -0.045em; font-stretch: 82%; text-wrap: wrap; }
   .line em {
     font-family: var(--pencil-font); font-style: normal; font-weight: 400; letter-spacing: -0.02em;
     font-variation-settings: 'opsz' 144; color: var(--ink);
     background: linear-gradient(var(--pencil), var(--pencil)) 0 92% / 100% 3px no-repeat;
     padding-right: .05em;
   }
-  .say { color: var(--ink-2); max-width: 32ch; }
-  .media { position: relative; overflow: hidden; border-radius: 2px; }
+  .say { margin-top: 16px; color: var(--ink-2); max-width: 32ch; }
+
+  .chapter-media { display: grid; gap: clamp(12px, 1.8vw, 24px); }
+  .media { position: relative; aspect-ratio: 3 / 2; overflow: hidden; border-radius: 2px; }
   .media :global(picture), .media :global(img) { display: block; width: 100%; height: 100%; object-fit: cover; }
 
-  /* athlete — a tall strip (up) beside a wide one (along): movement in both directions */
-  .ch-athlete .line { grid-column: 1 / 9; }
-  .ch-athlete .say { grid-column: 9 / 13; align-self: end; }
-  .ch-athlete .s0 { grid-column: 1 / 4; grid-row: 2 / span 2; margin-top: 48px; }
-  .ch-athlete .s0 .media { aspect-ratio: 400 / 1300; }
-  .ch-athlete .s1 { grid-column: 4 / 13; grid-row: 2; margin-top: 48px; }
-  .ch-athlete .s1 .media { aspect-ratio: 720 / 406; }
-  .ch-athlete .s2 { grid-column: 9 / 12; grid-row: 3; margin-top: 28px; }
-  .ch-athlete .s2 .media { aspect-ratio: 9 / 16; }
-
-  /* stoic — one quiet frame, lots of air: stillness */
-  .ch-stoic .line { grid-column: 5 / 13; text-align: right; }
-  .ch-stoic .say { grid-column: 1 / 5; grid-row: 2; align-self: end; margin-bottom: 8px; }
-  .ch-stoic .s0 { grid-column: 5 / 9; grid-row: 2; margin-top: 48px; }
-  .ch-stoic .s1 { grid-column: 10 / 13; grid-row: 2; margin-top: 200px; }
-  .ch-stoic .s0 .media { aspect-ratio: 9 / 14; }
-  .ch-stoic .s1 .media { aspect-ratio: 4 / 5; }
-
-  /* warrior — the widest frame on the page: scale */
-  .ch-warrior .line { grid-column: 1 / 10; }
-  .ch-warrior .say { grid-column: 10 / 13; align-self: end; }
-  .ch-warrior .s0 { grid-column: 1 / 13; margin-top: 48px; }
-  .ch-warrior .s0 .media { aspect-ratio: 21 / 9; }
-  .ch-warrior .s1 { grid-column: 1 / 7; margin-top: 28px; }
-  .ch-warrior .s1 .media { aspect-ratio: 3 / 2; }
-  .ch-warrior .s2 { grid-column: 9 / 12; margin-top: 28px; }
-  .ch-warrior .s2 .media { aspect-ratio: 3 / 4; }
-
-  /* poet — an ordinary sky, big; the rest small and off-centre */
-  .ch-poet .line { grid-column: 1 / 9; }
-  .ch-poet .say { grid-column: 9 / 13; align-self: end; }
-  .ch-poet .s0 { grid-column: 1 / 9; margin-top: 48px; }
-  .ch-poet .s0 .media { aspect-ratio: 3 / 2; }
-  .ch-poet .s1 { grid-column: 9 / 13; margin-top: 48px; }
-  .ch-poet .s1 .media { aspect-ratio: 3 / 4; }
-  .ch-poet .s2 { grid-column: 6 / 9; margin-top: 28px; }
-  .ch-poet .s2 .media { aspect-ratio: 4 / 5; }
+  .ch-athlete .chapter-media { grid-template-columns: minmax(0, 3.2fr) minmax(0, 1fr); }
+  .ch-athlete .media { aspect-ratio: 16 / 9; }
+  .ch-athlete .shot:last-child .media { aspect-ratio: 5 / 9; }
+  .ch-athlete .shot:last-child :global(video), .ch-athlete .shot:last-child :global(.poster) { object-position: 50% 19%; }
+  .ch-warrior .chapter-media { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ch-warrior .shot:first-child { grid-column: 1 / -1; }
+  .ch-poet .media { aspect-ratio: 2 / 1; }
+  .poem {
+    padding: clamp(22px, 4vw, 52px);
+    border-top: 2px solid var(--pencil);
+    background: #ebe6dd;
+  }
+  .poem figure, .poem blockquote { margin: 0; }
+  .poem blockquote {
+    font-family: 'Iowan Old Style', Georgia, serif;
+    font-size: clamp(1.125rem, .8rem + 1.2vw, 1.75rem);
+    line-height: 1.5;
+  }
+  .poem blockquote span { display: block; padding-inline-start: 1em; text-indent: -1em; text-wrap: pretty; }
+  .poem figcaption { margin-top: 20px; font-size: 1.2rem; }
+  .poem-links { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 10px 24px; margin-top: 24px; }
+  .poem-links details[open] { flex-basis: 100%; }
+  .poem-links summary { cursor: pointer; }
+  .poem-links :global(img) { width: min(100%, 560px); height: auto; margin-top: 12px; }
 
   .end { display: flex; align-items: flex-start; flex-wrap: wrap; gap: 8px 28px; margin-top: clamp(96px, 13vw, 200px); }
   .goal-end {
@@ -129,22 +138,10 @@ const sizes: Record<string, string[]> = {
   }
 
   @media (max-width: 899px) {
-    .ch { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 12px; row-gap: 14px; }
-    .ch > * { grid-column: 1 / -1 !important; grid-row: auto !important; margin-top: 0 !important; text-align: left !important; }
-    .ch .say { margin-bottom: 10px; }
-    .ch > .shot:not(.s0) { grid-column: auto !important; }
-    .ch-stoic .s0 .media { aspect-ratio: 4 / 5; }
+    .ch { grid-template-columns: minmax(0, 1fr); }
+    .say { margin-top: 10px; }
     .opening .media { aspect-ratio: 4 / 3; }
-    .opening .media :global(img) { object-position: 62% 50%; }
-    .opening :global(.n-me) { display: none; }
-    .ch.ch-athlete > .s1 { grid-column: 1 / -1 !important; grid-row: 3 !important; }
-    .ch.ch-athlete > .s0 { grid-column: 1 / 2 !important; grid-row: 4 !important; }
-    .ch.ch-athlete > .s2 { grid-column: 2 / 3 !important; grid-row: 4 !important; }
-    .ch-athlete .s0 .media { aspect-ratio: 400 / 1300 !important; }
-    .ch-athlete .s2 .media { aspect-ratio: 400 / 1300 !important; }
-    .ch-athlete .s1 .media { aspect-ratio: 720 / 406 !important; }
-    .ch-warrior .s0 .media { aspect-ratio: 4 / 3; }
-    .ch .shot:not(.s0) .media { aspect-ratio: 3 / 4; }
-    .ch.ch-stoic > .s1 { grid-column: 1 / -1 !important; width: 62%; }
+    .ch-athlete .chapter-media { grid-template-columns: minmax(0, 2.4fr) minmax(0, 1fr); }
+    .ch-athlete .media { aspect-ratio: 4 / 3; }
   }
 </style>

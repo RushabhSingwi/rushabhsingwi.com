@@ -30,10 +30,10 @@ test.describe('home', () => {
     await expect(lines.first()).toHaveAttribute('href', '/about#l-athlete');
   });
 
-  test('at a glance, then four doors that each lead to a page and section that exist', async ({ page, request }) => {
-    await expect(page.locator('#top .short')).toContainText('Ravix');
+  test('at a glance, then two paths that lead to existing pages', async ({ page, request }) => {
+    await expect(page.locator('#top .work-cue a')).toHaveAttribute('href', '/work');
     const links = page.locator('#explore a');
-    await expect(links).toHaveCount(4);
+    await expect(links).toHaveCount(2);
     for (const href of await links.evaluateAll((as) => as.map((a) => a.getAttribute('href')!))) {
       const [path, hash] = href.split('#');
       const res = await request.get(path);
@@ -59,14 +59,8 @@ test.describe('home', () => {
     await expect(page.locator('input, textarea, form')).toHaveCount(0);
   });
 
-  test('no footer credits; uniquely_absurd mode still answers to typing “absurd”', async ({ page }) => {
+  test('no footer credits', async ({ page }) => {
     await expect(page.locator('footer.credits, [data-absurd-toggle]')).toHaveCount(0);
-    await page.keyboard.type('absurd');
-    await expect(page.locator('html')).toHaveAttribute('data-absurd', '');
-    await page.reload();
-    await expect(page.locator('html')).toHaveAttribute('data-absurd', '');
-    await page.keyboard.type('absurd');
-    await expect(page.locator('html')).not.toHaveAttribute('data-absurd');
   });
 });
 
@@ -76,16 +70,31 @@ test.describe('about', () => {
   });
 
   test('the four lines and their photos are on the page, no interaction needed', async ({ page }) => {
-    for (const id of ['athlete', 'stoic', 'warrior', 'poet']) {
+    for (const [id, shots] of Object.entries({ athlete: 2, stoic: 1, warrior: 3, poet: 1 })) {
       const line = page.locator(`#l-${id}`);
       await line.scrollIntoViewIfNeeded();
       await expect(line).toBeVisible();
+      await expect(page.locator(`article[aria-labelledby="l-${id}"] .chapter-media > figure`)).toHaveCount(shots);
     }
-    await expect(page.locator('#life figure')).toHaveCount(12);
     await expect(page.locator('.goal-end')).toHaveText(/That’s the goal\./);
     await expect(page.locator('#so-far li')).toHaveCount(5);
+    await expect(page.locator('#desk')).toHaveCount(0);
   });
 
+  test('the sher is readable text and its original image opens in place', async ({ page }) => {
+    const poem = page.locator('.poem');
+    await expect(poem.locator('blockquote span')).toHaveCount(4);
+    await expect(poem.locator('blockquote')).toContainText('Bas unse mulaqat fir ek dafa ho jaye.');
+    await poem.locator('summary').click();
+    await expect(poem.locator('img')).toBeVisible();
+    await expect(poem.getByRole('link', { name: '@rushabh_ki_rachnae' })).toHaveAttribute('href', 'https://www.instagram.com/rushabh_ki_rachnae/');
+  });
+});
+
+test.describe('work desk', () => {
+  test.beforeEach(async ({ page }) => {
+    await page.goto('/work#desk');
+  });
   test('desk: no gear list; hotspots open his own close-ups, one shown from the start', async ({ page }) => {
     await expect(page.locator('#desk .inv, #desk .row')).toHaveCount(0);
     const stickers = page.locator('#desk [data-cu="macbook"]');
@@ -97,6 +106,9 @@ test.describe('about', () => {
     await expect(page.locator('#desk [data-readout]')).toContainText('Valorant');
     await expect(page.locator('#desk [data-cu="pc"] img')).toHaveCount(2);
     await expect(stickers).toBeHidden();
+    if ((page.viewportSize()?.width ?? 0) < 900) {
+      await expect(page.locator('#desk .room + #desk-detail')).toHaveCount(1);
+    }
     await expect(page.locator('#desk')).not.toContainText('RTX');
   });
 
@@ -129,6 +141,7 @@ for (const path of PAGES) {
     test('every image loads', async ({ page }) => {
       await page.goto(path);
       const broken = await page.evaluate(async () => {
+        document.querySelectorAll('details').forEach((details) => { details.open = true; });
         const bad: string[] = [];
         for (const img of [...document.images].filter((i) => i.getClientRects().length > 0)) {
           img.scrollIntoView({ block: 'center' });
@@ -140,7 +153,7 @@ for (const path of PAGES) {
       expect(broken).toEqual([]);
     });
 
-    test('in-page anchors have targets; outbound links are short links or ravix.sh', async ({ page, request }) => {
+    test('in-page anchors have targets and outbound links use approved destinations', async ({ page, request }) => {
       await page.goto(path);
       const missing = await page.evaluate(() =>
         [...document.querySelectorAll<HTMLAnchorElement>('a[href^="#"]')].map((a) => a.getAttribute('href')!.slice(1)).filter((id) => id && !document.getElementById(id)),
@@ -149,8 +162,9 @@ for (const path of PAGES) {
       const hrefs = await page.evaluate(() => [...document.querySelectorAll<HTMLAnchorElement>('a[href^="http"]')].map((a) => a.href));
       for (const h of hrefs) {
         const u = new URL(h);
-        expect(['rushabhsingwi.com', 'ravix.sh']).toContain(u.hostname);
+        expect(['rushabhsingwi.com', 'ravix.sh', 'www.instagram.com']).toContain(u.hostname);
         if (u.hostname === 'rushabhsingwi.com') expect(PROTECTED).toContain(u.pathname);
+        if (u.hostname === 'www.instagram.com') expect(u.pathname).toBe('/rushabh_ki_rachnae/');
       }
       if (path === '/') {
         for (const p of PROTECTED) {
@@ -200,7 +214,9 @@ test('works without JavaScript: everything is readable', async ({ browser }) => 
   await expect(page.locator('#explore a').first()).toBeVisible();
   await page.goto('/about');
   for (const id of ['athlete', 'stoic', 'warrior', 'poet']) await expect(page.locator(`#l-${id}`)).toHaveCSS('opacity', '1');
+  await page.goto('/work#desk');
   await expect(page.locator('#desk [data-cu]')).toHaveCount(4);
+  await expect(page.locator('#desk .hs:visible')).toHaveCount(0);
   for (const cu of await page.locator('#desk [data-cu]').all()) await expect(cu).toBeVisible();
   await ctx.close();
 });

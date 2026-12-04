@@ -3,16 +3,11 @@
 export const ravix = {
   title: 'Coding agents, now multiplayer.',
   body:
-    'I co-founded Ravi, where I’m President, and we’re building Ravix. Share a Claude Code or Codex thread with your team: teammates join, guide the agent, and try the running app together, in the browser, on a cloud machine.',
+    'I co-founded Ravi. With Ravix, you can share a Claude Code or Codex thread with your team. Teammates can join, guide the agent, and try the app together in the browser while the session runs on a cloud machine.',
   backed: 'Backed by South Park Commons.',
   invite: 'Invite-only for now.',
   cta: { label: 'ravix.sh', href: 'https://ravix.sh' },
-  caption: 'The public demo on ravix.sh, recorded as-is: one prompt, one running app.',
-  /** Pencil notes on the product demo (positions are % of the video box). */
-  notes: {
-    thread: 'one thread, the whole team',
-    preview: 'the app, running',
-  },
+  caption: 'Claude Code builds a tic-tac-toe game from one prompt and opens it in the live preview.',
   historyLabel: 'So far',
 };
 
@@ -58,7 +53,7 @@ export const changelog: Change[] = [
     now: true,
     when: 'Now',
     phase: 'Founder',
-    role: 'Co-founder & President',
+    role: 'Co-founder',
     where: 'Ravi',
     text: 'Building Ravix.',
   },

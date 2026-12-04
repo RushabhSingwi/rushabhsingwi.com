@@ -15,43 +15,52 @@ const rest = links.slice(1);
 <section class="scene wrap" id="hello" aria-labelledby="hello-title">
   <p class="marker mono"><span>{s.label}</span><span>{s.aside}</span></p>
   <div class="grid">
-    <div class="main">
+    <div class="intro">
       <h2 id="hello-title" data-reveal>{hello.title}</h2>
       <p class="lede" data-reveal>{hello.body}</p>
-      <div class="actions" data-reveal>
-        <a class="call" href={primary.href} rel="noopener"><Icon name={primary.icon} />{primary.label} <span aria-hidden="true">→</span></a>
-        {email && <a class="call ghost" href={`mailto:${email}`}><Icon name="mail" />{email}</a>}
-      </div>
-      <ul class="links" data-reveal>
-        {rest.map((l) => (
-          <li>
-            <a href={l.href} rel="me noopener">
-              <span class="ll"><Icon name={l.icon} />{l.label}</span>
-              <span class="ls mono">{l.note ?? `rushabhsingwi.com${l.short}`}</span>
-              <span class="ar" aria-hidden="true">↗</span>
-            </a>
-          </li>
-        ))}
-      </ul>
     </div>
     <figure class="shot author" data-reveal>
-      <div class="media"><Photo photo={photos.mural} sizes="(min-width: 900px) 300px, 60vw" widths={[300, 450, 600]} /></div>
+      <div class="media"><Photo photo={photos.mural} sizes="(min-width: 900px) 280px, 28vw" widths={[150, 300, 450, 600]} /></div>
       <figcaption class="mono">{hello.author}</figcaption>
     </figure>
+    <div class="actions" data-reveal>
+      <a class="call" href={primary.href} rel="noopener"><Icon name={primary.icon} />{primary.label} <span aria-hidden="true">→</span></a>
+      {email && <a class="call ghost" href={`mailto:${email}`}><Icon name="mail" />{email}</a>}
+    </div>
+    <ul class="links" data-reveal>
+      {rest.map((l) => (
+        <li>
+          <a href={l.href} rel="me noopener">
+            <span class="ll"><Icon name={l.icon} />{l.label}</span>
+            <span class="ls mono">{l.note ?? `rushabhsingwi.com${l.short}`}</span>
+            <span class="ar" aria-hidden="true">↗</span>
+          </a>
+        </li>
+      ))}
+    </ul>
   </div>
 </section>
 
 
 <style>
   .scene { padding-top: var(--scene); padding-bottom: clamp(64px, 8vw, 120px); }
-  .grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 300px); gap: clamp(32px, 6vw, 120px); margin-top: clamp(28px, 4vw, 56px); align-items: end; }
+  .grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 280px);
+    grid-template-areas: "intro author" "actions author" "links author";
+    column-gap: clamp(32px, 6vw, 120px);
+    margin-top: clamp(28px, 4vw, 56px);
+    align-items: start;
+  }
+  .intro { grid-area: intro; }
+  .author { grid-area: author; }
   h2 { font-size: var(--t-name); line-height: .86; letter-spacing: -0.05em; font-stretch: 80%; }
   .lede { margin-top: 24px; font-size: var(--t-lead); line-height: 1.4; max-width: 30ch; color: var(--ink-2); }
-  .actions { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 10px; }
+  .actions { grid-area: actions; margin-top: 28px; display: flex; flex-wrap: wrap; gap: 10px; }
   .call { display: inline-flex; align-items: center; gap: 10px; min-height: 52px; padding: 0 24px; border-radius: 999px; background: var(--ink); color: var(--ground); text-decoration: none; font-weight: 600; font-size: 1.125rem; transition: background-color .2s; }
   .call:hover { background: var(--pencil); }
   .call.ghost { background: transparent; color: var(--ink); border: 1px solid var(--ink); }
-  .links { list-style: none; margin: 36px 0 0; padding: 0; border-top: 1px solid var(--rule); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 32px; }
+  .links { grid-area: links; list-style: none; margin: 36px 0 0; padding: 0; border-top: 1px solid var(--rule); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 32px; }
   .links a { display: grid; grid-template-columns: 1fr auto auto; gap: 12px; align-items: baseline; padding: 14px 0; border-bottom: 1px solid var(--rule); text-decoration: none; }
   .ll { font-size: 1.25rem; font-weight: 600; letter-spacing: -0.01em; display: inline-flex; align-items: center; gap: 10px; }
   .ls { color: var(--muted); }
@@ -63,8 +72,14 @@ const rest = links.slice(1);
 
 
   @media (max-width: 899px) {
-    .grid { grid-template-columns: 1fr; }
-    .author { width: 60%; }
+    .grid {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 28%);
+      grid-template-areas: "intro author" "actions actions" "links links";
+      column-gap: 16px;
+    }
+    h2 { font-size: clamp(3rem, 1rem + 9vw, 6rem); }
+    .lede { margin-top: 18px; }
+    .author figcaption { font-size: .6875rem; }
     .links { grid-template-columns: 1fr; }
   }
 </style>

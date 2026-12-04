@@ -11,9 +11,19 @@ import { chapters } from '../content/goal';
 import { inShort } from '../content/explore';
 ---
 <section class="hero wrap" id="top" aria-labelledby="name">
-  <div class="text">
+  <div class="nameplate">
     <p class="kicker mono">{hero.place}</p>
     <h1 id="name"><span>{hero.first}</span> <span>{hero.last}</span></h1>
+  </div>
+
+  <figure class="shot clip">
+    <div class="media">
+      <Loop {...video.balance} eager />
+    </div>
+  </figure>
+
+  <p class="work-cue"><a href="/work">Building Ravix <span aria-hidden="true">→</span></a> <span>A shared workspace for coding agents.</span></p>
+  <div class="intro">
     <nav class="spec" aria-label="The goal, in four lines">
       <p class="mono lbl">{hero.specLabel}</p>
       <ol>
@@ -24,33 +34,35 @@ import { inShort } from '../content/explore';
     </nav>
     <dl class="short">
       {inShort.map((r) => (
-        <div><dt class="mono">{r.label}</dt><dd>{r.href ? <a href={r.href}>{r.text} <span aria-hidden="true">→</span></a> : r.text}</dd></div>
+        <div><dt class="mono">{r.label}</dt><dd>{r.text}</dd></div>
       ))}
     </dl>
   </div>
 
-  <figure class="shot clip">
-    <div class="media">
-      <Loop {...video.balance} eager />
-    </div>
-  </figure>
 </section>
 
 <style>
   .hero {
     display: grid;
     grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
-    gap: clamp(32px, 6vw, 120px);
-    align-items: center;
+    grid-template-areas: "name clip" "work clip" "intro clip";
+    column-gap: clamp(32px, 6vw, 120px);
+    align-content: center;
     padding-top: clamp(20px, 4vh, 48px);
-    padding-bottom: var(--scene);
+    padding-bottom: clamp(64px, 9vw, 136px);
     min-height: calc(100svh - 52px);
   }
+  .nameplate { grid-area: name; }
+  .clip { grid-area: clip; align-self: center; }
+  .work-cue { grid-area: work; margin-top: clamp(18px, 2.5vw, 32px); max-width: 42ch; color: var(--ink-2); font-size: var(--t-small); }
+  .work-cue a { color: var(--ink); text-decoration-color: var(--pencil); font-weight: 600; }
+  .work-cue a span { color: var(--pencil); }
+  .intro { grid-area: intro; }
   .kicker { color: var(--muted); font-size: .8125rem; }
   h1 { font-size: clamp(4rem, 1rem + 9.6vw, 10rem); line-height: .84; letter-spacing: -0.05em; margin-top: 18px; font-stretch: 80%; }
   h1 span { display: block; }
 
-  .spec { margin-top: clamp(32px, 4vw, 56px); border-top: 1px solid var(--ink); padding-top: 14px; display: grid; grid-template-columns: 5.5rem 1fr; max-width: 40rem; }
+  .spec { margin-top: clamp(22px, 3vw, 36px); border-top: 1px solid var(--ink); padding-top: 14px; display: grid; grid-template-columns: 5.5rem 1fr; max-width: 40rem; }
   .lbl { color: var(--muted); padding-top: .35em; }
   .spec ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
   .spec a {
@@ -58,25 +70,22 @@ import { inShort } from '../content/explore';
     letter-spacing: -0.03em; line-height: 1.12; display: inline-block;
   }
   .spec em { font-family: var(--pencil-font); font-style: normal; font-weight: 400; color: var(--pencil); font-variation-settings: 'opsz' 40; letter-spacing: -0.01em; }
-  .spec a:hover { color: var(--pencil); }
+  .spec a:hover, .spec a:focus-visible { color: var(--pencil); text-decoration: underline; }
+  .spec em { border-bottom: 1px solid color-mix(in srgb, var(--pencil), transparent 65%); }
   .short { margin: 18px 0 0; max-width: 40rem; display: grid; gap: 4px; }
   .short div { display: grid; grid-template-columns: 5.5rem 1fr; align-items: baseline; }
   .short dt { color: var(--muted); }
   .short dd { margin: 0; font-size: 1.125rem; line-height: 1.35; }
-  .short a { text-decoration-color: var(--pencil); text-underline-offset: .2em; }
-  .short a:hover { color: var(--pencil); }
 
   .clip .media { aspect-ratio: 4 / 5; overflow: hidden; border-radius: 2px; position: relative; }
 
   @media (max-width: 899px) {
-    /* Phones and tablets: name, then the shot, then the sentence and the spec. */
-    .hero { grid-template-columns: 1fr; min-height: 0; padding-top: 20px; gap: 0; }
-    .text { display: contents; }
-    .kicker { order: 1; }
-    h1 { order: 2; }
-    .clip { order: 3; margin-top: 24px; width: min(100%, 480px); }
-    .spec { order: 4; margin-top: 44px; grid-template-columns: 1fr; }
-    .short { order: 5; margin-top: 24px; }
+    .hero { grid-template-columns: 1fr; grid-template-areas: "name" "clip" "work" "intro"; min-height: 0; padding-top: 20px; }
+    h1 { font-size: clamp(3.35rem, 1.5rem + 7.6vw, 6rem); }
+    .clip { margin-top: 20px; width: min(100%, 380px); }
+    .clip .media { aspect-ratio: 1; }
+    .spec { margin-top: 22px; grid-template-columns: 1fr; }
+    .short { margin-top: 20px; }
     .short div { grid-template-columns: 5rem 1fr; }
     .lbl { margin-bottom: 6px; }
   }

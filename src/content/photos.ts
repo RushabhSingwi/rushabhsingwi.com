@@ -16,6 +16,7 @@ import mistyRock from '../assets/photos/misty-rock.jpg';
 import mistyRockWide from '../assets/photos/misty-rock-wide.jpg';
 import gymStory from '../assets/photos/gym-story.jpg';
 import sky from '../assets/photos/sky.jpg';
+import sher from '../assets/photos/instagram-sher.jpg';
 import bangkok from '../assets/photos/bangkok.jpg';
 import sundae from '../assets/photos/sundae.jpg';
 import mural from '../assets/photos/mural.jpg';
@@ -50,6 +51,7 @@ export const photos = {
   mistyRockWide: { src: mistyRockWide, alt: 'A small figure on a rock beneath fog and trees.', focus: '50% 60%' },
   gymStory: { src: gymStory, alt: 'An Instagram story collage of gym mirror photos, captioned “Crazy pump, bad story”.' },
   sky: { src: sky, alt: 'Evening clouds over city rooftops.', taken: '15.09.26 · 18:15' },
+  sher: { src: sher, alt: 'Rushabh’s original signed sher from Instagram. The poem is transcribed above.' },
   bangkok: { src: bangkok, alt: 'Arms open in front of a palace with golden spires.', taken: '12.12.24 · 13:09', focus: '50% 70%' },
   sundae: { src: sundae, alt: 'An ice-cream sundae with a wafer, a cherry and a striped straw.', taken: '27.10.26 · 21:33' },
   mural: { src: mural, alt: 'Rushabh smiling in front of a painted truck mural.', taken: '12.08.24 · 00:53', focus: '50% 40%' },

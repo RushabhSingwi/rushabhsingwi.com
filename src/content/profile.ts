@@ -9,7 +9,7 @@
 export const profile = {
   name: 'Rushabh Singwi',
   shortName: 'Rushabh',
-  role: 'Co-founder & President',
+  role: 'Co-founder',
   company: 'Ravi',
   product: { name: 'Ravix', url: 'https://ravix.sh' },
   based: 'Pune ⇄ Bangalore, India',

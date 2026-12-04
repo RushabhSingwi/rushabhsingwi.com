@@ -40,6 +40,8 @@ const MANIFEST = [
   ['IMG_20240812_005315_907.jpg', 'mural', 1200],
   ['1000182363.webp', 'gym-story', 1600],
   ['IMG_0828.HEIC', 'sky', 2400],
+  // Keep the poem and its signature, outside the Instagram interface.
+  ['IMG_1535.jpg', 'instagram-sher', 1040, { left: 0.043, top: 0.14, width: 0.923, height: 0.812 }],
   ['IMG_1237.HEIC', 'sundae', 1400],
   ['20260325_090850.jpg', 'wall', 1600],
   ['IMG_1296.HEIC', 'desk-room', 2400],
@@ -63,7 +65,7 @@ const MANIFEST = [
  */
 const VIDEOS = [
   // Waveboard + basketball + phone, indoors. 12.0–15.2 s is the stretch with nothing personal on the walls.
-  { src: '3e8d6292-a911-4301-941d-7d67eb79fb36.mov', slug: 'balance', start: 12.0, duration: 3.2, crop: 'iw:iw*5/4:0:(ih-iw*5/4)*0.55', w: 480, crf: 29, posterAt: 1.6 },
+  { src: '3e8d6292-a911-4301-941d-7d67eb79fb36.mov', slug: 'balance', start: 12.0, duration: 3.2, crop: 'iw:iw*5/4:0:(ih-iw*5/4)*0.55', w: 480, crf: 29, posterAt: 1.5 },
   // Pull-ups. A narrow strip around him only: the people watching are outside the crop.
   { src: 'IMG_2658.MOV', slug: 'pullups', start: 6.0, duration: 3.6, crop: 'iw*0.46:ih*0.84:iw*0.27:ih*0.04', w: 400, crf: 31, posterAt: 1.2 },
   // Beach push-ups, 15 Dec 2024.
