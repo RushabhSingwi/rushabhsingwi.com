@@ -129,7 +129,7 @@ const withShots = setup.filter((i) => i.shots?.length);
   }
   .hs::before { content: ''; position: absolute; inset: -9px; border-radius: 50%; }
   .hs[hidden] { display: none; }
-  .hs.peek, .hs.on { background: var(--pencil); border-color: var(--pencil); box-shadow: 0 0 0 6px rgba(200, 54, 26, .28); transform: scale(1.12); }
+  .hs.peek, .hs.on { background: var(--pencil); color: var(--ground); border-color: var(--pencil); box-shadow: 0 0 0 6px #ffbf8052; transform: scale(1.12); }
 
   /* The close-up: his own photo of the thing you picked. */
   .detail { margin-top: clamp(28px, 4vw, 48px); border-top: 1px solid var(--rule); padding-top: 18px; }

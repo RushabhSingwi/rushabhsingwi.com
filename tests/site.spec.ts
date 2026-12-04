@@ -42,6 +42,16 @@ test.describe('home', () => {
     }
   });
 
+  test('the opening clip autoplays and keeps looping while browsing Home', async ({ page }) => {
+    const clip = page.locator('#top video');
+    await expect(clip).toHaveAttribute('loop', '');
+    await expect.poll(() => clip.evaluate((v) => !v.paused)).toBe(true);
+    await expect(page.locator('#top .basketball')).toBeVisible();
+    await page.locator('#hello').scrollIntoViewIfNeeded();
+    await expect(clip).not.toBeInViewport();
+    await expect.poll(() => clip.evaluate((v) => !v.paused)).toBe(true);
+  });
+
   test('header nav reaches every page and contact', async ({ page }) => {
     await page.locator('header nav a', { hasText: 'About me' }).click();
     await expect(page).toHaveURL(/\/about$/);

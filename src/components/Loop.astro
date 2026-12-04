@@ -1,7 +1,7 @@
 ---
 /**
  * A silent loop (product demo, waveboard). Nothing downloads until it's near the viewport:
- * the poster is a lazy <img>, the video has preload="none". Plays only while visible,
+ * the poster is a lazy <img>, the video has preload="none". Other than the opening, plays only while visible,
  * never autoplays under reduced motion, always has a pause/play control.
  */
 interface Props {
@@ -14,11 +14,12 @@ interface Props {
   dark?: boolean;
   /** The opening shot: poster loads eagerly (it is the LCP image); the video still waits for the page to load. */
   eager?: boolean;
+  keepPlaying?: boolean;
   taken?: string;
 }
-const { mp4, webm, poster, alt, width, height, dark = false, eager = false } = Astro.props;
+const { mp4, webm, poster, alt, width, height, dark = false, eager = false, keepPlaying = false } = Astro.props;
 ---
-<div class:list={['loop', { dark }]} data-loop data-eager={eager ? '' : undefined}>
+<div class:list={['loop', { dark }]} data-loop data-eager={eager ? '' : undefined} data-keep-playing={keepPlaying ? '' : undefined}>
   <img class="poster" src={poster} alt="" loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : undefined} decoding="async" width={width} height={height} />
   <video muted loop playsinline preload="none" aria-label={alt} width={width} height={height}>
     {webm && <source src={webm} type="video/webm" />}
@@ -32,7 +33,8 @@ const { mp4, webm, poster, alt, width, height, dark = false, eager = false } = A
     const vid = root.querySelector('video')!;
     const btn = root.querySelector<HTMLButtonElement>('.ctl')!;
     let userPaused = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    let visible = false;
+    const keepPlaying = root.hasAttribute('data-keep-playing');
+    let visible = keepPlaying;
     // The opening clip waits for the page itself to finish loading, so it never competes with first paint.
     let ready = !root.hasAttribute('data-eager') || document.readyState === 'complete';
     if (!ready) addEventListener('load', () => { ready = true; sync(); }, { once: true });
@@ -45,7 +47,8 @@ const { mp4, webm, poster, alt, width, height, dark = false, eager = false } = A
       btn.setAttribute('aria-label', `${visible && !userPaused ? 'Pause' : 'Play'} video: ${vid.getAttribute('aria-label')}`);
     };
     btn.addEventListener('click', () => { userPaused = !userPaused; sync(); });
-    new IntersectionObserver((es) => { visible = es[0].isIntersecting; sync(); }, { threshold: 0.35 }).observe(root);
+    if (keepPlaying) sync();
+    else new IntersectionObserver((es) => { visible = es[0].isIntersecting; sync(); }, { threshold: 0.35 }).observe(root);
   });
 </script>
 
@@ -55,9 +58,9 @@ const { mp4, webm, poster, alt, width, height, dark = false, eager = false } = A
   .poster, video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
   video { background: transparent; }
   .ctl {
-    position: absolute; right: 8px; bottom: 8px; z-index: 2; min-width: 52px; min-height: 30px; padding: 4px 10px;
+    position: absolute; right: 8px; bottom: 8px; z-index: 2; min-width: 52px; min-height: 44px; padding: 4px 10px;
     background: rgba(18, 17, 16, .72); color: #f1efea; border: 1px solid rgba(241, 239, 234, .25); border-radius: 999px; cursor: pointer;
     font-size: .6875rem; backdrop-filter: blur(6px);
   }
-  .ctl:hover { background: var(--pencil); border-color: var(--pencil); }
+  .ctl:hover { background: var(--pencil); border-color: var(--pencil); color: var(--ground); }
 </style>
