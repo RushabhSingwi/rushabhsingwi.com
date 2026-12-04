@@ -110,15 +110,6 @@ try {
       const { width: W, height: H } = upright.info;
       img = sharp(upright.data).extract({ left: Math.round(crop.left * W), top: Math.round(crop.top * H), width: Math.round(crop.width * W), height: Math.round(crop.height * H) });
     }
-    if (slug === 'night-desk') {
-      // Blur both displays before writing any public image. The polygon hugs their bezels.
-      const upright = await img.resize({ width: max, height: max, fit: 'inside', withoutEnlargement: true }).toBuffer();
-      const { width, height } = await sharp(upright).metadata();
-      const mask = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 680 907" preserveAspectRatio="none"><path fill="white" d="M83 399 291 384 318 611 105 646Z M290 410 596 362 626 551 313 586Z"/></svg>`);
-      const blurred = await sharp(upright).blur(24).ensureAlpha().toBuffer();
-      const screens = await sharp(blurred).composite([{ input: mask, blend: 'dest-in' }]).png().toBuffer();
-      img = sharp(upright).composite([{ input: screens }]);
-    }
     const info = await img
       .resize({ width: max, height: max, fit: 'inside', withoutEnlargement: true })
       .jpeg({ quality: 88, mozjpeg: true, chromaSubsampling: '4:4:4' })

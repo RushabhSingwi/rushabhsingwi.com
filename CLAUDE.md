@@ -80,7 +80,7 @@ After any visual change, **look at real screenshots at 390 and 1440 at minimum**
   - Never invent facts, metrics, projects, links, quotes, poetry, locations, capture times or equipment models/colours.
   - Copy written in his voice is listed in `CONTENT_REVIEW.md` until he approves it.
   - `CD50AC9E…png` in raw pics is the portrait Rushabh selected for About. He confirms the photo is real and its background was edited with AI.
-  - Publish `IMG_0717.HEIC` only through the media pipeline that blurs both monitors.
+  - Rushabh approved using `IMG_0717.HEIC` with its monitor screens visible. Use the metadata-stripped media derivative.
   - `desk-me` (IMG_1035) shows his monitors with some readable text; he approved using it as is (4 Dec 2026). Don't publish it larger than the 2000 px master.
 - **Code conventions:**
   - Components read from `src/content/`.

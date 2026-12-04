@@ -23,8 +23,9 @@ import { pages } from '../content/story';
 </Base>
 
 <style>
+  main { --goal-opening-gap: clamp(48px, 6vw, 88px); }
   .page { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, min(42%, 460px)); gap: clamp(20px, 5vw, 76px); align-items: center; padding-top: clamp(32px, 6vw, 88px); }
-  h1 { font-size: var(--t-name); line-height: .86; letter-spacing: -0.05em; font-stretch: 80%; }
+  h1 { font-size: clamp(3.5rem, 1rem + 9.3vw, 8.5rem); line-height: .86; letter-spacing: -0.05em; font-stretch: 80%; }
   .portrait :global(img) { aspect-ratio: 1; object-fit: cover; border-radius: 3px; }
   @media (max-width: 759px) {
     .page { grid-template-columns: minmax(0, 1fr); }

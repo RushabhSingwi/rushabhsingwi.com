@@ -6,6 +6,16 @@ type Scene = { name: string; cat: Beat[]; dog: Beat[]; prop?: 'box' | 'bowl' };
 const catHome: Beat = [0, 0, 0, 1, 'rest'];
 const dogHome: Beat = [0, 1, 0, -1, 'rest'];
 const end = 4800;
+const pace = 1.65;
+const napLength = 60000;
+
+const returnScene: Scene = {
+  name: 'return',
+  cat: [[0, .06, -3, 1, 'run'], [1150, .28, -3, 1, 'run'], [1710, .39, -2, 1, 'crouch'],
+    [2090, .39, -3, 1, 'jump'], [2680, .53, -4, 1, 'wag'], [end, .53, -4, 1, 'rest']],
+  dog: [[0, .87, 4, -1, 'run'], [1710, .64, 5, -1, 'run'], [2370, .60, 6, -1, 'wag'],
+    [end, .60, 6, -1, 'rest']],
+};
 
 const scenes: Scene[] = [
   {
@@ -149,6 +159,7 @@ export async function mountSitePets(canvas: HTMLCanvasElement, perch: HTMLCanvas
   let height = 0;
   let frame = 0;
   let timer = 0;
+  let scrollTimer = 0;
   let animationStart = 0;
   let elapsed = 0;
   let currentGround = 0;
@@ -160,9 +171,17 @@ export async function mountSitePets(canvas: HTMLCanvasElement, perch: HTMLCanvas
   let lane = .5;
   let acts = 0;
   let resting = false;
+  let sleepUntil = 0;
   let restPhoto: Element | undefined;
 
   const clampGround = (y: number) => Math.min(height - 20, Math.max(133, y));
+  const outOfView = (y: number) => y - scrollY < 50 || y - scrollY > height + 90;
+
+  function groundAt(time: number) {
+    const travel = Math.min(1, time / 1550);
+    const approach = travel * travel * (3 - 2 * travel);
+    return startGround + (destinationGround - startGround) * approach;
+  }
 
   function chooseGround() {
     const available = Math.max(1, height - 157);
@@ -171,7 +190,7 @@ export async function mountSitePets(canvas: HTMLCanvasElement, perch: HTMLCanvas
     const candidate = ledges.length && Math.random() > .45
       ? ledges[Math.floor(Math.random() * ledges.length)]
       : 133 + Math.random() * available;
-    return clampGround(Math.abs(candidate - lastStopHeight) >= available * .2 ? candidate : 133 + ((candidate - 133 + available * .5) % available));
+    return scrollY + clampGround(Math.abs(candidate - lastStopHeight) >= available * .2 ? candidate : 133 + ((candidate - 133 + available * .5) % available));
   }
 
   function draw(scene?: Scene, time = 0) {
@@ -180,8 +199,8 @@ export async function mountSitePets(canvas: HTMLCanvasElement, perch: HTMLCanvas
     if (!scene && !motion.matches) return;
     ctx.globalAlpha = scene ? Math.min(1, time / 170, (end - time) / 200) : 1;
 
-    const catWidth = width < 480 ? 76 : 93;
-    const dogWidth = catWidth + 8;
+    const catWidth = width < 480 ? 84 : 104;
+    const dogWidth = catWidth + 9;
     const span = Math.min(width - dogWidth - 14, width * .62, 630);
     const left = dogWidth / 2 + Math.max(0, width - span - dogWidth) * lane;
     const right = left + span;
@@ -196,10 +215,7 @@ export async function mountSitePets(canvas: HTMLCanvasElement, perch: HTMLCanvas
 
     const cat = sample(scene?.cat ?? [catHome], time, spread);
     const dog = sample(scene?.dog ?? [dogHome], time, spread);
-    const travel = Math.min(1, time / 1550);
-    const approach = travel * travel * (3 - 2 * travel);
-    let ground = scene ? startGround + (destinationGround - startGround) * approach : currentGround;
-    ground = clampGround(ground);
+    const ground = (scene ? groundAt(time) : currentGround) - scrollY;
 
     // Lower feet draw later, so a pet can disappear behind another pet or the box.
     const layers = [
@@ -229,10 +245,10 @@ export async function mountSitePets(canvas: HTMLCanvasElement, perch: HTMLCanvas
     if (photo && (photo.bottom < 90 || photo.bottom > height + 24)) return;
 
     const surface = photo ? perchCtx : ctx;
-    const y = photo ? photo.bottom - 5 : currentGround;
+    const y = photo ? photo.bottom - 5 : currentGround - scrollY;
     const left = photo ? photo.left + photo.width * .27 : width * .27;
     const right = photo ? photo.left + photo.width * .73 : width * .73;
-    const restWidth = Math.min(width < 480 ? 86 : 108, photo ? photo.width * .44 : Infinity);
+    const restWidth = Math.min(width < 480 ? 95 : 119, photo ? photo.width * .44 : Infinity);
 
     surface.save();
     surface.globalAlpha = 1;
@@ -254,7 +270,7 @@ export async function mountSitePets(canvas: HTMLCanvasElement, perch: HTMLCanvas
     canvas.height = perch.height = Math.round(height * density);
     ctx?.setTransform(density, 0, 0, density, 0, 0);
     perchCtx?.setTransform(density, 0, 0, density, 0, 0);
-    currentGround = clampGround(currentGround || height - 20);
+    if (!currentGround) currentGround = scrollY + height - 20;
     if (resting) drawRest();
     else draw(active, elapsed);
   }
@@ -267,34 +283,56 @@ export async function mountSitePets(canvas: HTMLCanvasElement, perch: HTMLCanvas
 
   function play() {
     if (motion.matches || document.hidden) return;
+    if (resting && Date.now() < sleepUntil) {
+      schedule(Math.max(0, sleepUntil - Date.now()));
+      return;
+    }
+    if (restPhoto?.getBoundingClientRect().width) currentGround = restPhoto.getBoundingClientRect().bottom + scrollY;
     resting = false;
     restPhoto = undefined;
     perchCtx?.clearRect(0, 0, width, height);
+    if (outOfView(currentGround)) {
+      returnToView(currentGround);
+      return;
+    }
     const scene = scenes[nextScene];
     nextScene = (nextScene + 1 + Math.floor(Math.random() * (scenes.length - 1))) % scenes.length;
+    begin(scene, currentGround);
+  }
+
+  function begin(scene: Scene, from: number) {
+    window.clearTimeout(timer);
+    cancelAnimationFrame(frame);
     active = scene;
     canvas.dataset.scene = scene.name;
-    startGround = currentGround;
+    startGround = from;
     destinationGround = chooseGround();
-    lastStopHeight = destinationGround;
+    lastStopHeight = destinationGround - scrollY;
     lane = .16 + Math.random() * .68;
+    elapsed = 0;
     animationStart = performance.now();
     frame = requestAnimationFrame(tick);
   }
 
+  function returnToView(previousGround: number) {
+    const above = previousGround < scrollY + 50;
+    begin(returnScene, scrollY + (above ? 18 : height + 72));
+  }
+
   function tick(now: number) {
     if (!active) return;
-    elapsed = Math.max(0, now - animationStart);
+    elapsed = Math.max(0, now - animationStart) / pace;
     if (elapsed >= end) {
       currentGround = destinationGround;
       stop();
       acts++;
       if (acts % 3 === 1) {
         resting = true;
+        sleepUntil = Date.now() + napLength;
         restPhoto = choosePhoto();
         canvas.dataset.scene = 'rest';
         drawRest();
-        schedule(5600 + Math.random() * 4800);
+        schedule(napLength);
       } else {
         schedule(6700 + Math.random() * 4900);
       }
@@ -313,18 +351,37 @@ export async function mountSitePets(canvas: HTMLCanvasElement, perch: HTMLCanvas
     draw();
   }
 
+  function onScroll() {
+    if (resting) {
+      drawRest();
+      return;
+    }
+    if (motion.matches) {
+      draw();
+      return;
+    }
+    window.clearTimeout(scrollTimer);
+    scrollTimer = window.setTimeout(() => {
+      if (resting || motion.matches || document.hidden) return;
+      const lastGround = active ? groundAt(elapsed) : currentGround;
+      if (outOfView(lastGround)) returnToView(lastGround);
+    }, 160);
+  }
+
   function sync() {
-    currentGround = height - 20;
-    resting = false;
-    restPhoto = undefined;
-    perchCtx?.clearRect(0, 0, width, height);
-    stop();
-    schedule(1100);
+    if (active) currentGround = groundAt(elapsed);
+    if (resting) {
+      drawRest();
+      schedule(Math.max(0, sleepUntil - Date.now()));
+    } else {
+      stop();
+      schedule(1100);
+    }
   }
 
   resize();
   addEventListener('resize', resize, { passive: true });
-  addEventListener('scroll', () => { if (resting && restPhoto) drawRest(); }, { passive: true });
+  addEventListener('scroll', onScroll, { passive: true });
   document.addEventListener('visibilitychange', sync);
   motion.addEventListener('change', sync);
   schedule(900);
