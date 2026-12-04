@@ -1,71 +1,19 @@
----
-import { Image } from 'astro:assets';
-import cat from '../assets/cartoon/tabby-cat.webp';
-import dog from '../assets/cartoon/caramel-dog.webp';
----
-
-<div class="pets" data-site-pets aria-hidden="true">
-  <Image class="cat" src={cat} alt="" width={108} />
-  <Image class="dog" src={dog} alt="" width={108} />
-</div>
+<canvas class="pets" data-site-pets aria-hidden="true"></canvas>
 
 <script>
-  const pets = document.querySelector<HTMLElement>('[data-site-pets]');
+  import { mountSitePets } from '../scripts/site-pets';
 
-  if (pets) {
-    const sprites = [
-      { image: pets.querySelector<HTMLImageElement>('.cat')!, direction: 1 },
-      { image: pets.querySelector<HTMLImageElement>('.dog')!, direction: -1 },
-    ];
-    const preference = matchMedia('(prefers-reduced-motion: reduce)');
-    let lastWalk = 0;
-    let settled: number | undefined;
-
-    function walk() {
-      if (preference.matches || document.hidden || Date.now() - lastWalk < 12000) return;
-      lastWalk = Date.now();
-
-      for (const { image, direction } of sprites) {
-        const distance = direction * Math.min(innerWidth * .23, 155) * (.45 + Math.random() * .55);
-        const pose = (progress: number, lift: number, facing: number) =>
-          ({ transform: `translate(${distance * progress}px, ${lift}px) scaleX(${facing})` });
-
-        image.animate([
-          { ...pose(0, 0, direction), offset: 0 },
-          { ...pose(.25, -4, direction), offset: .13 },
-          { ...pose(.5, 0, direction), offset: .25 },
-          { ...pose(.75, -5, direction), offset: .38 },
-          { ...pose(1, 0, direction), offset: .5 },
-          { ...pose(1, 0, -direction), offset: .58 },
-          { ...pose(.64, -4, -direction), offset: .71 },
-          { ...pose(.34, 0, -direction), offset: .83 },
-          { ...pose(0, 0, -direction), offset: .97 },
-          { ...pose(0, 0, direction), offset: 1 },
-        ], { duration: 2550 + Math.random() * 950, delay: Math.random() * 600, easing: 'linear' });
-      }
-    }
-
-    addEventListener('load', walk, { once: true });
-    addEventListener('scroll', () => {
-      clearTimeout(settled);
-      settled = window.setTimeout(walk, 330);
-    }, { passive: true });
-    preference.addEventListener('change', () => {
-      if (preference.matches) sprites.forEach(({ image }) => image.getAnimations().forEach((animation) => animation.cancel()));
-    });
-  }
+  const canvas = document.querySelector<HTMLCanvasElement>('[data-site-pets]');
+  if (canvas) mountSitePets(canvas);
 </script>
 
 <style>
-  .pets { pointer-events: none; }
-  .pets img {
+  .pets {
     position: fixed;
     z-index: 8;
-    bottom: max(7px, env(safe-area-inset-bottom));
-    width: clamp(35px, 4vw, 56px);
-    height: auto;
-    filter: drop-shadow(0 2px 2px #080f1170);
+    inset: auto 0 max(4px, env(safe-area-inset-bottom));
+    width: 100%;
+    height: 105px;
+    pointer-events: none;
   }
-  .cat { left: max(6px, env(safe-area-inset-left)); }
-  .dog { right: max(6px, env(safe-area-inset-right)); transform: scaleX(-1); }
 </style>
