@@ -84,7 +84,7 @@ test.describe('about', () => {
   });
 
   test('the four lines and their photos are on the page, no interaction needed', async ({ page }) => {
-    for (const [id, shots] of Object.entries({ athlete: 3, stoic: 1, warrior: 3, poet: 1 })) {
+    for (const [id, shots] of Object.entries({ athlete: 2, stoic: 1, warrior: 3, poet: 1 })) {
       const line = page.locator(`#l-${id}`);
       await line.scrollIntoViewIfNeeded();
       await expect(line).toBeVisible();

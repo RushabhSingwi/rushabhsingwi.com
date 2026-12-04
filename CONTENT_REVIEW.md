@@ -61,7 +61,7 @@ The red-pencil notes are the site’s personality, and they’re mine until you 
 | `ravix-cafe` | A café interior; cropped so no customers are in frame. Café not named. |
 | `mountain` | Opens scene 02 and is still the **OG image** (`npm run icons`). |
 
-**Added to the animation branch:** The selected `CD50AC9E…png` appears on About with an AI-generated caption. `IMG_0717.HEIC` appears on Work with both screens blurred. The night waveboard clip appears under Athlete.
+**Added to the animation branch:** The selected `CD50AC9E…png` appears on About. Rushabh confirmed the portrait is real and its background was edited with AI. `IMG_0717.HEIC` appears on Work with both screens blurred.
 
 **Deliberately not used:**
 

@@ -3,7 +3,7 @@
  * Prepares website media from the private originals in raw pics/ (private, git-ignored).
  *
  *   npm run media
- *   npm run media -- generated-portrait night-desk night-waveboard
+ *   npm run media -- about-portrait night-desk
  *
  * - Reads ONLY the files listed in MANIFEST below (never the whole folder).
  * - HEIC/HEIF are decoded with macOS `sips` (sharp's prebuilt libheif has no HEVC).
@@ -39,7 +39,7 @@ const MANIFEST = [
   ['motion_photo_2173165617765568261.jpg', 'misty-rock-wide', 1200],
   ['IMG_6224.HEIC', 'hill', 2000],
   ['IMG_0860-1.jpg', 'bangkok', 1200],
-  ['CD50AC9E-B621-4191-B44B-04D86BE0D7C4.png', 'generated-portrait', 1000],
+  ['CD50AC9E-B621-4191-B44B-04D86BE0D7C4.png', 'about-portrait', 1000],
   ['IMG_0717.HEIC', 'night-desk', 1280],
   ['IMG_20240812_005315_907.jpg', 'mural', 1200],
   ['1000182363.webp', 'gym-story', 1600],
@@ -65,12 +65,11 @@ const MANIFEST = [
 /**
  * Silent loops. `crop` is ffmpeg crop on the upright frame (iw/ih expressions); `w` is the output width.
  * `webm: false` ships MP4 only (when VP9 comes out larger, e.g. sea spray).
- * ffmpeg auto-applies the phone's rotation flag; `vf` overrides for sources stored sideways without one.
+ * ffmpeg auto-applies the phone's rotation flag.
  */
 const VIDEOS = [
   // Waveboard + basketball + phone, indoors. 12.0–15.2 s is the stretch with nothing personal on the walls.
   { src: '3e8d6292-a911-4301-941d-7d67eb79fb36.mov', slug: 'balance', start: 12.0, duration: 3.2, crop: 'iw:iw*5/4:0:(ih-iw*5/4)*0.55', w: 480, crf: 29, posterAt: 1.5 },
-  { src: '20240328_232223.mp4', slug: 'night-waveboard', start: 11.2, duration: 4.6, vf: 'transpose=1', w: 540, crf: 29, posterAt: 1.4 },
   // Pull-ups. A narrow strip around him only: the people watching are outside the crop.
   { src: 'IMG_2658.MOV', slug: 'pullups', start: 6.0, duration: 3.6, crop: 'iw*0.46:ih*0.84:iw*0.27:ih*0.04', w: 400, crf: 31, posterAt: 1.2 },
   // Beach push-ups, 15 Dec 2024.
@@ -132,7 +131,7 @@ try {
     const vsrc = join(RAW, v.src);
     if (!existsSync(vsrc)) { console.warn(`skip (missing): ${v.src}`); continue; }
     const base = join(VIDEO_OUT, v.slug);
-    const vf = [v.vf, v.crop && `crop=${v.crop}`, `scale=${v.w}:-2`, 'fps=30'].filter(Boolean).join(',');
+    const vf = [v.crop && `crop=${v.crop}`, `scale=${v.w}:-2`, 'fps=30'].filter(Boolean).join(',');
     const common = ['-y', '-v', 'error', '-ss', String(v.start), '-t', String(v.duration), '-i', vsrc, '-an', '-map_metadata', '-1', '-vf', vf];
     execFileSync('ffmpeg', [...common, '-c:v', 'libx264', '-profile:v', 'main', '-crf', String(v.crf ?? 27), '-preset', 'slow', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', `${base}.mp4`]);
     if (v.webm !== false) execFileSync('ffmpeg', [...common, '-c:v', 'libvpx-vp9', '-crf', String((v.crf ?? 27) + 13), '-b:v', '0', '-row-mt', '1', `${base}.webm`]);

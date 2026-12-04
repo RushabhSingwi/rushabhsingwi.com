@@ -13,8 +13,7 @@ import { pages } from '../content/story';
     <header class="page wrap">
       <h1>About me</h1>
       <figure class="shot portrait">
-        <Photo photo={photos.generatedPortrait} widths={[300, 480, 720]} sizes="(min-width: 760px) 340px, 60vw" />
-        <figcaption class="mono">AI-generated portrait</figcaption>
+        <Photo photo={photos.portrait} widths={[400, 640, 800, 1000]} sizes="(min-width: 1100px) 460px, (min-width: 760px) 42vw, 90vw" />
       </figure>
     </header>
     <Goal />
@@ -24,11 +23,11 @@ import { pages } from '../content/story';
 </Base>
 
 <style>
-  .page { display: grid; grid-template-columns: minmax(0, 1fr) minmax(150px, 340px); gap: clamp(20px, 5vw, 76px); align-items: center; padding-top: clamp(32px, 6vw, 88px); }
+  .page { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, min(42%, 460px)); gap: clamp(20px, 5vw, 76px); align-items: center; padding-top: clamp(32px, 6vw, 88px); }
   h1 { font-size: var(--t-name); line-height: .86; letter-spacing: -0.05em; font-stretch: 80%; }
   .portrait :global(img) { aspect-ratio: 1; object-fit: cover; border-radius: 3px; }
   @media (max-width: 759px) {
     .page { grid-template-columns: minmax(0, 1fr); }
-    .portrait { width: min(62%, 300px); }
+    .portrait { width: min(100%, 420px); }
   }
 </style>

@@ -4,7 +4,7 @@
  */
 import { photos, type Photo } from './photos';
 
-export type Shot = { photo?: Photo; video?: 'pullups' | 'pushups' | 'nightWaveboard'; caption: string };
+export type Shot = { photo?: Photo; video?: 'pullups' | 'pushups'; caption: string };
 export type Chapter = {
   id: 'athlete' | 'stoic' | 'warrior' | 'poet';
   lead: string;
@@ -44,7 +44,6 @@ export const chapters: Chapter[] = [
     shots: [
       { video: 'pushups', caption: 'Push-ups at the water’s edge' },
       { video: 'pullups', caption: 'Pull-ups' },
-      { video: 'nightWaveboard', caption: 'Waveboarding at night' },
     ],
   },
   {

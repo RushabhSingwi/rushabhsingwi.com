@@ -36,11 +36,8 @@ const scenes: Scene[] = [
   },
 ];
 
-const ink = '#422b2a';
-const FUR = {
-  cat: { light: '#f5cd9a', dark: '#bc8251', cream: '#fff0cf', marking: '#b47d50', ear: '#e79791', nose: '#d7777c' },
-  dog: { light: '#df9a55', dark: '#94572f', cream: '#ffe4b3', marking: '#91502e', ear: '#b96b58', nose: '#392428' },
-};
+const frameWidth = 144;
+const frameHeight = 112;
 
 function sample(track: Beat[], time: number, spread: (x: number) => number): Actor {
   const index = track.findIndex(([at]) => at > time);
@@ -59,145 +56,34 @@ function oval(ctx: CanvasRenderingContext2D, x: number, y: number, rx: number, r
   if (outline) ctx.stroke();
 }
 
-function shade(ctx: CanvasRenderingContext2D, top: number, bottom: number, light: string, dark: string) {
-  const gradient = ctx.createLinearGradient(0, top, 0, bottom);
-  gradient.addColorStop(0, light);
-  gradient.addColorStop(1, dark);
-  return gradient;
-}
-
-function drawPet(ctx: CanvasRenderingContext2D, actor: Actor, species: keyof typeof FUR, ground: number, time: number, scale: number) {
-  const fur = FUR[species];
-  const cat = species === 'cat';
+function drawPet(
+  ctx: CanvasRenderingContext2D,
+  actor: Actor,
+  sheet: HTMLImageElement,
+  ground: number,
+  time: number,
+  width: number,
+) {
   const running = actor.pose === 'run';
   const moving = running || actor.pose === 'walk';
-  const eating = actor.pose === 'eat';
-  const low = actor.pose === 'crouch' || eating;
-  const cycle = time * (running ? .025 : .016);
-  const bounce = moving ? Math.abs(Math.sin(cycle)) * (running ? 4 : 2) : 0;
-  const lowering = low ? 6 : 0;
-  const bite = eating ? Math.max(0, Math.sin(time * .016)) * 4 : 0;
+  const phase = time / (running ? 98 : 150);
+  const frame = actor.pose === 'eat' ? 3 : actor.pose === 'crouch' ? 2 : moving ? Math.floor(phase) % 2 : 0;
+  const height = width * frameHeight / frameWidth;
+  const bob = moving ? Math.sin(phase * Math.PI) ** 2 * (running ? 7 : 3) : 0;
+  const bite = actor.pose === 'eat' ? Math.sin(time / 93) * 1.5 : 0;
+  const foot = 5 * width / frameWidth;
 
   ctx.save();
   ctx.translate(actor.x, ground + actor.depth);
-  ctx.scale(scale * actor.facing, scale);
-  ctx.lineJoin = 'round';
-  ctx.lineCap = 'round';
-  ctx.lineWidth = 1.45;
-  ctx.strokeStyle = ink;
-  oval(ctx, -1, 0, 27 - bounce, 3.3, '#0b12165c', false);
-
-  const legs = (far: boolean) => {
-    for (const hip of [-13, 11]) {
-      const phase = cycle + ((hip < 0) === far ? Math.PI : 0);
-      const stride = moving ? Math.sin(phase) * (running ? 10 : 5) : (far ? 3 : 0);
-      const lift = moving ? Math.max(0, Math.cos(phase)) * (running ? 8 : 4) : 0;
-      const pawX = hip + stride;
-      const pawY = -2 - lift;
-      ctx.beginPath();
-      ctx.moveTo(hip + (far ? 3 : 0), -15 + lowering - bounce);
-      ctx.quadraticCurveTo(hip + stride * .25, pawY - 7, pawX, pawY);
-      ctx.strokeStyle = ink;
-      ctx.lineWidth = 6;
-      ctx.stroke();
-      ctx.strokeStyle = far ? fur.dark : fur.light;
-      ctx.lineWidth = 3.75;
-      ctx.stroke();
-      ctx.strokeStyle = ink;
-      ctx.lineWidth = 1.1;
-      oval(ctx, pawX + 1, pawY, 3.6, 2.1, far ? fur.dark : fur.cream);
-    }
-  };
-
-  legs(true);
-  ctx.save();
-  ctx.translate(0, lowering - bounce);
-  const tail = Math.sin(time * (cat ? .007 : .014)) * (cat ? 5 : 8);
-  ctx.beginPath();
-  ctx.moveTo(-17, -19);
-  ctx.bezierCurveTo(-27, -20, -36, -26, -35, -37 + tail);
-  ctx.bezierCurveTo(-34, -45 + tail, -27, -42 + tail, -28, -37 + tail);
-  ctx.strokeStyle = ink;
-  ctx.lineWidth = cat ? 5 : 7;
-  ctx.stroke();
-  ctx.strokeStyle = fur.light;
-  ctx.lineWidth -= 2;
-  ctx.stroke();
-  ctx.strokeStyle = ink;
-  ctx.lineWidth = 1.45;
-  oval(ctx, -2, -19, 20, cat ? 10 : 12, shade(ctx, -31, -9, fur.light, fur.dark));
-  oval(ctx, 10, -18, 8, 8, fur.cream, false);
-  if (cat) {
-    ctx.strokeStyle = fur.marking;
-    [-12, -7, -2].forEach(x => {
-      ctx.beginPath();
-      ctx.moveTo(x, -27);
-      ctx.quadraticCurveTo(x + 3, -24, x + 2, -22);
-      ctx.stroke();
-    });
-  }
-  ctx.restore();
-  legs(false);
-
-  ctx.strokeStyle = ink;
-  ctx.lineWidth = 1.35;
-  ctx.save();
-  ctx.translate(cat ? 17 : 18, -28 + lowering - bounce + (eating ? 9 + bite : 0));
-  if (low) ctx.rotate(eating ? .27 : .1);
-
-  if (cat) {
-    for (const [x, turn] of [[-8, -1], [5, 1]]) {
-      ctx.save();
-      ctx.translate(x, -4);
-      ctx.scale(turn, 1);
-      ctx.beginPath();
-      ctx.moveTo(-6, 1);
-      ctx.quadraticCurveTo(-3, -8, 4, -16);
-      ctx.quadraticCurveTo(7, -10, 6, 2);
-      ctx.closePath();
-      ctx.fillStyle = fur.light;
-      ctx.fill();
-      ctx.stroke();
-      ctx.beginPath();
-      ctx.moveTo(-3, -2);
-      ctx.lineTo(4, -12);
-      ctx.lineTo(4, -1);
-      ctx.fillStyle = fur.ear;
-      ctx.fill();
-      ctx.restore();
-    }
-  }
-
-  oval(ctx, 0, 0, cat ? 13 : 12, cat ? 10 : 11, shade(ctx, -10, 10, fur.light, fur.dark));
-  if (!cat) {
-    ctx.save();
-    ctx.translate(-8, -3);
-    ctx.rotate(.29 + Math.sin(cycle) * (moving ? .23 : .06));
-    oval(ctx, -2, 4, 5, 10, fur.marking);
-    ctx.restore();
-  }
-  oval(ctx, cat ? 5 : 9, 5, cat ? 8 : 9, cat ? 5 : 6, fur.cream, false);
-  const blink = time % (cat ? 2460 : 2810) > (cat ? 2370 : 2720);
-  const eye = blink || eating ? .55 : 2.8;
-  oval(ctx, 5, -.8, 1.95, eye, '#312631', false);
-  if (cat) {
-    oval(ctx, -4, -.5, 1.8, eye, '#312631', false);
-    if (!blink && !eating) oval(ctx, -4.55, -1.6, .58, .72, '#fff3d7', false);
-  }
-  if (!blink && !eating) oval(ctx, 4.4, -1.9, .6, .75, '#fff8da', false);
-  oval(ctx, cat ? 10 : 15, 4, cat ? 2.05 : 3.4, cat ? 1.5 : 2.45, fur.nose, false);
-  if (eating) oval(ctx, cat ? 9 : 14, 7 + bite * .2, 2, 1 + bite * .3, ink, false);
-  if (cat) {
-    ctx.strokeStyle = '#956b59';
-    ctx.lineWidth = .65;
-    for (const angle of [-1, 1]) {
-      ctx.beginPath();
-      ctx.moveTo(10, 6);
-      ctx.lineTo(17, 6 + angle * 2.4);
-      ctx.stroke();
-    }
-  }
-  ctx.restore();
+  oval(ctx, 0, -1, width * .34 - bob, 2.7, '#15101c58', false);
+  ctx.scale(actor.facing, 1);
+  ctx.translate(0, -bob + bite);
+  if (running) ctx.rotate(-.08);
+  ctx.drawImage(
+    sheet,
+    frame * frameWidth, 0, frameWidth, frameHeight,
+    -width / 2, -height + foot, width, height,
+  );
   ctx.restore();
 }
 
@@ -239,32 +125,62 @@ function drawBowl(ctx: CanvasRenderingContext2D, x: number, y: number, time: num
   ctx.restore();
 }
 
-export function mountSitePets(canvas: HTMLCanvasElement) {
+export async function mountSitePets(canvas: HTMLCanvasElement) {
   const ctx = canvas.getContext('2d');
-  if (!ctx) return;
+  const { cat: catSource, dog: dogSource } = canvas.dataset;
+  if (!ctx || !catSource || !dogSource) return;
+
+  const catSheet = new Image();
+  const dogSheet = new Image();
+  catSheet.src = catSource;
+  dogSheet.src = dogSource;
+  try {
+    await Promise.all([catSheet.decode(), dogSheet.decode()]);
+  } catch {
+    return;
+  }
 
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   let width = 0;
   let height = 0;
   let frame = 0;
   let timer = 0;
-  let sceneIndex = location.pathname.startsWith('/work') ? 2 : location.pathname.startsWith('/about') ? 1 : 0;
-  let active: Scene | undefined;
+  let animationStart = 0;
   let elapsed = 0;
+  let currentGround = 0;
+  let startGround = 0;
+  let destinationGround = 0;
+  let nextScene = location.pathname.startsWith('/work') ? 2 : location.pathname.startsWith('/about') ? 1 : 0;
+  let active: Scene | undefined;
+  let lastStopHeight = -1;
+
+  const clampGround = (y: number) => Math.min(height - 20, Math.max(133, y));
+
+  function chooseGround() {
+    const available = Math.max(1, height - 157);
+    const choices = Array.from(document.querySelectorAll('main figure, main .doors'));
+    const ledges = choices.map(node => node.getBoundingClientRect().bottom).filter(y => y > 133 && y < height - 24);
+    const candidate = ledges.length && Math.random() > .45
+      ? ledges[Math.floor(Math.random() * ledges.length)]
+      : 133 + Math.random() * available;
+    return clampGround(Math.abs(candidate - lastStopHeight) >= available * .2 ? candidate : 133 + ((candidate - 133 + available * .5) % available));
+  }
 
   function draw(scene?: Scene, time = 0) {
     if (!ctx) return;
     ctx.clearRect(0, 0, width, height);
-    const ground = height - 9;
-    const scale = width < 480 ? .83 : 1.12;
-    const span = Math.min(width - 80, 940);
-    const edge = (width - span) / 2;
-    const left = edge;
-    const right = edge + span;
+    if (!scene && !motion.matches) return;
+    ctx.globalAlpha = scene ? Math.min(1, time / 170, (end - time) / 200) : 1;
+
+    const catWidth = width < 480 ? 67 : 80;
+    const dogWidth = catWidth + 8;
+    const span = Math.min(width - dogWidth - 14, 1100);
+    const left = (width - span) / 2;
+    const right = left + span;
     const middle = width / 2;
     const spread = (x: number) => {
-      if (scene?.prop !== 'bowl') return edge + x * span;
-      const near = 37 * scale;
+      if (scene?.prop !== 'bowl') return left + x * span;
+      const near = dogWidth * .41;
       if (x < .44) return left + (middle - near - left) * x / .44;
       if (x > .56) return middle + near + (right - middle - near) * (x - .56) / .44;
       return middle + near * (x - .5) / .06;
@@ -272,9 +188,16 @@ export function mountSitePets(canvas: HTMLCanvasElement) {
 
     const cat = sample(scene?.cat ?? [catHome], time, spread);
     const dog = sample(scene?.dog ?? [dogHome], time, spread);
+    const travel = Math.min(1, time / 1550);
+    const approach = travel * travel * (3 - 2 * travel);
+    let ground = scene ? startGround + (destinationGround - startGround) * approach : currentGround;
+    if (scene?.name === 'chase') ground -= Math.sin(time / end * Math.PI * 2) * Math.min(68, height * .15);
+    ground = clampGround(ground);
+
+    // Lower feet draw later, so a pet can disappear behind another pet or the box.
     const layers = [
-      { depth: cat.depth, paint: () => drawPet(ctx, cat, 'cat', ground, time, scale) },
-      { depth: dog.depth, paint: () => drawPet(ctx, dog, 'dog', ground, time, scale) },
+      { depth: cat.depth, paint: () => drawPet(ctx, cat, catSheet, ground, time, catWidth) },
+      { depth: dog.depth, paint: () => drawPet(ctx, dog, dogSheet, ground, time, dogWidth) },
     ];
 
     if (scene?.prop === 'box') layers.push({ depth: 0, paint: () => drawBox(ctx, spread(.62), ground) });
@@ -285,10 +208,11 @@ export function mountSitePets(canvas: HTMLCanvasElement) {
   function resize() {
     width = canvas.clientWidth;
     height = canvas.clientHeight;
-    const density = Math.min(devicePixelRatio, 2);
+    const density = Math.min(devicePixelRatio, 1.5);
     canvas.width = Math.round(width * density);
     canvas.height = Math.round(height * density);
     ctx?.setTransform(density, 0, 0, density, 0, 0);
+    currentGround = clampGround(currentGround || height - 20);
     draw(active, elapsed);
   }
 
@@ -300,22 +224,27 @@ export function mountSitePets(canvas: HTMLCanvasElement) {
 
   function play() {
     if (motion.matches || document.hidden) return;
-    const scene = scenes[sceneIndex];
-    sceneIndex = (sceneIndex + 1) % scenes.length;
+    const scene = scenes[nextScene];
+    nextScene = (nextScene + 1 + Math.floor(Math.random() * (scenes.length - 1))) % scenes.length;
     active = scene;
     canvas.dataset.scene = scene.name;
-    const start = performance.now();
+    startGround = currentGround;
+    destinationGround = chooseGround();
+    lastStopHeight = destinationGround;
+    animationStart = performance.now();
+    frame = requestAnimationFrame(tick);
+  }
 
-    function tick(now: number) {
-      elapsed = Math.max(0, now - start);
-      if (elapsed >= end) {
-        stop();
-        schedule(11000 + Math.random() * 9000);
-        return;
-      }
-      draw(scene, elapsed);
-      frame = requestAnimationFrame(tick);
+  function tick(now: number) {
+    if (!active) return;
+    elapsed = Math.max(0, now - animationStart);
+    if (elapsed >= end) {
+      currentGround = destinationGround;
+      stop();
+      schedule(9000 + Math.random() * 8500);
+      return;
     }
+    draw(active, elapsed);
     frame = requestAnimationFrame(tick);
   }
 
@@ -329,6 +258,7 @@ export function mountSitePets(canvas: HTMLCanvasElement) {
   }
 
   function sync() {
+    currentGround = height - 20;
     stop();
     schedule(1100);
   }
