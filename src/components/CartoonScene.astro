@@ -1,0 +1,165 @@
+---
+import { Image } from 'astro:assets';
+import Loop from './Loop.astro';
+import room from '../assets/cartoon/living-room.webp';
+import rider from '../assets/cartoon/waveboard-rider.webp';
+import { video } from '../content/photos';
+---
+
+<figure class="sequence" data-cartoon-scene>
+  <div class="screen">
+    <div class="cartoon" id="opening-cartoon">
+      <Image class="room" src={room} alt="A hand-drawn living room with crocheted sofa covers and a brick-red pouf in warm afternoon light." widths={[420, 640, 900, 1200]} sizes="(min-width: 900px) 53vw, 92vw" loading="eager" fetchpriority="high" />
+      <div class="glide">
+        <span class="shadow" aria-hidden="true"></span>
+        <div class="pose">
+          <Image class="rider" src={rider} alt="Cartoon Rushabh balancing on a waveboard while looking at his phone and spinning a basketball." widths={[200, 352]} sizes="(min-width: 900px) 160px, 105px" loading="eager" />
+          <span class="basketball" aria-hidden="true"></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="original" id="opening-original" hidden>
+      <Loop {...video.balance} keepPlaying />
+    </div>
+  </div>
+  <div class="controls mono" hidden>
+    <button type="button" data-scene-toggle aria-controls="opening-cartoon opening-original" aria-pressed="false">Original clip</button>
+    <button type="button" data-motion-toggle aria-controls="opening-cartoon">Pause cartoon</button>
+  </div>
+</figure>
+
+<script>
+  const scene = document.querySelector<HTMLElement>('[data-cartoon-scene]');
+
+  if (scene) {
+    const cartoon = scene.querySelector<HTMLElement>('.cartoon')!;
+    const original = scene.querySelector<HTMLElement>('.original')!;
+    const controls = scene.querySelector<HTMLElement>('.controls')!;
+    const sceneToggle = scene.querySelector<HTMLButtonElement>('[data-scene-toggle]')!;
+    const motionToggle = scene.querySelector<HTMLButtonElement>('[data-motion-toggle]')!;
+    const preference = matchMedia('(prefers-reduced-motion: reduce)');
+    let paused = preference.matches;
+
+    const updateMotion = () => {
+      scene.toggleAttribute('data-paused', paused || cartoon.hasAttribute('hidden'));
+      motionToggle.textContent = paused ? 'Play cartoon' : 'Pause cartoon';
+    };
+
+    controls.hidden = false;
+    updateMotion();
+    scene.setAttribute('data-motion-ready', '');
+
+    sceneToggle.addEventListener('click', () => {
+      const showOriginal = original.hasAttribute('hidden');
+      original.hidden = !showOriginal;
+      cartoon.hidden = showOriginal;
+      motionToggle.hidden = showOriginal;
+      sceneToggle.setAttribute('aria-pressed', String(showOriginal));
+      updateMotion();
+    });
+
+    motionToggle.addEventListener('click', () => {
+      paused = !paused;
+      updateMotion();
+    });
+
+    preference.addEventListener('change', () => {
+      paused = preference.matches;
+      updateMotion();
+    });
+  }
+</script>
+
+<style>
+  .sequence {
+    position: relative;
+    margin: 0;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .screen {
+    position: relative;
+    aspect-ratio: 3 / 2;
+    overflow: hidden;
+    border: 2px solid #f5c67f;
+    border-radius: 9px;
+    box-shadow: 7px 8px 0 #091f25;
+    background: #0c272b;
+  }
+
+  .cartoon, .original { position: absolute; inset: 0; overflow: hidden; }
+  .room { width: 100%; height: 100%; object-fit: cover; object-position: 50% 58%; }
+  .original { inset: 0 auto 0 50%; width: auto; height: 100%; aspect-ratio: 4 / 5; translate: -50% 0; }
+
+  .glide {
+    position: absolute;
+    left: 47%;
+    bottom: 9%;
+    height: 76%;
+    aspect-ratio: 352 / 760;
+    translate: -50% 0;
+  }
+
+  .pose { position: relative; height: 100%; transform-origin: 52% 99%; }
+
+  .rider { position: relative; display: block; width: 100%; height: 100%; }
+
+  .shadow {
+    position: absolute;
+    inset: auto -8% -1% 13%;
+    height: 5%;
+    background: radial-gradient(ellipse, #412518a8 0%, #41251800 70%);
+    transform: rotate(-8deg);
+  }
+
+  .basketball {
+    position: absolute;
+    left: 4%;
+    top: 7%;
+    width: 25%;
+    aspect-ratio: 1;
+    border: 2px solid #321f24;
+    border-radius: 50%;
+    background:
+      radial-gradient(ellipse at 82% 54%, transparent 45%, #49291d 48% 52%, transparent 55%),
+      radial-gradient(ellipse at 19% 54%, transparent 46%, #49291d 48% 52%, transparent 54%),
+      linear-gradient(90deg, transparent 45%, #49291d 48% 52%, transparent 55%),
+      radial-gradient(circle at 35% 28%, #ffa65b, #ed652f 61%, #ae3e24);
+  }
+
+  .sequence[data-motion-ready] .glide { animation: glide 6.4s ease-in-out infinite; }
+  .sequence[data-motion-ready] .pose { animation: sway 6.4s ease-in-out infinite; }
+  .sequence[data-motion-ready] .basketball { animation: spin .87s linear infinite; }
+  .sequence[data-paused] :is(.glide, .pose, .basketball) { animation-play-state: paused; }
+
+  @keyframes glide {
+    0%, 100% { translate: -50% 0; }
+    25% { translate: 13% -2%; }
+    57% { translate: 97% 1%; }
+    79% { translate: 21% 4%; }
+  }
+
+  @keyframes sway {
+    0%, 100% { transform: rotate(-6deg); }
+    25% { transform: rotate(5deg) scaleY(.985); }
+    57% { transform: rotate(-6deg); }
+    79% { transform: rotate(6deg) scaleY(.982); }
+  }
+
+  @keyframes spin {
+    0% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-14%) rotate(180deg); }
+    100% { transform: translateY(0) rotate(360deg); }
+  }
+
+  .controls { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 10px; }
+  .controls[hidden], .controls button[hidden], .cartoon[hidden], .original[hidden] { display: none; }
+  .controls button { background: none; border: 0; min-height: 44px; padding: 0 3px; cursor: pointer; }
+  .controls button:hover, .controls button[aria-pressed="true"] { color: var(--pencil); text-decoration: underline; text-underline-offset: .25em; }
+
+  @media (max-width: 599px) {
+    .screen { aspect-ratio: 5 / 4; }
+  }
+</style>

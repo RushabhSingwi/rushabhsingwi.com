@@ -1,11 +1,9 @@
 ---
 /**
- * The cold open. His name, the four lines as the introduction, and the character beat beside them:
- * waveboard, basketball, phone, all at once, indoors. No paragraph, no job title: work has its own scene.
+ * The cold open: his name and four lines beside a cartoon adaptation of the waveboard clip.
  * Each line leads to its chapter on /about.
  */
-import Loop from './Loop.astro';
-import { video } from '../content/photos';
+import CartoonScene from './CartoonScene.astro';
 import { hero } from '../content/story';
 import { chapters } from '../content/goal';
 import { inShort } from '../content/explore';
@@ -16,11 +14,7 @@ import { inShort } from '../content/explore';
     <h1 id="name"><span>{hero.first}</span> <span>{hero.last}</span></h1>
   </div>
 
-  <figure class="shot clip">
-    <div class="media">
-      <Loop {...video.balance} eager keepPlaying />
-    </div>
-  </figure>
+  <div class="clip"><CartoonScene /></div>
 
   <p class="work-cue"><a href="/work">Building Ravix <span aria-hidden="true">→</span></a> <span class="work-detail">A shared workspace for coding agents.</span></p>
   <div class="intro">
@@ -38,79 +32,30 @@ import { inShort } from '../content/explore';
       ))}
     </dl>
   </div>
-  <span class="basketball" aria-hidden="true" hidden></span>
 
 </section>
-
-<script>
-  const hero = document.getElementById('top');
-  const clip = hero?.querySelector('video');
-  const ball = hero?.querySelector<HTMLElement>('.basketball');
-  const work = hero?.querySelector('.work-cue a');
-  const motion = matchMedia('(prefers-reduced-motion: reduce)');
-
-  if (hero && clip && ball && work && !motion.matches) {
-    let played = false;
-    clip.addEventListener('timeupdate', () => {
-      if (played || motion.matches || clip.currentTime < 1.55) return;
-      played = true;
-
-      const stage = hero.getBoundingClientRect();
-      const frame = clip.getBoundingClientRect();
-      const link = work.getBoundingClientRect();
-      if (link.bottom < 0 || link.top > innerHeight) return;
-
-      const startX = frame.left + frame.width * .29 - stage.left;
-      const startY = frame.top + frame.height * .26 - stage.top;
-      const endX = link.right - stage.left + 9;
-      const endY = link.top - stage.top - 4;
-      const at = (x: number, y: number, angle: number) => ({
-        transform: `translate(${x}px, ${y}px) rotate(${angle}deg)`,
-      });
-
-      ball.hidden = false;
-      ball.animate([
-        { ...at(startX, startY, 0), offset: 0 },
-        { ...at((startX + endX) / 2, endY + 18, -150), offset: .48 },
-        { ...at(endX + (startX - endX) * .22, endY - 26, -235), offset: .72 },
-        { ...at(endX, endY, -320), offset: 1 },
-      ], { duration: 860, easing: 'cubic-bezier(.42,0,.3,1)', fill: 'forwards' });
-    });
-    addEventListener('resize', () => { ball.hidden = true; });
-  }
-</script>
 
 <style>
   .hero {
     position: relative;
     display: grid;
-    grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
     grid-template-areas: "name clip" "work clip" "intro clip";
-    column-gap: clamp(32px, 6vw, 120px);
+    column-gap: clamp(30px, 4.5vw, 84px);
     align-content: center;
     padding-top: clamp(20px, 4vh, 48px);
     padding-bottom: clamp(64px, 9vw, 136px);
     min-height: calc(100svh - 52px);
   }
   .nameplate { grid-area: name; }
-  .clip { grid-area: clip; align-self: center; justify-self: center; width: min(85%, 390px); isolation: isolate; }
-  .clip::before {
-    content: '';
-    position: absolute;
-    z-index: -1;
-    inset: -7% -11% auto auto;
-    width: 74%;
-    aspect-ratio: 1;
-    border-radius: 50%;
-    background: repeating-linear-gradient(13deg, #f5a05420 0 1px, transparent 1px 5px), radial-gradient(circle at 23% 21%, #ffd082, #db7d45 92%);
-  }
+  .clip { grid-area: clip; align-self: center; min-width: 0; }
   .work-cue { grid-area: work; margin-top: clamp(18px, 2.5vw, 32px); max-width: 42ch; color: var(--ink-2); font-size: var(--t-small); }
   .work-cue a { color: var(--ink); text-decoration-color: var(--pencil); font-weight: 600; }
   .work-cue a span { color: var(--pencil); }
   .work-detail { display: block; }
   .intro { grid-area: intro; }
   .kicker { color: var(--muted); font-size: .8125rem; }
-  h1 { font-size: clamp(4rem, 1rem + 9.6vw, 10rem); line-height: .84; letter-spacing: -0.05em; margin-top: 18px; font-stretch: 80%; }
+  h1 { font-size: clamp(4rem, 1rem + 8.4vw, 9.5rem); line-height: .84; letter-spacing: -0.05em; margin-top: 18px; font-stretch: 80%; }
   h1 span { display: block; }
 
   .spec { margin-top: clamp(22px, 3vw, 36px); border-top: 1px solid var(--ink); padding-top: 14px; display: grid; grid-template-columns: 5.5rem 1fr; max-width: 40rem; }
@@ -128,22 +73,10 @@ import { inShort } from '../content/explore';
   .short dt { color: var(--muted); }
   .short dd { margin: 0; font-size: 1.125rem; line-height: 1.35; }
 
-  .clip .media { aspect-ratio: 4 / 5; overflow: hidden; border-radius: 47% 47% 4px 4px / 28% 28% 4px 4px; position: relative; box-shadow: 8px 9px #061e26b8; }
-  .basketball {
-    position: absolute; inset: 0 auto auto 0; width: 28px; aspect-ratio: 1; border-radius: 50%;
-    z-index: 4; pointer-events: none; border: 1px solid #743916; box-shadow: 2px 3px #061b2270;
-    background:
-      radial-gradient(ellipse at 84% 48%, transparent 48%, #592913 49% 53%, transparent 54%),
-      radial-gradient(ellipse at 16% 50%, transparent 48%, #592913 49% 53%, transparent 54%),
-      linear-gradient(90deg, transparent 46%, #592913 48% 52%, transparent 54%),
-      linear-gradient(145deg, #ffba6c, #de7442 65%, #a84326);
-  }
-
   @media (max-width: 899px) {
     .hero { grid-template-columns: 1fr; grid-template-areas: "name" "clip" "work" "intro"; min-height: 0; padding-top: 20px; }
     h1 { font-size: clamp(3.35rem, 1.5rem + 7.6vw, 6rem); }
-    .clip { margin-top: 26px; width: min(87%, 330px); }
-    .clip .media { aspect-ratio: 1; }
+    .clip { margin-top: 20px; width: min(100%, 650px); }
     .spec { margin-top: 22px; grid-template-columns: 1fr; }
     .short { margin-top: 20px; }
     .short div { grid-template-columns: 5rem 1fr; }
