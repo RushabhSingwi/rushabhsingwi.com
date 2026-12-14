@@ -20,8 +20,8 @@ export const profile = {
     'Rushabh Singwi. Body of an athlete, mind of a stoic, spirit of a warrior, heart of a poet. That’s the goal.',
 } as const;
 
-/** Short links on Cloudflare (verified 2 Dec 2026; /cal added 15 Dec 2026, its rule still to be created). */
-export const PROTECTED_ROUTES = ['/meets', '/cal', '/insta', '/li', '/x', '/gh', '/yt'] as const;
+/** Short links on Cloudflare (verified 2 Dec 2026). /cal is not one: it's built by the site (astro.config.mjs `redirects`). */
+export const PROTECTED_ROUTES = ['/meets', '/insta', '/li', '/x', '/gh', '/yt'] as const;
 
 export type Link = { label: string; href: string; short?: string; note?: string; action?: boolean; icon: 'video' | 'calendar' | 'linkedin' | 'x' | 'instagram' | 'github' | 'youtube' };
 

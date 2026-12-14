@@ -25,7 +25,7 @@ Cloudflare Pages would also work. Workers is where Cloudflare is putting new sta
 | `/x` | 302 → x.com/RushabhSingwi |
 | `/gh` | 302 → github.com/RushabhSingwi |
 | `/yt` | 302 → youtube.com/@rushabhsingwi8875 (**already exists**) |
-| `/cal` | **Not created yet.** Should 302 to `https://calendly.com/rushabh-ravi/30min` (added to the site 15 Dec 2026). |
+| `/cal` | **Not a Cloudflare rule.** The site builds `cal.html`, which forwards to `https://calendly.com/rushabh-ravi/30min` (Astro `redirects`, 15 Dec 2026). |
 
 `/linkedin` was removed from the protected list on 15 Dec 2026 (it never had a working rule; `/li` covers LinkedIn).
 
@@ -38,7 +38,7 @@ Observed behaviour:
 
 ## Protected routes
 
-The site never creates pages at `/meets /cal /insta /li /x /gh /yt`. The list lives in `src/content/profile.ts` (`PROTECTED_ROUTES`), and `npm run build` fails if a built file would collide (`scripts/check-routes.mjs`). The Playwright suite also checks each path returns 404 locally. **When you add a new short link, add it to that list too.**
+The site never creates pages at `/meets /insta /li /x /gh /yt`. The list lives in `src/content/profile.ts` (`PROTECTED_ROUTES`), and `npm run build` fails if a built file would collide (`scripts/check-routes.mjs`). The Playwright suite also checks each path returns 404 locally. **When you add a new short link, add it to that list too.**
 
 ## Steps to go live (after you approve)
 
@@ -64,7 +64,6 @@ The site never creates pages at `/meets /cal /insta /li /x /gh /yt`. The list li
 
 These are suggestions, not done:
 
-- **Create `/cal`:** Rules → Redirect Rules → new rule, hostname is in `rushabhsingwi.com`, `www.rushabhsingwi.com` and URI Path equals `/cal`, Static, 302 to `https://calendly.com/rushabh-ravi/30min`. The site's “30 min with Rushabh” button already links there.
 - **Make `www` → apex a 301** once the site is live (permanent is better for search). Keep "preserve query string" on.
 - **Consider "preserve query string" on the short links** if you ever share UTM-tagged links.
 - **Trailing slashes:** `/meets/` works. Others like `/insta/` weren't tested. Wildcard rules (`/insta*`) would cover both, but would also match `/instagram-anything`; exact matches are the safer default.

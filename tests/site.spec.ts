@@ -1,7 +1,7 @@
 import { test, expect, type Page } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 
-const PROTECTED = ['/meets', '/cal', '/insta', '/li', '/x', '/gh', '/yt'];
+const PROTECTED = ['/meets', '/insta', '/li', '/x', '/gh', '/yt'];
 const PAGES = ['/', '/about', '/work'];
 
 async function noConsoleErrors(page: Page, path: string) {
@@ -164,10 +164,12 @@ for (const path of PAGES) {
       for (const h of hrefs) {
         const u = new URL(h);
         expect(['rushabhsingwi.com', 'ravix.sh', 'www.instagram.com']).toContain(u.hostname);
-        if (u.hostname === 'rushabhsingwi.com') expect(PROTECTED).toContain(u.pathname);
+        if (u.hostname === 'rushabhsingwi.com') expect([...PROTECTED, '/cal']).toContain(u.pathname);
         if (u.hostname === 'www.instagram.com') expect(u.pathname).toBe('/rushabh_ki_rachnae/');
       }
       if (path === '/') {
+        const cal = await request.get('/cal', { maxRedirects: 0 });
+        expect(await cal.text()).toContain('https://calendly.com/rushabh-ravi/30min');
         for (const p of PROTECTED) {
           const res = await request.get(p, { maxRedirects: 0 });
           expect(res.status(), `${p} must not exist as a page`).toBe(404);
