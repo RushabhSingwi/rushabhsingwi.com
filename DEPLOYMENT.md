@@ -25,7 +25,7 @@ Cloudflare Pages would also work. Workers is where Cloudflare is putting new sta
 | `/x` | 302 → x.com/RushabhSingwi |
 | `/gh` | 302 → github.com/RushabhSingwi |
 | `/yt` | 302 → youtube.com/@rushabhsingwi8875 (**already exists**) |
-| `/cal` | **Not created yet.** Should 302 to your 30-minute booking page (added to the site 15 Dec 2026). |
+| `/cal` | **Not created yet.** Should 302 to `https://calendly.com/rushabh-ravi/30min` (added to the site 15 Dec 2026). |
 
 `/linkedin` was removed from the protected list on 15 Dec 2026 (it never had a working rule; `/li` covers LinkedIn).
 
@@ -64,7 +64,7 @@ The site never creates pages at `/meets /cal /insta /li /x /gh /yt`. The list li
 
 These are suggestions, not done:
 
-- **Create `/cal`:** Rules → Redirect Rules → new rule, URI Path equals `/cal`, 302 to the booking page. The site's “30 min with Rushabh” button already links there.
+- **Create `/cal`:** Rules → Redirect Rules → new rule, hostname is in `rushabhsingwi.com`, `www.rushabhsingwi.com` and URI Path equals `/cal`, Static, 302 to `https://calendly.com/rushabh-ravi/30min`. The site's “30 min with Rushabh” button already links there.
 - **Make `www` → apex a 301** once the site is live (permanent is better for search). Keep "preserve query string" on.
 - **Consider "preserve query string" on the short links** if you ever share UTM-tagged links.
 - **Trailing slashes:** `/meets/` works. Others like `/insta/` weren't tested. Wildcard rules (`/insta*`) would cover both, but would also match `/instagram-anything`; exact matches are the safer default.

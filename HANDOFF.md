@@ -109,7 +109,7 @@ Verified 2 Dec 2026 with read-only requests (Cloudflare nameservers; rules match
 | `/x` | x.com/RushabhSingwi |
 | `/gh` | github.com/RushabhSingwi |
 | `/yt` | youtube.com/@rushabhsingwi8875 |
-| `/cal` | 30-min booking page: **rule not created yet** (15 Dec 2026). `/linkedin` dropped from the list. |
+| `/cal` | https://calendly.com/rushabh-ravi/30min: **rule not created yet** (15 Dec 2026). `/linkedin` dropped from the list. |
 | `www.*` | 302 → apex, path and query kept |
 
 Matching is case-sensitive and exact. Short links drop query strings. The apex `/` currently returns 522, because no origin is configured. All of these paths are listed in `PROTECTED_ROUTES` (`src/content/profile.ts`), and the build fails if a page would shadow one. Go-live steps and rollback are in **`DEPLOYMENT.md`**. **Never change DNS or rules without his approval.**

@@ -5,7 +5,7 @@ Private checklist for Rushabh. Nothing here blocks the build; everything here sh
 Already approved (3 Dec 2026): the sundae captioned *27.10.26 · birthday*, the *Diwali* label on 8 Nov 2026, the public Ravix demo screenshot, and "backed by South Park Commons".
 Approved 4 Dec 2026: **rushabh@ravi.id shown publicly** in Say hello (his request), and one video call button (not separate work and personal). Note: the live `/meets` redirect still points at `meet.google.com/xph-surc-sdn`; he wants `vus-gqkt-zoj` (a Cloudflare change, his to make or approve).
 
-Added 15 Dec 2026 (his request): a “30 min with Rushabh” button in Say hello, linking to `rushabhsingwi.com/cal` (the Cloudflare rule and booking page are still to be set up).
+Added 15 Dec 2026 (his request): a “30 min with Rushabh” button in Say hello, linking to `rushabhsingwi.com/cal` (destination `https://calendly.com/rushabh-ravi/30min`; the Cloudflare rule is still to be created).
 Also approved 4 Dec 2026: the revised direction (cold open on the waveboard clip, scenes 01–04), and **IMG_1035 (him at the desk) used as is**, screens included.
 
 ## 1. Facts to confirm
