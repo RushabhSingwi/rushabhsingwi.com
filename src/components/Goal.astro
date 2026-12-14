@@ -44,7 +44,7 @@ const half = '(min-width: 900px) 31vw, 46vw';
                 <div class="media">
                   {clip
                     ? <Loop {...clip} />
-                    : sh.photo && <Photo photo={sh.photo} sizes={c.id === 'warrior' && i > 0 ? half : wide} widths={[360, 540, 720, 960, 1280, 1600]} />}
+                    : sh.photo && <Photo photo={sh.photo} sizes={c.id === 'stoic' ? '(min-width: 420px) 360px, 92vw' : c.id === 'warrior' && i > 0 ? half : wide} widths={[360, 540, 720, 960, 1280, 1600]} />}
                 </div>
                 <figcaption class="mono">{sh.caption}{taken && ` · ${taken}`}</figcaption>
               </figure>
@@ -78,7 +78,7 @@ const half = '(min-width: 900px) 31vw, 46vw';
 </section>
 
 <style>
-  .scene { padding-top: var(--scene); }
+  .scene { padding-top: var(--goal-opening-gap, var(--scene)); }
   .opening { margin-top: 20px; }
   .opening .media { aspect-ratio: 2 / 1; }
   .intro { margin-top: clamp(20px, 3vw, 40px); font-size: clamp(1.35rem, 1rem + 1vw, 2rem); max-width: 22ch; }
@@ -107,15 +107,20 @@ const half = '(min-width: 900px) 31vw, 46vw';
 
   .ch-athlete .chapter-media { grid-template-columns: minmax(0, 3.2fr) minmax(0, 1fr); }
   .ch-athlete .media { aspect-ratio: 16 / 9; }
-  .ch-athlete .shot:last-child .media { aspect-ratio: 5 / 9; }
-  .ch-athlete .shot:last-child :global(video), .ch-athlete .shot:last-child :global(.poster) { object-position: 50% 19%; }
+  .ch-athlete .shot:nth-child(n+2) .media { aspect-ratio: 5 / 9; }
+  .ch-athlete .shot:nth-child(2) :is(:global(video), :global(.poster)) { object-position: 50% 19%; }
+  .ch-stoic .shot { width: min(100%, 360px); }
+  .ch-stoic .media { aspect-ratio: 3 / 4; }
   .ch-warrior .chapter-media { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .ch-warrior .shot:first-child { grid-column: 1 / -1; }
   .ch-poet .media { aspect-ratio: 2 / 1; }
   .poem {
     padding: clamp(22px, 4vw, 52px);
-    border-top: 2px solid var(--pencil);
-    background: #ebe6dd;
+    border-top: 3px solid #db986b;
+    background: #f0d5ad;
+    color: #302238;
+    color-scheme: light;
+    box-shadow: 7px 7px #10132699;
   }
   .poem figure, .poem blockquote { margin: 0; }
   .poem blockquote {
@@ -124,10 +129,11 @@ const half = '(min-width: 900px) 31vw, 46vw';
     line-height: 1.5;
   }
   .poem blockquote span { display: block; padding-inline-start: 1em; text-indent: -1em; text-wrap: pretty; }
-  .poem figcaption { margin-top: 20px; font-size: 1.2rem; }
+  .poem figcaption { margin-top: 20px; font-size: 1.2rem; color: #763e32; }
   .poem-links { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 10px 24px; margin-top: 24px; }
   .poem-links details[open] { flex-basis: 100%; }
   .poem-links summary { cursor: pointer; }
+  .poem-links :is(summary, a):focus-visible { outline-color: #763e32; }
   .poem-links :global(img) { width: min(100%, 560px); height: auto; margin-top: 12px; }
 
   .end { display: flex; align-items: flex-start; flex-wrap: wrap; gap: 8px 28px; margin-top: clamp(96px, 13vw, 200px); }

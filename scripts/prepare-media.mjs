@@ -3,6 +3,7 @@
  * Prepares website media from the private originals in raw pics/ (private, git-ignored).
  *
  *   npm run media
+ *   npm run media -- about-portrait night-desk
  *
  * - Reads ONLY the files listed in MANIFEST below (never the whole folder).
  * - HEIC/HEIF are decoded with macOS `sips` (sharp's prebuilt libheif has no HEVC).
@@ -26,6 +27,7 @@ const ROOT = new URL('..', import.meta.url).pathname;
 const RAW = join(ROOT, 'raw pics');
 const OUT = join(ROOT, 'src/assets/photos');
 const VIDEO_OUT = join(ROOT, 'public/media');
+const selected = new Set(process.argv.slice(2));
 
 /** [source file in raw pics/, output slug, max long edge, optional crop as fractions of the upright frame] */
 const MANIFEST = [
@@ -37,6 +39,8 @@ const MANIFEST = [
   ['motion_photo_2173165617765568261.jpg', 'misty-rock-wide', 1200],
   ['IMG_6224.HEIC', 'hill', 2000],
   ['IMG_0860-1.jpg', 'bangkok', 1200],
+  ['CD50AC9E-B621-4191-B44B-04D86BE0D7C4.png', 'about-portrait', 1000],
+  ['IMG_0717.HEIC', 'night-desk', 1280],
   ['IMG_20240812_005315_907.jpg', 'mural', 1200],
   ['1000182363.webp', 'gym-story', 1600],
   ['IMG_0828.HEIC', 'sky', 2400],
@@ -61,7 +65,7 @@ const MANIFEST = [
 /**
  * Silent loops. `crop` is ffmpeg crop on the upright frame (iw/ih expressions); `w` is the output width.
  * `webm: false` ships MP4 only (when VP9 comes out larger, e.g. sea spray).
- * ffmpeg auto-applies the phone's rotation flag; `vf` overrides for sources stored sideways without one.
+ * ffmpeg auto-applies the phone's rotation flag.
  */
 const VIDEOS = [
   // Waveboard + basketball + phone, indoors. 12.0–15.2 s is the stretch with nothing personal on the walls.
@@ -76,11 +80,13 @@ mkdirSync(OUT, { recursive: true });
 mkdirSync(VIDEO_OUT, { recursive: true });
 const tmp = mkdtempSync(join(tmpdir(), 'rs-media-'));
 
-function decodeToTemp(src) {
+function decodeToTemp(src, slug) {
   const ext = extname(src).toLowerCase();
   if (ext === '.heic' || ext === '.heif') {
     const out = join(tmp, `${Date.now()}-${Math.random().toString(36).slice(2)}.png`);
-    execFileSync('sips', ['-s', 'format', 'png', src, '--out', out], { stdio: 'ignore' });
+    // This HEIC uses a tiled image that sips doesn't decode reliably.
+    if (slug === 'night-desk') execFileSync('ffmpeg', ['-v', 'error', '-i', src, '-frames:v', '1', out]);
+    else execFileSync('sips', ['-s', 'format', 'png', src, '--out', out], { stdio: 'ignore' });
     return out;
   }
   return src;
@@ -88,12 +94,13 @@ function decodeToTemp(src) {
 
 try {
   for (const [rel, slug, max, crop] of MANIFEST) {
+    if (selected.size && !selected.has(slug)) continue;
     const src = join(RAW, rel);
     if (!existsSync(src)) {
       console.warn(`skip (missing): ${rel}`);
       continue;
     }
-    const decoded = decodeToTemp(src);
+    const decoded = decodeToTemp(src, slug);
     const out = join(OUT, `${slug}.jpg`);
     // .rotate() applies EXIF orientation; sharp drops all metadata by default.
     let img = sharp(decoded).rotate();
@@ -111,10 +118,11 @@ try {
   }
 
   for (const v of VIDEOS) {
+    if (selected.size && !selected.has(v.slug)) continue;
     const vsrc = join(RAW, v.src);
     if (!existsSync(vsrc)) { console.warn(`skip (missing): ${v.src}`); continue; }
     const base = join(VIDEO_OUT, v.slug);
-    const vf = `${v.crop ? `crop=${v.crop},` : ''}scale=${v.w}:-2,fps=30`;
+    const vf = [v.crop && `crop=${v.crop}`, `scale=${v.w}:-2`, 'fps=30'].filter(Boolean).join(',');
     const common = ['-y', '-v', 'error', '-ss', String(v.start), '-t', String(v.duration), '-i', vsrc, '-an', '-map_metadata', '-1', '-vf', vf];
     execFileSync('ffmpeg', [...common, '-c:v', 'libx264', '-profile:v', 'main', '-crf', String(v.crf ?? 27), '-preset', 'slow', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', `${base}.mp4`]);
     if (v.webm !== false) execFileSync('ffmpeg', [...common, '-c:v', 'libvpx-vp9', '-crf', String((v.crf ?? 27) + 13), '-b:v', '0', '-row-mt', '1', `${base}.webm`]);

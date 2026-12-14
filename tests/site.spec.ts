@@ -23,7 +23,7 @@ test.describe('home', () => {
     await expect(h1).toHaveCount(1);
     await expect(h1).toHaveText(/Rushabh\s+Singwi/);
     await expect(h1).toBeInViewport();
-    await expect(page.locator('#top figure img')).toBeInViewport({ ratio: 0.3 });
+    await expect(page.locator('#opening-cartoon .room')).toBeInViewport({ ratio: 0.3 });
     await expect(page.locator('#top')).not.toContainText('Co-founder');
     const lines = page.locator('#top .spec a');
     await expect(lines).toHaveCount(4);
@@ -40,6 +40,20 @@ test.describe('home', () => {
       expect(res.status(), href).toBe(200);
       if (hash) expect(await res.text(), href).toContain(`id="${hash}"`);
     }
+  });
+
+  test('the cartoon plays once and the original clip keeps looping while browsing Home', async ({ page }) => {
+    const position = page.locator('#opening-cartoon .glide');
+    await expect(position).toHaveCSS('animation-iteration-count', '1');
+    await expect(page.getByRole('button', { name: 'Pause cartoon' })).toHaveCount(0);
+    await page.getByRole('button', { name: 'Original clip' }).click();
+    const clip = page.locator('#top video');
+    await expect(clip).toBeVisible();
+    await expect(clip).toHaveAttribute('loop', '');
+    await expect.poll(() => clip.evaluate((v) => !v.paused)).toBe(true);
+    await page.locator('#hello').scrollIntoViewIfNeeded();
+    await expect(clip).not.toBeInViewport();
+    await expect.poll(() => clip.evaluate((v) => !v.paused)).toBe(true);
   });
 
   test('header nav reaches every page and contact', async ({ page }) => {

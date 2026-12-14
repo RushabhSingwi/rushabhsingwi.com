@@ -22,6 +22,8 @@ import sundae from '../assets/photos/sundae.jpg';
 import mural from '../assets/photos/mural.jpg';
 import wall from '../assets/photos/wall.jpg';
 import deskMe from '../assets/photos/desk-me.jpg';
+import portrait from '../assets/photos/about-portrait.jpg';
+import nightDesk from '../assets/photos/night-desk.jpg';
 import stickers from '../assets/photos/stickers.jpg';
 import pegboard from '../assets/photos/pegboard.jpg';
 import macmini from '../assets/photos/macmini.jpg';
@@ -57,6 +59,8 @@ export const photos = {
   mural: { src: mural, alt: 'Rushabh smiling in front of a painted truck mural.', taken: '12.08.24 · 00:53', focus: '50% 40%' },
   wall: { src: wall, alt: 'Rushabh standing against a plain tiled wall, arms stretched out.', taken: '25.03.26 · 09:08', focus: '50% 40%' },
   deskMe: { src: deskMe, alt: 'Rushabh, barefoot in a black raglan tee and khaki cargos, leaning back against his standing desk and smiling. Two monitors behind him, the gaming PC beside the desk, a red beanbag stool by his feet.', taken: '30.09.26 · 12:33', focus: '50% 30%' },
+  portrait: { src: portrait, alt: 'Rushabh resting his cheek on his hand.' },
+  nightDesk: { src: nightDesk, alt: 'Two monitors at Rushabh’s desk at night, lit purple beneath a Be Water poster.' },
   stickers: { src: stickers, alt: 'The MacBook Air lid from above, covered in stickers: Claude, South Park Commons, OpenAI, Anthropic, two Tech Week 2025 stickers, a New York one and a small orange robot.', taken: '03.12.26 · 23:54' },
   pegboard: { src: pegboard, alt: 'A black pegboard lit from behind: a small shelf with a lamp, a plant, a cup of pens, a few cards and notes.', taken: '03.12.26 · 23:55' },
   macmini: { src: macmini, alt: 'A silver Mac mini under the monitor riser, with a Claude sticker on its side.', taken: '03.12.26 · 23:55' },

@@ -1,11 +1,9 @@
 ---
 /**
- * The cold open. His name, the four lines as the introduction, and the character beat beside them:
- * waveboard, basketball, phone, all at once, indoors. No paragraph, no job title: work has its own scene.
+ * The cold open: his name and four lines beside a cartoon adaptation of the waveboard clip.
  * Each line leads to its chapter on /about.
  */
-import Loop from './Loop.astro';
-import { video } from '../content/photos';
+import CartoonScene from './CartoonScene.astro';
 import { hero } from '../content/story';
 import { chapters } from '../content/goal';
 import { inShort } from '../content/explore';
@@ -16,13 +14,9 @@ import { inShort } from '../content/explore';
     <h1 id="name"><span>{hero.first}</span> <span>{hero.last}</span></h1>
   </div>
 
-  <figure class="shot clip">
-    <div class="media">
-      <Loop {...video.balance} eager />
-    </div>
-  </figure>
+  <div class="clip"><CartoonScene /></div>
 
-  <p class="work-cue"><a href="/work">Building Ravix <span aria-hidden="true">→</span></a> <span>A shared workspace for coding agents.</span></p>
+  <p class="work-cue"><a href="/work">Building Ravix <span aria-hidden="true">→</span></a> <span class="work-detail">A shared workspace for coding agents.</span></p>
   <div class="intro">
     <nav class="spec" aria-label="The goal, in four lines">
       <p class="mono lbl">{hero.specLabel}</p>
@@ -43,23 +37,25 @@ import { inShort } from '../content/explore';
 
 <style>
   .hero {
+    position: relative;
     display: grid;
-    grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
     grid-template-areas: "name clip" "work clip" "intro clip";
-    column-gap: clamp(32px, 6vw, 120px);
+    column-gap: clamp(30px, 4.5vw, 84px);
     align-content: center;
     padding-top: clamp(20px, 4vh, 48px);
     padding-bottom: clamp(64px, 9vw, 136px);
     min-height: calc(100svh - 52px);
   }
   .nameplate { grid-area: name; }
-  .clip { grid-area: clip; align-self: center; }
+  .clip { grid-area: clip; align-self: center; min-width: 0; }
   .work-cue { grid-area: work; margin-top: clamp(18px, 2.5vw, 32px); max-width: 42ch; color: var(--ink-2); font-size: var(--t-small); }
   .work-cue a { color: var(--ink); text-decoration-color: var(--pencil); font-weight: 600; }
   .work-cue a span { color: var(--pencil); }
+  .work-detail { display: block; }
   .intro { grid-area: intro; }
   .kicker { color: var(--muted); font-size: .8125rem; }
-  h1 { font-size: clamp(4rem, 1rem + 9.6vw, 10rem); line-height: .84; letter-spacing: -0.05em; margin-top: 18px; font-stretch: 80%; }
+  h1 { font-size: clamp(4rem, 1rem + 8.4vw, 9.5rem); line-height: .84; letter-spacing: -0.05em; margin-top: 18px; font-stretch: 80%; }
   h1 span { display: block; }
 
   .spec { margin-top: clamp(22px, 3vw, 36px); border-top: 1px solid var(--ink); padding-top: 14px; display: grid; grid-template-columns: 5.5rem 1fr; max-width: 40rem; }
@@ -77,13 +73,10 @@ import { inShort } from '../content/explore';
   .short dt { color: var(--muted); }
   .short dd { margin: 0; font-size: 1.125rem; line-height: 1.35; }
 
-  .clip .media { aspect-ratio: 4 / 5; overflow: hidden; border-radius: 2px; position: relative; }
-
   @media (max-width: 899px) {
     .hero { grid-template-columns: 1fr; grid-template-areas: "name" "clip" "work" "intro"; min-height: 0; padding-top: 20px; }
     h1 { font-size: clamp(3.35rem, 1.5rem + 7.6vw, 6rem); }
-    .clip { margin-top: 20px; width: min(100%, 380px); }
-    .clip .media { aspect-ratio: 1; }
+    .clip { margin-top: 20px; width: min(100%, 650px); }
     .spec { margin-top: 22px; grid-template-columns: 1fr; }
     .short { margin-top: 20px; }
     .short div { grid-template-columns: 5rem 1fr; }

@@ -1,7 +1,8 @@
 /** Scene 01 (Ravix) and scene 02 (changelog). Ravix wording follows ravix.sh’s own public positioning. */
 
 export const ravix = {
-  title: 'Coding agents, now multiplayer.',
+  titleLead: 'Coding agents, now',
+  titleAccent: 'multiplayer.',
   body:
     'I co-founded Ravi. With Ravix, you can share a Claude Code or Codex thread with your team. Teammates can join, guide the agent, and try the app together in the browser while the session runs on a cloud machine.',
   backed: 'Backed by South Park Commons.',
