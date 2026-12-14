@@ -85,7 +85,7 @@ A one-page Astro site called **“Draft 23”** builds, passes all 34 tests and 
 4. The KitKat “Guess the movie” posters: an easter egg, or leave out?
 5. OG image: keep the mountain or cut a frame from the opening clip?
 6. Name places in captions? Keep uniquely_absurd mode and the Ferrari?
-7. Launch timing; `/linkedin` fix; www → apex 301.
+7. Launch timing; www → apex 301.
 
 ## 7. Additional assets needed
 
@@ -109,7 +109,7 @@ Verified 2 Dec 2026 with read-only requests (Cloudflare nameservers; rules match
 | `/x` | x.com/RushabhSingwi |
 | `/gh` | github.com/RushabhSingwi |
 | `/yt` | youtube.com/@rushabhsingwi8875 |
-| `/linkedin` | **broken (522)**: reserved anyway |
+| `/cal` | https://calendly.com/rushabh-ravi/30min: built by the site (`cal.html`), not a Cloudflare rule (15 Dec 2026). `/linkedin` dropped from the list. |
 | `www.*` | 302 → apex, path and query kept |
 
 Matching is case-sensitive and exact. Short links drop query strings. The apex `/` currently returns 522, because no origin is configured. All of these paths are listed in `PROTECTED_ROUTES` (`src/content/profile.ts`), and the build fails if a page would shadow one. Go-live steps and rollback are in **`DEPLOYMENT.md`**. **Never change DNS or rules without his approval.**

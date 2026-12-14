@@ -54,6 +54,7 @@ test.describe('home', () => {
 
   test('contact is direct: a call link, no password or form', async ({ page }) => {
     await expect(page.locator('#hello a.call').first()).toHaveAttribute('href', 'https://rushabhsingwi.com/meets');
+    await expect(page.locator('#hello a.call[href="https://rushabhsingwi.com/cal"]')).toBeVisible();
     await expect(page.locator('#hello a[href="mailto:rushabh@ravi.id"]')).toBeVisible();
     await expect(page.locator('#hello .links svg')).toHaveCount(5);
     await expect(page.locator('input, textarea, form')).toHaveCount(0);
@@ -163,10 +164,12 @@ for (const path of PAGES) {
       for (const h of hrefs) {
         const u = new URL(h);
         expect(['rushabhsingwi.com', 'ravix.sh', 'www.instagram.com']).toContain(u.hostname);
-        if (u.hostname === 'rushabhsingwi.com') expect(PROTECTED).toContain(u.pathname);
+        if (u.hostname === 'rushabhsingwi.com') expect([...PROTECTED, '/cal']).toContain(u.pathname);
         if (u.hostname === 'www.instagram.com') expect(u.pathname).toBe('/rushabh_ki_rachnae/');
       }
       if (path === '/') {
+        const cal = await request.get('/cal', { maxRedirects: 0 });
+        expect(await cal.text()).toContain('https://calendly.com/rushabh-ravi/30min');
         for (const p of PROTECTED) {
           const res = await request.get(p, { maxRedirects: 0 });
           expect(res.status(), `${p} must not exist as a page`).toBe(404);

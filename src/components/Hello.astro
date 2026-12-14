@@ -9,8 +9,8 @@ import { links, email } from '../content/profile';
 import { hello, markers } from '../content/story';
 
 const s = markers.hello;
-const primary = links[0];
-const rest = links.slice(1);
+const [primary, ...more] = links.filter((l) => l.action);
+const rest = links.filter((l) => !l.action);
 ---
 <section class="scene wrap" id="hello" aria-labelledby="hello-title">
   <p class="marker mono"><span>{s.label}</span><span>{s.aside}</span></p>
@@ -25,6 +25,7 @@ const rest = links.slice(1);
     </figure>
     <div class="actions" data-reveal>
       <a class="call" href={primary.href} rel="noopener"><Icon name={primary.icon} />{primary.label} <span aria-hidden="true">→</span></a>
+      {more.map((l) => <a class="call ghost" href={l.href} rel="noopener"><Icon name={l.icon} />{l.label}</a>)}
       {email && <a class="call ghost" href={`mailto:${email}`}><Icon name="mail" />{email}</a>}
     </div>
     <ul class="links" data-reveal>

@@ -5,7 +5,7 @@
  */
 import { siX, siInstagram, siGithub, siYoutube } from 'simple-icons';
 
-interface Props { name: 'video' | 'mail' | 'linkedin' | 'x' | 'instagram' | 'github' | 'youtube'; }
+interface Props { name: 'video' | 'calendar' | 'mail' | 'linkedin' | 'x' | 'instagram' | 'github' | 'youtube'; }
 const { name } = Astro.props;
 const brand: Record<string, string> = {
   x: siX.path,
@@ -20,6 +20,8 @@ const brand: Record<string, string> = {
   : <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
       {name === 'video'
         ? <><rect x="2.5" y="6" width="13" height="12" rx="2.5" /><path d="M15.5 10.5 21.5 7v10l-6-3.5" /></>
+        : name === 'calendar'
+        ? <><rect x="3" y="4.5" width="18" height="16.5" rx="2.5" /><path d="M3 9.5h18M8 2.5v4M16 2.5v4" /></>
         : <><rect x="2.5" y="5" width="19" height="14" rx="2.5" /><path d="m3.5 6.5 8.5 6.5 8.5-6.5" /></>}
     </svg>}
 

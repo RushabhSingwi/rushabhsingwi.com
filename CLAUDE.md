@@ -66,7 +66,7 @@ After any visual change, **look at real screenshots at 390 and 1440 at minimum**
 
 ## Rules
 
-- **Protected short links:** `/meets /insta /li /x /gh /yt /linkedin` are Cloudflare Redirect Rules. Never create pages there. Add new ones to `PROTECTED_ROUTES`; the build fails on a collision.
+- **Protected short links:** `/meets /insta /li /x /gh /yt` are Cloudflare Redirect Rules. Never create pages there. Add new ones to `PROTECTED_ROUTES`; the build fails on a collision. `/cal` is different: the site builds it as a forwarding page to Calendly (`redirects` in `astro.config.mjs`).
 - **No deploys, DNS or Cloudflare changes** without Rushabh’s explicit approval (see `DEPLOYMENT.md`).
 - **Privacy:**
   - `raw pics/` (formerly `raw-assets/`) is private and git-ignored: never commit or deploy it. Only `npm run media` reads it, and only its manifest.
