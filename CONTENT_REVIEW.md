@@ -4,6 +4,8 @@ Private checklist for Rushabh. Nothing here blocks the build; everything here sh
 
 Already approved (3 Dec 2026): the sundae captioned *27.10.26 · birthday*, the *Diwali* label on 8 Nov 2026, the public Ravix demo screenshot, and "backed by South Park Commons".
 Approved 4 Dec 2026: **rushabh@ravi.id shown publicly** in Say hello (his request), and one video call button (not separate work and personal). Note: the live `/meets` redirect still points at `meet.google.com/xph-surc-sdn`; he wants `vus-gqkt-zoj` (a Cloudflare change, his to make or approve).
+
+Added 15 Dec 2026 (his request): a “30 min with Rushabh” button in Say hello, linking to `rushabhsingwi.com/cal` (the Cloudflare rule and booking page are still to be set up).
 Also approved 4 Dec 2026: the revised direction (cold open on the waveboard clip, scenes 01–04), and **IMG_1035 (him at the desk) used as is**, screens included.
 
 ## 1. Facts to confirm
@@ -71,7 +73,7 @@ The red-pencil notes are the site’s personality, and they’re mine until you 
 ## 4. Missing information
 
 - **A public email address.** Set `email` in `src/content/profile.ts` and the contact list gains an Email row.
-- **`rushabhsingwi.com/linkedin` is broken today** (returns Cloudflare error 522). The site uses `/li`, which works. Fix or delete the `/linkedin` rule (see DEPLOYMENT.md).
+- **`rushabhsingwi.com/linkedin`** was dropped from the site's protected list (15 Dec 2026); the site uses `/li`.
 - **Project links.** The timetable generator, fitness tracker and Telegram bot are mentioned without links. If any are public, they can become links in the footnote.
 - **Instagram and YouTube.** Not researched beyond public metadata: Instagram requires login, and YouTube didn’t list videos to an unauthenticated fetch. Nothing on the site claims anything about either beyond the links.
 - **The waveboard video doesn’t show basketball.** It’s night waveboarding only, so the site describes it that way. If the basketball-on-waveboard clip exists, it would make a better frame 02 for *athlete*.

@@ -1,7 +1,7 @@
 import { test, expect, type Page } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 
-const PROTECTED = ['/meets', '/insta', '/li', '/x', '/gh', '/yt'];
+const PROTECTED = ['/meets', '/cal', '/insta', '/li', '/x', '/gh', '/yt'];
 const PAGES = ['/', '/about', '/work'];
 
 async function noConsoleErrors(page: Page, path: string) {
@@ -54,6 +54,7 @@ test.describe('home', () => {
 
   test('contact is direct: a call link, no password or form', async ({ page }) => {
     await expect(page.locator('#hello a.call').first()).toHaveAttribute('href', 'https://rushabhsingwi.com/meets');
+    await expect(page.locator('#hello a.call[href="https://rushabhsingwi.com/cal"]')).toBeVisible();
     await expect(page.locator('#hello a[href="mailto:rushabh@ravi.id"]')).toBeVisible();
     await expect(page.locator('#hello .links svg')).toHaveCount(5);
     await expect(page.locator('input, textarea, form')).toHaveCount(0);
